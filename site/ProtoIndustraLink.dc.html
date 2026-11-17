@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Prototipo IndustraLink</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111110}
+button{font:inherit;color:inherit}
+.pc-btn{cursor:pointer;border:0;background:none;padding:0;margin:0}
+.pc-btn:focus-visible,.pc-in:focus-visible{outline:2px solid #D6A27F;outline-offset:2px}
+.pc-ch:hover{color:#FFFFFF}
+@keyframes pcspin{to{transform:rotate(360deg)}}
+@keyframes pcpulse{0%,100%{opacity:1}50%{opacity:0.45}}
+@keyframes pcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition:none !important}}
+
+.il-pri:hover{background:#2F72E8 !important}
+.il-ai:hover{background:#5E4FD0 !important}
+.il-sec:hover{background:rgba(163,174,194,0.12) !important}
+.il-row:hover{background:rgba(163,174,194,0.07) !important}
+.il-in:focus{outline:2px solid #A99DFA;outline-offset:-2px}
+.il-range{accent-color:#A99DFA}
+.pc-back:hover{border-color:#ECEBE6 !important}
+.pc-back:focus-visible{outline:2px solid #D6A27F;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #111110; color: #ECEBE6; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100%">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px clamp(16px, 2.4vw, 32px); border-bottom: 1px solid #2E2D2A">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-width: 0">
+<a href="{{backHref}}" onClick="{{backClick}}" class="pc-back" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid #3A3935; border-radius: 999px; color: #ECEBE6; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{backLabel}}</a>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; color: #9C9A93">{{t.kicker}}</span>
+<span style="font-size: 19px; font-weight: 500; letter-spacing: -0.01em">{{t.title}}</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 14px">
+<div role="group" aria-label="{{t.langLabel}}" style="display: flex; padding: 3px; border: 1px solid #3A3935; border-radius: 999px">
+<button type="button" class="pc-btn" aria-pressed="{{ch.itP}}" onClick="{{ch.setIt}}" style="min-width: 44px; height: 32px; border-radius: 999px; background: {{ch.itBg}}; color: {{ch.itFg}}; font-weight: 500">IT</button>
+<button type="button" class="pc-btn" aria-pressed="{{ch.enP}}" onClick="{{ch.setEn}}" style="min-width: 44px; height: 32px; border-radius: 999px; background: {{ch.enBg}}; color: {{ch.enFg}}; font-weight: 500">EN</button>
+</div>
+<button type="button" class="pc-btn" role="switch" aria-checked="{{ch.notesP}}" onClick="{{ch.toggleNotes}}" style="height: 40px; display: inline-flex; align-items: center; gap: 10px; color: #ECEBE6">
+<span style="width: 36px; height: 20px; border-radius: 999px; background: {{ch.trackBg}}; display: inline-flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: {{ch.knobJ}}; transition: background 160ms ease-out"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{ch.knobBg}}"></span></span>{{t.notesToggle}}</button>
+<button type="button" class="pc-btn pc-ch" onClick="{{ch.reset}}" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; color: #C4C2BB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>{{t.reset}}</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 999 1 760px; min-width: 0; overflow-x: auto; padding: clamp(12px, 2vw, 28px)">
+<div style="min-width: 1000px; height: 780px; position: relative; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; background: #0B1220; color: #E8ECF4; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; line-height: 1.43; box-shadow: 0 12px 40px rgba(0,0,0,0.35)">
+
+<header style="height: 52px; flex-shrink: 0; display: flex; align-items: stretch; gap: 8px; padding: 0 12px 0 20px; background: #070C17; border-bottom: 1px solid #26314A">
+<span style="display: flex; align-items: center; font-weight: 600; letter-spacing: -0.01em; margin-right: 18px">Industra<span style="color: #A99DFA">Link</span></span>
+<nav aria-label="{{t.flow}}" style="position: relative; display: flex">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 15px; left: -26px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<button type="button" class="pc-btn" onClick="{{s.go}}" aria-current="{{s.cur}}" aria-disabled="{{s.dis}}" style="display: flex; align-items: center; gap: 8px; padding: 0 14px; color: {{s.fg}}; box-shadow: inset 0 -2px 0 {{s.bar}}; cursor: {{s.cursor}}"><span aria-hidden="true" style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 1px solid {{s.ring}}; background: {{s.fill}}; color: #0B1220; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.mark}}</span>{{s.label}}</button>
+</sc-for>
+</nav>
+<button type="button" class="pc-btn il-sec" onClick="{{goLog}}" style="margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(139,124,246,0.14); color: #A99DFA; font-size: 12px"><svg width="12" height="12" viewBox="0 0 16 16" fill="#A99DFA" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z"></path></svg>{{autoChip}}</button>
+<span style="align-self: center; width: 30px; height: 30px; border-radius: 50%; background: #4589FF; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">AD</span>
+</header>
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; position: relative">
+
+<!-- RFQ -->
+<sc-if value="{{vRfq}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 18px; animation: pcin 220ms ease-out">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #7C88A0">{{t.crumbRfq}}</span><h1 style="margin: 0; font-size: 26px; font-weight: 400">{{t.newRfq}}</h1></div>
+<div style="display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; align-items: start">
+<div style="background: #121A2B; border: 1px solid #26314A; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<label for="il-req" style="font-size: 15px">{{t.yourRequest}}</label>
+<textarea id="il-req" class="il-in pc-in" value="{{req}}" onChange="{{onReq}}" rows="7" style="resize: vertical; background: #1A2438; color: #E8ECF4; border: 0; border-bottom: 1px solid #A3AEC2; padding: 12px; font: inherit; line-height: 1.55"></textarea>
+<span style="font-size: 12px; color: #7C88A0">{{t.attached}} · {{t.file}}</span>
+<button type="button" class="pc-btn il-ai" onClick="{{generate}}" style="position: relative; align-self: flex-start; height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; background: #6E5FE0; color: #FFFFFF"><sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if><svg width="14" height="14" viewBox="0 0 16 16" fill="#FFFFFF" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z"></path></svg>{{genLabel}}</button>
+</div>
+<div style="position: relative; background: #121A2B; border: 1px solid {{draftBd}}; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-height: 360px">
+<span style="display: inline-flex; align-items: center; gap: 6px; color: #A99DFA; font-size: 13px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 16 16" fill="#A99DFA" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z"></path></svg>{{t.draftTitle}}</span>
+<sc-if value="{{rfqEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #7C88A0; line-height: 1.55">{{t.draftEmpty}}</p></sc-if>
+<sc-if value="{{rfqThinking}}" hint-placeholder-val="{{ false }}"><ol role="status" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{thinking}}" as="th" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 10px; color: {{th.fg}}"><span aria-hidden="true" style="width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{th.ring}}; border-top-color: {{th.top}}; animation: {{th.anim}}"></span>{{th.label}}</li></sc-for></ol></sc-if>
+<sc-if value="{{rfqReady}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; display: flex; flex-direction: column">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 44px; padding: 0 8px; border-bottom: 1px solid #26314A; background: {{f.bg}}"><span style="color: #7C88A0">{{f.k}}</span><span>{{f.v}}</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 11px; background: {{f.cbg}}; color: {{f.cfg}}; border: 1px solid {{f.cbd}}; font-size: 11px">{{f.c}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{certPending}}" hint-placeholder-val="{{ true }}">
+<div role="alert" style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: rgba(255,122,92,0.12); border: 1px solid rgba(255,138,112,0.45)"><span>{{t.certQ}}</span><div style="display: flex; gap: 8px"><button type="button" class="pc-btn il-sec" onClick="{{certYes}}" style="height: 36px; padding: 0 12px; box-shadow: inset 0 0 0 1px #A3AEC2">{{t.certYes}}</button><button type="button" class="pc-btn il-sec" onClick="{{certNo}}" style="height: 36px; padding: 0 12px; box-shadow: inset 0 0 0 1px #A3AEC2">{{t.certNo}}</button></div></div>
+</sc-if>
+<div style="position: relative; margin-top: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: -3px; left: -30px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if>
+<button type="button" class="pc-btn {{findCls}}" onClick="{{find}}" aria-disabled="{{findDis}}" style="height: 44px; padding: 0 16px; background: {{findBg}}; color: {{findFg}}; cursor: {{findCursor}}">{{t.findSuppliers}}</button>
+<span style="font-size: 12px; color: #7C88A0">{{findHelp}}</span>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- SUPPLIERS -->
+<sc-if value="{{vSup}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 18px; animation: pcin 220ms ease-out">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #7C88A0">RFQ-2026-118 / {{t.suppliers}}</span><h1 style="margin: 0; font-size: 26px; font-weight: 400">{{t.recommended}}</h1></div>
+<button type="button" class="pc-btn {{sendCls}}" onClick="{{sendRfq}}" aria-disabled="{{sendDis}}" style="height: 44px; padding: 0 16px; background: {{sendBg}}; color: {{sendFg}}">{{sendLabel}}</button></div>
+<div style="display: grid; grid-template-columns: 1fr 280px; gap: 18px; align-items: start">
+<div role="list" aria-label="{{t.suppliers}}" style="position: relative; background: #121A2B; border: 1px solid #26314A">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; left: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0 14px 0 40px; border-bottom: 1px solid #26314A"><span style="color: #A99DFA; font-size: 13px; font-weight: 600">{{t.rankedBy}}</span><span style="font-size: 12px; color: #7C88A0">{{t.assessed}}</span></div>
+<sc-for list="{{sup}}" as="s" hint-placeholder-count="4">
+<button type="button" role="checkbox" aria-checked="{{s.selP}}" class="pc-btn il-row" onClick="{{s.toggle}}" style="width: 100%; display: grid; grid-template-columns: 22px minmax(0, 1.2fr) 90px minmax(0, 2fr); gap: 14px; align-items: center; min-height: 60px; padding: 8px 14px; border-bottom: 1px solid #26314A; text-align: left">
+<span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border: 1px solid {{s.cbd}}; background: {{s.cbg}}; color: #FFFFFF; font-size: 11px; line-height: 14px; text-align: center">{{s.mark}}</span>
+<span style="display: flex; flex-direction: column"><span>{{s.name}}</span><span style="font-size: 12px; color: #7C88A0">{{s.country}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 5px"><span style="font-variant-numeric: tabular-nums">{{s.score}}%</span><span style="height: 4px; background: #1A2438"><span style="display: block; height: 100%; width: {{s.w}}; background: {{s.barFg}}; transition: width 240ms ease-out"></span></span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{s.reasons}}" as="r" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 11px; background: {{r.bg}}; color: {{r.fg}}; font-size: 11px">{{r.l}}</span></sc-for></span>
+</button>
+</sc-for>
+</div>
+<div style="position: relative; background: #121A2B; border: 1px solid #26314A; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<h2 style="margin: 0; font-size: 15px; font-weight: 400">{{t.howRanked}}</h2>
+<sc-for list="{{weights}}" as="w" hint-placeholder-count="4"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #A3AEC2"><span style="display: flex; justify-content: space-between"><span>{{w.l}}</span><span style="color: #E8ECF4; font-variant-numeric: tabular-nums">{{w.v}}</span></span><input type="range" class="il-range" min="0" max="50" step="5" value="{{w.v}}" onChange="{{w.on}}" aria-label="{{w.l}}"></label></sc-for>
+<span style="font-size: 12px; color: #7C88A0; line-height: 1.5">{{t.weightsHelp}}</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- QUOTES -->
+<sc-if value="{{vQuo}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 18px; animation: pcin 220ms ease-out">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #7C88A0">RFQ-2026-118 / {{t.quotes}}</span><h1 style="margin: 0; font-size: 26px; font-weight: 400">{{t.compare}}</h1></div>
+<span role="status" style="display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 13px; background: #1A2438; color: #A3AEC2; border: 1px solid #26314A; font-size: 12px">{{q.status}}</span></div>
+<div role="table" aria-label="{{t.compare}}" style="position: relative; background: #121A2B; border: 1px solid #26314A">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; left: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<div role="row" style="display: grid; grid-template-columns: {{q.cols}}; align-items: center; height: 44px; padding: 0 14px 0 40px; background: #1A2438; font-weight: 600"><span role="columnheader" style="color: #A99DFA">{{t.normalised}}</span><sc-for list="{{q.heads}}" as="h" hint-placeholder-count="3"><span role="columnheader">{{h}}</span></sc-for></div>
+<sc-for list="{{q.rows}}" as="r" hint-placeholder-count="6">
+<div role="row" style="display: grid; grid-template-columns: {{q.cols}}; align-items: center; min-height: 42px; padding: 0 14px 0 40px; border-bottom: 1px solid #26314A"><span role="cell" style="color: #7C88A0">{{r.l}}</span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><span role="cell" style="color: {{c.fg}}; font-weight: {{c.w}}; font-variant-numeric: tabular-nums; animation: {{c.anim}}">{{c.v}}</span></sc-for></div>
+</sc-for>
+</div>
+<sc-if value="{{q.ready}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; display: flex; gap: 12px; padding: 14px 16px; background: rgba(139,124,246,0.14); border: 1px solid rgba(139,124,246,0.45); line-height: 1.55">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<svg width="14" height="14" viewBox="0 0 16 16" fill="#A99DFA" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z"></path></svg><span>{{q.insight}}</span></div>
+<div style="position: relative; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: -3px; left: -30px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if>
+<sc-for list="{{q.actions}}" as="a" hint-placeholder-count="3"><button type="button" class="pc-btn {{a.cls}}" onClick="{{a.go}}" aria-disabled="{{a.dis}}" title="{{a.title}}" style="height: 44px; padding: 0 16px; background: {{a.bg}}; color: {{a.fg}}; box-shadow: {{a.sh}}; cursor: {{a.cursor}}">{{a.l}}</button></sc-for>
+</div>
+<span style="align-self: flex-end; font-size: 12px; color: #7C88A0">{{q.help}}</span>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- NEGOTIATION -->
+<sc-if value="{{vNeg}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 18px; animation: pcin 220ms ease-out">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #7C88A0">RFQ-2026-118 / {{t.nego}}</span><h1 style="margin: 0; font-size: 26px; font-weight: 400">{{ng.title}}</h1></div>
+<div style="display: grid; grid-template-columns: 1fr 1.05fr; gap: 18px; align-items: start">
+<div aria-live="polite" style="background: #121A2B; border: 1px solid #26314A; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-height: 420px">
+<sc-for list="{{ng.thread}}" as="m" hint-placeholder-count="3"><div style="align-self: {{m.side}}; max-width: 85%; display: flex; flex-direction: column; gap: 4px; animation: pcin 200ms ease-out"><span style="font-size: 11px; color: {{m.whoFg}}">{{m.who}}</span><span style="padding: 10px 12px; background: {{m.bg}}; border: 1px solid {{m.bd}}; line-height: 1.5">{{m.text}}</span><sc-if value="{{m.undo}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn il-sec" onClick="{{undoSend}}" style="align-self: flex-end; height: 32px; padding: 0 10px; color: #A99DFA">{{ng.undoLabel}}</button></sc-if></div></sc-for>
+<sc-if value="{{ng.canOrder}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn il-pri" onClick="{{order}}" style="align-self: flex-end; height: 44px; padding: 0 16px; background: #4589FF; color: #FFFFFF">{{t.createOrder}}</button></sc-if>
+<sc-if value="{{ng.ordered}}" hint-placeholder-val="{{ false }}"><span role="status" style="align-self: flex-end; color: #5BCB7E">✓ {{t.ordered}}</span></sc-if>
+</div>
+<div style="position: relative; background: #121A2B; border: 1px solid rgba(139,124,246,0.45); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="display: inline-flex; align-items: center; gap: 6px; color: #A99DFA; font-size: 13px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 16 16" fill="#A99DFA" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z"></path></svg>{{t.copilot}}</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 11px; background: {{ng.tagBg}}; color: {{ng.tagFg}}; font-size: 11px">{{ng.tag}}</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-size: 26px">{{ng.sugg}}</span><span style="color: #A3AEC2">{{ng.suggSub}}</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; color: #A3AEC2"><sc-for list="{{ng.why}}" as="w" hint-placeholder-count="3"><li style="display: flex; gap: 8px"><span style="color: #A99DFA">·</span>{{w}}</li></sc-for></ul>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #26314A; border-bottom: 1px solid #26314A">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: -3px; left: -30px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<label for="il-limit" style="color: #A3AEC2">{{t.limit}}</label>
+<span style="display: flex; align-items: center; gap: 6px"><input id="il-limit" class="il-in pc-in" value="{{ng.limit}}" onChange="{{onLimit}}" inputmode="decimal" style="width: 80px; height: 36px; box-sizing: border-box; padding: 0 8px; background: #1A2438; color: #E8ECF4; border: 0; border-bottom: 1px solid #A3AEC2; font: inherit; text-align: right; font-variant-numeric: tabular-nums"><span style="color: #A3AEC2">{{t.perPc}}</span></span>
+</div>
+<sc-if value="{{ng.overLimit}}" hint-placeholder-val="{{ false }}"><span role="alert" style="padding: 10px 12px; background: rgba(255,122,92,0.12); border: 1px solid rgba(255,138,112,0.45); line-height: 1.5">{{t.overLimit}}</span></sc-if>
+<sc-if value="{{ng.showDraft}}" hint-placeholder-val="{{ true }}">
+<label for="il-msg" style="font-size: 12px; color: #7C88A0">{{t.draftMsg}}</label>
+<textarea id="il-msg" class="il-in pc-in" value="{{ng.msg}}" onChange="{{onMsg}}" rows="4" style="resize: vertical; background: #1A2438; color: #E8ECF4; border: 0; border-bottom: 1px solid #A3AEC2; padding: 10px 12px; font: inherit; line-height: 1.5"></textarea>
+</sc-if>
+<div style="position: relative; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: -3px; left: -30px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<sc-for list="{{ng.actions}}" as="a" hint-placeholder-count="2"><button type="button" class="pc-btn {{a.cls}}" onClick="{{a.go}}" aria-disabled="{{a.dis}}" style="height: 44px; padding: 0 16px; background: {{a.bg}}; color: {{a.fg}}; box-shadow: {{a.sh}}; cursor: {{a.cursor}}">{{a.l}}</button></sc-for>
+</div>
+<span style="font-size: 12px; color: #7C88A0; line-height: 1.5">{{ng.help}}</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- LOG -->
+<sc-if value="{{vLog}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 18px; animation: pcin 220ms ease-out">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #7C88A0">RFQ-2026-118 / {{t.log}}</span><h1 style="margin: 0; font-size: 26px; font-weight: 400">{{t.logTitle}}</h1></div>
+<div style="display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start">
+<ol aria-label="{{t.logTitle}}" style="position: relative; margin: 0; padding: 0; list-style: none; background: #121A2B; border: 1px solid #26314A">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; left: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<sc-if value="{{logEmpty}}" hint-placeholder-val="{{ false }}"><li style="padding: 20px 20px 20px 40px; color: #7C88A0">{{t.logEmpty}}</li></sc-if>
+<sc-for list="{{logRows}}" as="l" hint-placeholder-count="4"><li style="display: grid; grid-template-columns: 54px 12px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 54px; padding: 0 14px 0 40px; border-bottom: 1px solid #26314A"><span style="color: #7C88A0; font-variant-numeric: tabular-nums">{{l.time}}</span><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: {{l.dot}}"></span><span style="display: flex; flex-direction: column"><span style="text-decoration: {{l.strike}}; color: {{l.fg}}">{{l.text}}</span><span style="font-size: 12px; color: {{l.whoFg}}">{{l.who}}</span></span><sc-if value="{{l.canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn il-sec" onClick="{{l.undo}}" style="height: 32px; padding: 0 10px; color: #4589FF">{{t.undo}}</button></sc-if></li></sc-for>
+</ol>
+<div style="position: relative; background: #121A2B; border: 1px solid #26314A; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<h2 id="il-aut" style="margin: 0; font-size: 15px; font-weight: 400">{{t.autonomy}}</h2>
+<div role="radiogroup" aria-labelledby="il-aut" style="display: flex; flex-direction: column">
+<sc-for list="{{levels}}" as="v" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{v.sel}}" class="pc-btn il-row" onClick="{{v.pick}}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 6px; text-align: left"><span aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1px solid #A3AEC2; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{v.dot}}"></span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="color: {{v.fg}}">{{v.l}}</span><span style="font-size: 12px; color: #7C88A0; line-height: 1.45">{{v.d}}</span></span></button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #26314A; font-size: 13px; color: #A3AEC2"><span style="display: flex; justify-content: space-between"><span>{{t.limit}}</span><span style="color: #E8ECF4">{{limitFmt}}</span></span><span style="display: flex; justify-content: space-between"><span>{{t.newSup}}</span><span style="color: #E8ECF4">{{t.always}}</span></span></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</main>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; right: 16px; bottom: 16px; z-index: 9; max-width: 380px; display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: #E8ECF4; color: #0B1220; box-shadow: inset 3px 0 0 #6E5FE0, 0 6px 18px rgba(0,0,0,0.35); animation: pcin 200ms ease-out"><span style="flex: 1; font-size: 13px">{{toast}}</span><button type="button" class="pc-btn" onClick="{{closeToast}}" aria-label="{{t.close}}" style="width: 24px; height: 24px; color: inherit">×</button></div>
+</sc-if>
+
+</div>
+</div>
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="{{t.notesKicker}}" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 2.4vw, 32px) 40px clamp(16px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 32px; border-left: 1px solid #2E2D2A">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #9C9A93">{{t.notesKicker}}</span>
+<span aria-live="polite" style="font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">{{nt.title}}</span>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<sc-for list="{{nt.items}}" as="n" hint-placeholder-count="3">
+<li style="display: flex; gap: 14px">
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center">{{n.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-weight: 500; line-height: 1.3">{{n.h}}</span>
+<span style="font-size: 15px; color: #C4C2BB; line-height: 1.5; text-wrap: pretty">{{n.b}}</span>
+<span style="align-self: flex-start; font-size: 12px; color: #D6A27F; border: 1px solid #4A3C31; border-radius: 999px; padding: 2px 10px">{{n.s}}</span>
+</div>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #2E2D2A">
+<span style="font-size: 13px; color: #9C9A93">{{t.tryTitle}} · {{tryCount}}</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{tries}}" as="r" hint-placeholder-count="4">
+<li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: {{r.fg}}"><span aria-hidden="true" style="flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{r.ring}}; background: {{r.fill}}; color: #111110; font-size: 11px; line-height: 15px; text-align: center; font-weight: 700">{{r.mark}}</span><span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{r.sr}}</span>{{r.label}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #2E2D2A">
+<span style="font-size: 13px; color: #9C9A93">{{t.skillsTitle}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{skills}}" as="k" hint-placeholder-count="6">
+<span style="font-size: 13px; color: #ECEBE6; background: #1E1D1B; border: 1px solid #2E2D2A; border-radius: 999px; padding: 4px 12px">{{k}}</span>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #9C9A93; line-height: 1.5">{{t.disclaimer}}</span>
+</div>
+</aside>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onClose":{"editor":null},"startLang":{"editor":"enum","default":"it","options":["it","en"]},"backTo":{"editor":"enum","default":"scura","options":["scura","chiara","esplorativa"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+defaults() {
+  return { lang: this.props.startLang === 'en' ? 'en' : 'it', notes: true, view: 'rfq', reached: 1, tried: {}, toast: null,
+    req: null, rfq: 'empty', think: 0, cert: 'pending', sel: ['nord', 'ferro', 'iber'], w: [40, 25, 20, 15],
+    quotes: 'none', arrived: 0, target: null, autonomy: 'draft', limit: null, msg: null, sent: false, undoUntil: 0, reply: false, ordered: false, log: [], clock: 0 };
+}
+
+st() { return Object.assign({}, this.defaults(), this.state || {}); }
+set(p) { this.setState(p); }
+mark(key) { const tr = Object.assign({}, (this.state && this.state.tried) || {}); if (!tr[key]) { tr[key] = true; this.setState({ tried: tr }); } }
+later(fn, ms) { this._timers = this._timers || []; this._timers.push(setTimeout(fn, ms)); }
+componentWillUnmount() { (this._timers || []).forEach(clearTimeout); if (this._iv) clearInterval(this._iv); }
+toast(msg) { this.setState({ toast: msg, toastId: Date.now() }); const id = Date.now(); this._lastToast = id; this.later(() => { if (this._lastToast === id) this.setState({ toast: null }); }, 4200); }
+shared(s, t, notesMap, tryDefs, skills) {
+  const on = (a) => a ? { bg: '#ECEBE6', fg: '#111110', p: 'true' } : { bg: 'transparent', fg: '#C4C2BB', p: 'false' };
+  const it = on(s.lang === 'it'), en = on(s.lang === 'en');
+  const tried = s.tried || {};
+  const tries = tryDefs.map((d) => { const done = !!tried[d.k]; return { label: d.l, fg: done ? '#9C9A93' : '#ECEBE6', ring: done ? '#D6A27F' : '#5A5852', fill: done ? '#D6A27F' : 'transparent', mark: done ? '✓' : '', sr: done ? t.done + ': ' : '' }; });
+  const doneN = tryDefs.filter((d) => tried[d.k]).length;
+  return {
+    notes: !!s.notes,
+    ch: {
+      itP: it.p, itBg: it.bg, itFg: it.fg, enP: en.p, enBg: en.bg, enFg: en.fg,
+      setIt: () => this.set({ lang: 'it' }), setEn: () => this.set({ lang: 'en' }),
+      notesP: s.notes ? 'true' : 'false', trackBg: s.notes ? '#D6A27F' : '#3A3935', knobJ: s.notes ? 'flex-end' : 'flex-start', knobBg: s.notes ? '#111110' : '#9C9A93',
+      toggleNotes: () => this.set({ notes: !s.notes }),
+      reset: () => { (this._timers || []).forEach(clearTimeout); this._timers = []; this.setState(Object.assign(this.defaults(), { lang: s.lang, notes: s.notes, tried: {} })); }
+    },
+    nt: notesMap,
+    tries, tryCount: doneN + ' / ' + tryDefs.length,
+    skills
+  };
+}
+
+strings(lang) {
+  const it = {
+    kicker: 'Prototipo interattivo · dati di esempio', title: 'IndustraLink · agenti AI negli acquisti B2B', langLabel: 'Lingua', notesToggle: 'Note di design', reset: 'Ricomincia',
+    notesKicker: 'Note di design', tryTitle: 'Prova a', skillsTitle: 'Competenze del CV in questo progetto', done: 'Fatto', disclaimer: 'Caso studio di iniziativa personale. Fornitori, prezzi e quantità sono di esempio.',
+    flow: 'Fasi della richiesta', crumbRfq: 'Richieste / Nuova RFQ', newRfq: 'Nuova richiesta d’offerta', yourRequest: 'La tua richiesta', attached: 'Allegato', file: 'disegno_flangia.pdf',
+    draftTitle: 'Bozza RFQ preparata dall’agente', draftEmpty: 'Descrivi cosa ti serve con parole tue. L’agente compila i campi e ti dice quanto è sicuro di ciascuno.',
+    certQ: 'Il certificato 3.1 è dedotto da “come l’ultimo ordine”. È corretto?', certYes: 'Sì, 3.1 EN 10204', certNo: 'No, basta il 2.2', findSuppliers: 'Conferma e cerca fornitori',
+    suppliers: 'Fornitori', recommended: 'Fornitori consigliati', rankedBy: 'Ordinati dall’agente, con le ragioni', assessed: '42 fornitori valutati', howRanked: 'Come è fatto l’ordinamento',
+    weightsHelp: 'Sposta i pesi: l’elenco si riordina subito. La scelta dei fornitori resta tua.', quotes: 'Offerte', compare: 'Confronto offerte', normalised: 'Normalizzate dall’agente',
+    nego: 'Trattativa', copilot: 'Copilota di negoziazione', limit: 'Limite fissato dal buyer', perPc: '€/pz', overLimit: 'La controproposta supera il tuo limite. Abbassa la proposta nel messaggio o alza il limite.',
+    draftMsg: 'Messaggio al fornitore', createOrder: 'Crea l’ordine', ordered: 'Ordine ORD-2026-311 creato', log: 'Registro', logTitle: 'Registro dell’agente', logEmpty: 'Ancora nessuna azione. Ogni passo dell’agente comparirà qui, con chi l’ha approvato.',
+    undo: 'Annulla', autonomy: 'Autonomia dell’agente', newSup: 'Fornitori nuovi', always: 'Sempre su approvazione', close: 'Chiudi'
+  };
+  const en = {
+    kicker: 'Interactive prototype · sample data', title: 'IndustraLink · AI agents in B2B procurement', langLabel: 'Language', notesToggle: 'Design notes', reset: 'Start over',
+    notesKicker: 'Design notes', tryTitle: 'Try to', skillsTitle: 'CV skills in this project', done: 'Done', disclaimer: 'Self-initiated case study. Suppliers, prices and quantities are samples.',
+    flow: 'Request stages', crumbRfq: 'Requests / New RFQ', newRfq: 'New request for quotation', yourRequest: 'Your request', attached: 'Attached', file: 'flange_drawing.pdf',
+    draftTitle: 'RFQ draft prepared by the agent', draftEmpty: 'Describe what you need in your own words. The agent fills in the fields and tells you how sure it is about each one.',
+    certQ: 'The 3.1 certificate is inferred from “same as the last order”. Is that right?', certYes: 'Yes, 3.1 EN 10204', certNo: 'No, 2.2 is enough', findSuppliers: 'Confirm and find suppliers',
+    suppliers: 'Suppliers', recommended: 'Recommended suppliers', rankedBy: 'Ranked by the agent, with reasons', assessed: '42 suppliers assessed', howRanked: 'How the ranking works',
+    weightsHelp: 'Move the weights: the list re-ranks at once. Choosing suppliers stays with you.', quotes: 'Quotes', compare: 'Quote comparison', normalised: 'Normalised by the agent',
+    nego: 'Negotiation', copilot: 'Negotiation copilot', limit: 'Buyer’s limit', perPc: '€/pc', overLimit: 'The counter-offer exceeds your limit. Lower the offer in the message or raise the limit.',
+    draftMsg: 'Message to the supplier', createOrder: 'Create the order', ordered: 'Order ORD-2026-311 created', log: 'Activity', logTitle: 'Agent activity log', logEmpty: 'No actions yet. Each agent step will appear here, with who approved it.',
+    undo: 'Undo', autonomy: 'Agent autonomy', newSup: 'New suppliers', always: 'Always need approval', close: 'Close'
+  };
+  return lang === 'en' ? en : it;
+}
+addLog(text, who, kind, undoKey) {
+  const s = this.st(); const c = (s.clock || 0) + 1; const mins = 12 + c * 7;
+  const time = String(9 + Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+  this.setState({ clock: c, log: (this.st().log || []).concat([{ id: Date.now() + Math.random(), time, text, who, kind, undoKey: undoKey || null, undone: false }]) });
+}
+backLink(lang) {
+  const to = this.props.backTo || 'scura';
+  const it = { scura: 'VarianteScura', chiara: 'VarianteChiara', esplorativa: 'Esplorativa' };
+  const en = { scura: 'DarkEN', chiara: 'LightEN', esplorativa: 'DarkEN' };
+  const file = 'Main';
+  return { backHref: 'index.html', backLabel: lang === 'en' ? 'Back to portfolio' : 'Torna al portfolio', backClick: (e) => { if (typeof this.props.onClose === 'function') { if (e && e.preventDefault) e.preventDefault(); this.props.onClose(); } } };
+}
+renderVals() {
+  const s = this.st(); const L = s.lang; const t = this.strings(L); const T = (a, b) => L === 'en' ? b : a;
+  const eur = (v) => L === 'en' ? '€' + v.toFixed(2) : v.toFixed(2).replace('.', ',') + ' €';
+  const eurK = (v) => L === 'en' ? '€' + Math.round(v).toLocaleString('en-US') : Math.round(v).toLocaleString('it-IT') + ' €';
+  const parseNum = (x) => parseFloat(String(x).replace(',', '.'));
+  const go = (view, step) => () => { if (step <= s.reached) { this.setState({ view }); if (view === 'neg' && this.st().autonomy === 'auto') this.autoSend(); } };
+  const stepsDef = [ ['rfq', T('Richiesta', 'Request'), 1], ['sup', T('Fornitori', 'Suppliers'), 2], ['quo', T('Offerte', 'Quotes'), 3], ['neg', T('Trattativa', 'Negotiation'), 4], ['log', T('Registro', 'Activity'), 1]];
+  const steps = stepsDef.map(([v, label, n], i) => { const cur = s.view === v; const ok = n <= s.reached; const done = i < 4 && n < s.reached;
+    return { label, cur: cur ? 'page' : 'false', dis: ok ? 'false' : 'true', fg: cur ? '#E8ECF4' : ok ? '#A3AEC2' : '#4A5670', bar: cur ? '#A99DFA' : 'transparent', cursor: ok ? 'pointer' : 'not-allowed',
+      ring: i === 4 ? 'transparent' : (cur || done ? '#A99DFA' : ok ? '#A3AEC2' : '#4A5670'), fill: done ? '#A99DFA' : 'transparent', mark: i === 4 ? '≡' : done ? '✓' : String(n), go: go(v, n) }; });
+  // RFQ
+  const reqDefault = T('Ci servono 1.200 flange a collare DN100 PN16 in inox 316L, norma EN 1092-1, da consegnare a Milano entro sei settimane. Come l’ultimo ordine, con certificati.', 'We need 1,200 weld neck flanges DN100 PN16 in 316L stainless, EN 1092-1, delivered to Milan within six weeks. Same as the last order, with certificates.');
+  const req = s.req === null ? reqDefault : s.req;
+  const thinkL = [T('Leggo la richiesta', 'Reading the request'), T('Confronto con l’ultimo ordine simile', 'Comparing with the last similar order'), T('Compilo i campi e stimo la confidenza', 'Filling in fields and estimating confidence')];
+  const thinking = thinkL.map((label, i) => { const done = i < s.think, now = i === s.think; return { label, fg: done ? '#A3AEC2' : now ? '#E8ECF4' : '#4A5670', ring: done ? '#5BCB7E' : now ? '#A99DFA' : '#4A5670', top: now ? 'transparent' : done ? '#5BCB7E' : '#4A5670', anim: now ? 'pcspin 0.8s linear infinite' : 'none' }; });
+  const CH = { hi: [T('Alta', 'High'), 'rgba(91,203,126,0.12)', '#5BCB7E', 'transparent'], md: [T('Media', 'Medium'), 'rgba(232,196,107,0.12)', '#E8C46B', 'transparent'], lo: [T('Da confermare', 'To confirm'), 'rgba(255,122,92,0.12)', '#FF8A70', 'rgba(255,138,112,0.45)'], ok: [T('Confermato', 'Confirmed'), 'rgba(69,137,255,0.15)', '#8AB4FF', 'transparent'] };
+  const certV = s.cert === 'no' ? '2.2 EN 10204' : '3.1 EN 10204';
+  const fields = [ [T('Articolo', 'Item'), T('Flangia a collare DN100 PN16', 'Weld neck flange DN100 PN16'), 'hi'], [T('Materiale', 'Material'), T('Acciaio inox AISI 316L', 'Stainless steel AISI 316L'), 'hi'],
+    [T('Norma', 'Standard'), T('EN 1092-1 · tipo 11', 'EN 1092-1 · type 11'), 'hi'], [T('Quantità', 'Quantity'), T('1.200 pezzi', '1,200 pieces'), 'hi'], [T('Consegna', 'Delivery'), T('Milano, entro 6 settimane', 'Milan, within 6 weeks'), 'md'],
+    [T('Certificato', 'Certificate'), certV, s.cert === 'pending' ? 'lo' : 'ok']].map(([k, v, c]) => ({ k, v, c: CH[c][0], cbg: CH[c][1], cfg: CH[c][2], cbd: CH[c][3], bg: c === 'lo' ? 'rgba(255,122,92,0.08)' : 'transparent' }));
+  const canFind = s.rfq === 'ready' && s.cert !== 'pending';
+  const generate = () => {
+    if (s.rfq === 'thinking') return;
+    this.setState({ rfq: 'thinking', think: 0, cert: 'pending' });
+    this.later(() => this.setState({ think: 1 }), 700); this.later(() => this.setState({ think: 2 }), 1400);
+    this.later(() => { this.setState({ rfq: 'ready', think: 3 }); this.addLog(T('Bozza RFQ creata dalla richiesta', 'RFQ draft created from the request'), T('Suggerimento dell’agente', 'Agent suggestion'), 'auto'); }, 2100);
+  };
+  // suppliers
+  const SUP = [
+    { id: 'nord', name: 'Nordflange GmbH', country: T('Germania', 'Germany'), a: [1.0, 0.9, 0.6, 0.95], reasons: [ [T('Certificato 3.1', '3.1 certified'), 1], [T('Consegna 4 sett.', '4-week lead time'), 1], [T('Già fornitore', 'Existing supplier'), 1]] },
+    { id: 'ferro', name: 'Ferrotek Srl', country: T('Italia', 'Italy'), a: [1.0, 0.8, 0.7, 0.85], reasons: [ [T('Certificato 3.1', '3.1 certified'), 1], [T('Vicino a Milano', 'Near Milan'), 1]] },
+    { id: 'iber', name: 'Iberforja SL', country: T('Spagna', 'Spain'), a: [0.9, 0.4, 1.0, 0.8], reasons: [ [T('Prezzo storico basso', 'Low historic price'), 1], [T('Consegna 7 sett.', '7-week lead time'), 0]] },
+    { id: 'anat', name: 'Anatol Metal AŞ', country: T('Turchia', 'Turkey'), a: [0.3, 0.7, 0.9, 0.6], reasons: [ [T('Nessun certificato 3.1 in archivio', 'No 3.1 certificate on file'), 0] ] }
+  ];
+  const wsum = s.w.reduce((a, b) => a + b, 0) || 1;
+  const scored = SUP.map((x) => Object.assign({}, x, { score: Math.round(x.a.reduce((acc, v, i) => acc + v * s.w[i], 0) / wsum * 100) })).sort((a, b) => b.score - a.score);
+  const sup = scored.map((x) => { const on = s.sel.indexOf(x.id) >= 0; return { name: x.name, country: x.country, score: x.score, w: x.score + '%', barFg: x.score >= 75 ? '#A99DFA' : '#4A5670', selP: on ? 'true' : 'false', cbd: on ? '#4589FF' : '#A3AEC2', cbg: on ? '#4589FF' : 'transparent', mark: on ? '✓' : '',
+    reasons: x.reasons.map(([l, ok]) => ({ l, bg: ok ? '#1A2438' : 'rgba(255,122,92,0.12)', fg: ok ? '#A3AEC2' : '#FF8A70' })),
+    toggle: () => { const cur = this.st().sel; this.setState({ sel: on ? cur.filter((i) => i !== x.id) : cur.concat([x.id]) }); } }; });
+  const wl = [T('Conformità tecnica', 'Technical fit'), T('Tempi di consegna', 'Lead time'), T('Prezzo storico', 'Historic price'), T('Affidabilità', 'Reliability')];
+  const weights = wl.map((l, i) => ({ l, v: s.w[i], on: (e) => { const w = this.st().w.slice(); w[i] = Number(e.target.value); this.setState({ w }); this.mark('weights'); } }));
+  const nSel = s.sel.length;
+  const sendRfq = () => {
+    if (!nSel) return;
+    this.setState({ view: 'quo', reached: Math.max(s.reached, 3), quotes: 'arriving', arrived: 0 });
+    this.addLog(T('RFQ inviata a ', 'RFQ sent to ') + nSel + T(' fornitori', ' suppliers'), T('Approvata da A. Donati', 'Approved by A. Donati'), 'ok');
+    const order = SUP.filter((x) => s.sel.indexOf(x.id) >= 0);
+    order.forEach((x, i) => this.later(() => { this.setState({ arrived: i + 1 }); if (i === order.length - 1) { this.setState({ quotes: 'ready' }); this.addLog(T('Offerte normalizzate in euro e settimane', 'Quotes normalised to euros and weeks'), T('Automatico, entro i limiti', 'Automatic, within limits'), 'auto', 'norm'); } }, 900 * (i + 1)));
+  };
+  // quotes
+  const Q = { nord: { p: 24.9, wk: 4, pay: 60, cert: 0, val: 30 }, ferro: { p: 24.4, wk: 5, pay: 60, cert: 0, val: 15 }, iber: { p: 22.8, wk: 7, pay: 30, cert: 380, val: 30 }, anat: { p: 21.6, wk: 6, pay: 30, cert: -1, val: 20 } };
+  const qs = SUP.filter((x) => s.sel.indexOf(x.id) >= 0);
+  const shortName = (x) => x.name.split(' ')[0];
+  const normUndone = (s.log || []).some((l) => l.undoKey === 'norm' && l.undone);
+  const cellsFor = (fn) => qs.map((x, i) => { const here = i < s.arrived; return here ? fn(x, Q[x.id]) : { v: '…', fg: '#4A5670', w: '400', anim: 'pcpulse 1.2s ease-in-out infinite' }; });
+  const ready = s.quotes === 'ready';
+  const bestP = ready ? Math.min.apply(null, qs.map((x) => Q[x.id].p)) : -1;
+  const cell = (v, fg, w) => ({ v, fg: fg || '#E8ECF4', w: w || '400', anim: 'none' });
+  const qRows = [
+    [T('Prezzo unitario', 'Unit price'), (x, q) => cell(eur(q.p), q.p === bestP ? '#5BCB7E' : null, q.p === bestP ? '600' : null)],
+    [T('Totale (1.200 pz)', 'Total (1,200 pcs)'), (x, q) => cell(eurK(q.p * 1200 + Math.max(0, q.cert)))],
+    [T('Consegna', 'Delivery'), (x, q) => cell(normUndone ? (q.wk * 5) + T(' giorni lav.', ' working days') : q.wk + T(' settimane', ' weeks'), q.wk > 6 ? '#FF8A70' : null, q.wk > 6 ? '600' : null)],
+    [T('Pagamento', 'Payment'), (x, q) => cell(q.pay + T(' gg', ' days'))],
+    [T('Certificato 3.1', '3.1 certificate'), (x, q) => q.cert < 0 ? cell(T('Non disponibile', 'Not available'), '#FF8A70', '600') : cell(q.cert ? '+ ' + eurK(q.cert) : T('Incluso', 'Included'))],
+    [T('Validità', 'Valid for'), (x, q) => cell(q.val + T(' gg', ' days'))]
+  ].map(([l, fn]) => ({ l, cells: cellsFor(fn) }));
+  const okDeadline = (id) => Q[id].wk <= 6 && Q[id].cert >= 0;
+  const qActions = qs.map((x) => { const ok = okDeadline(x.id); return { l: T('Tratta con ', 'Negotiate with ') + shortName(x), cls: ok ? 'il-pri' : '', dis: ok ? 'false' : 'true', bg: ok ? (x.id === 'ferro' ? '#4589FF' : 'transparent') : 'transparent', fg: ok ? (x.id === 'ferro' ? '#FFFFFF' : '#E8ECF4') : '#4A5670', sh: ok && x.id !== 'ferro' ? 'inset 0 0 0 1px #A3AEC2' : ok ? 'none' : 'inset 0 0 0 1px #26314A', cursor: ok ? 'pointer' : 'not-allowed',
+    title: ok ? '' : T('Non rispetta la scadenza o il certificato richiesto', 'Misses the deadline or the required certificate'),
+    go: () => { if (!ok) return; this.setState({ view: 'neg', reached: 4, target: x.id, msg: null, sent: false, reply: false, ordered: false }); if (this.st().autonomy === 'auto') this.autoSend(x.id); } }; });
+  const insight = qs.some((x) => x.id === 'iber') && qs.some((x) => x.id === 'ferro')
+    ? T('Iberforja è la più economica ma consegna dopo la scadenza di 6 settimane e il certificato costa 380 € in più. Ferrotek rispetta i tempi ed è la base migliore per trattare.', 'Iberforja is the cheapest but delivers after the 6-week deadline and the certificate costs €380 extra. Ferrotek meets the deadline and is the best basis to negotiate.')
+    : T('Ho confrontato le offerte con la scadenza di 6 settimane e il certificato richiesto. Le offerte che non li rispettano non sono trattabili.', 'I checked the quotes against the 6-week deadline and the required certificate. Quotes that miss them cannot be negotiated.');
+  const q = { cols: '1.2fr ' + qs.map(() => 'minmax(0, 1fr)').join(' '), heads: qs.map(shortName), rows: qRows, ready, insight, actions: qActions,
+    status: ready ? T(qs.length + ' offerte su ' + qs.length + ' ricevute', qs.length + ' of ' + qs.length + ' quotes received') : T('Offerte in arrivo: ', 'Quotes arriving: ') + s.arrived + ' / ' + qs.length,
+    help: T('Puoi trattare solo con chi rispetta scadenza e certificato.', 'You can only negotiate with suppliers that meet the deadline and certificate.') };
+  // negotiation
+  const tgt = SUP.find((x) => x.id === s.target) || SUP[1];
+  const offer = { nord: 24.3, ferro: 23.9, iber: 22.5, anat: 21.6 }[tgt.id];
+  const sugg = Math.round(offer * 0.979 * 10) / 10;
+  const limit = s.limit === null ? 24 : parseNum(s.limit);
+  const over = !(sugg <= limit);
+  const defMsg = T('Grazie per la disponibilità. Con un ordine quadro da 4.800 pezzi l’anno possiamo chiudere a ', 'Thanks for the flexibility. With a framework order of 4,800 pieces a year we can close at ') + eur(sugg) + T('/pz, consegne mensili da 400 pezzi.', '/pc, with monthly deliveries of 400 pieces.');
+  const msg = s.msg === null ? (s.autonomy === 'suggest' ? '' : defMsg) : s.msg;
+  const undoLive = s.sent === 'auto' && Date.now() < (s.undoUntil || 0);
+  const thread = [
+    { who: shortName(tgt), text: T('Confermiamo ', 'We confirm ') + eur(Q[tgt.id].p) + T('/pz, consegna in ', '/pc, delivery in ') + Q[tgt.id].wk + T(' settimane, certificati inclusi.', ' weeks, certificates included.'), me: false },
+    { who: T('Tu', 'You'), text: T('Grazie. Valutiamo un ordine quadro su 12 mesi: è possibile rivedere il prezzo?', 'Thanks. We are considering a 12-month framework order: can the price be revised?'), me: true },
+    { who: shortName(tgt), text: T('Per un ordine quadro possiamo arrivare a ', 'For a framework order we can go to ') + eur(offer) + T('/pz.', '/pc.'), me: false }
+  ];
+  if (s.sent) thread.push({ who: s.sent === 'auto' ? T('Agente, per conto tuo', 'Agent, on your behalf') : T('Tu', 'You'), text: s.sentText, me: true, agent: s.sent === 'auto', undo: undoLive });
+  if (s.reply) thread.push({ who: shortName(tgt), text: T('Accettiamo ', 'We accept ') + eur(s.sentPrice || sugg) + T('/pz. Le inviamo la conferma d’ordine.', '/pc. We will send the order confirmation.'), me: false });
+  const sendNow = (by) => {
+    const text = by === 'auto' ? defMsg : msg;
+    this.setState({ sent: by, sentText: text, sentPrice: sugg, undoUntil: by === 'auto' ? Date.now() + 10000 : 0 });
+    this.addLog(T('Controproposta a ', 'Counter-offer at ') + eur(sugg) + T('/pz inviata a ', '/pc sent to ') + shortName(tgt), by === 'auto' ? T('Automatico, entro il limite di ', 'Automatic, within the limit of ') + eur(limit) : T('Approvata da A. Donati', 'Approved by A. Donati'), by === 'auto' ? 'auto' : 'ok');
+    this.mark(by === 'auto' ? 'auto' : 'approve');
+    if (by === 'auto') { const tick = () => { if (this.st().sent === 'auto' && Date.now() < this.st().undoUntil) { this.forceUpdate(); this.later(tick, 1000); } else this.forceUpdate(); }; this.later(tick, 1000); }
+    this.later(() => { if (this.st().sent) this.setState({ reply: true }); }, by === 'auto' ? 10500 : 1800);
+  };
+  this._sendNow = sendNow; this._over = over;
+  const A = (l, go, kind, dis) => ({ l, go: dis ? () => {} : go, dis: dis ? 'true' : 'false', cls: dis ? '' : kind === 'pri' ? 'il-pri' : 'il-sec', bg: dis ? '#1A2438' : kind === 'pri' ? '#4589FF' : 'transparent', fg: dis ? '#4A5670' : kind === 'pri' ? '#FFFFFF' : '#E8ECF4', sh: kind === 'pri' || dis ? 'none' : 'inset 0 0 0 1px #A3AEC2', cursor: dis ? 'not-allowed' : 'pointer' });
+  let ngActions = [];
+  if (!s.sent) {
+    if (s.autonomy === 'suggest' && s.msg === null) ngActions = [A(T('Usa come bozza', 'Use as draft'), () => this.setState({ msg: defMsg }), 'sec')];
+    else ngActions = [A(T('Approva e invia', 'Approve and send'), () => sendNow('me'), 'pri', over || !msg.trim())];
+  }
+  const ng = {
+    title: T('Trattativa con ', 'Negotiation with ') + shortName(tgt), thread: thread.map((m) => ({ who: m.who, text: m.text, side: m.me ? 'flex-end' : 'flex-start', bg: m.agent ? 'rgba(139,124,246,0.14)' : m.me ? '#16233D' : '#1A2438', bd: m.agent ? 'rgba(139,124,246,0.45)' : '#26314A', whoFg: m.agent ? '#A99DFA' : '#7C88A0', undo: !!m.undo })),
+    undoLabel: T('Annulla l’invio', 'Undo send') + ' (' + Math.max(0, Math.ceil(((s.undoUntil || 0) - Date.now()) / 1000)) + ' s)',
+    sugg: eur(sugg) + T('/pz', '/pc'), suggSub: T('controproposta suggerita, ', 'suggested counter-offer, ') + '−' + Math.round((1 - sugg / offer) * 100) + '%',
+    why: [T('Media pagata negli ultimi 12 mesi: ', 'Average paid in the last 12 months: ') + eur(23.1), T('Volume annuo stimato: 4.800 pz', 'Estimated annual volume: 4,800 pcs'), T('Offerta più bassa ricevuta: ', 'Lowest quote received: ') + eur(22.8) + T(', fuori scadenza', ', past the deadline')],
+    limit: s.limit === null ? (L === 'en' ? '24.00' : '24,00') : s.limit, overLimit: over && !s.sent,
+    tag: s.sent ? T('Inviata', 'Sent') : s.autonomy === 'suggest' ? T('Solo suggerimento', 'Suggestion only') : s.autonomy === 'auto' ? T('Entro i limiti', 'Within limits') : T('Da approvare', 'Needs approval'),
+    tagBg: s.sent ? 'rgba(91,203,126,0.12)' : 'rgba(255,122,92,0.12)', tagFg: s.sent ? '#5BCB7E' : '#FF8A70',
+    showDraft: !s.sent && !(s.autonomy === 'suggest' && s.msg === null), msg, actions: ngActions,
+    help: s.sent === 'auto' ? T('L’agente ha inviato entro il tuo limite. Hai 10 secondi per annullare.', 'The agent sent it within your limit. You have 10 seconds to undo.') : s.autonomy === 'suggest' ? T('In questa modalità l’agente non scrive al fornitore: suggerisce e basta.', 'In this mode the agent never writes to the supplier: it only suggests.') : s.autonomy === 'auto' ? T('In modalità automatica l’agente invia da solo solo se resta entro il limite.', 'In automatic mode the agent sends on its own only within the limit.') : T('Nulla parte senza la tua approvazione.', 'Nothing is sent without your approval.'),
+    canOrder: s.reply && !s.ordered, ordered: s.ordered
+  };
+  // log + autonomy
+  const KD = { ok: '#5BCB7E', auto: '#A99DFA', wait: '#FF8A70' };
+  const logRows = (s.log || []).slice().reverse().map((l) => ({ time: l.time, text: l.text, who: l.undone ? T('Annullata da A. Donati', 'Undone by A. Donati') : l.who, dot: l.undone ? '#4A5670' : KD[l.kind], fg: l.undone ? '#7C88A0' : '#E8ECF4', whoFg: '#7C88A0', strike: l.undone ? 'line-through' : 'none',
+    canUndo: !!l.undoKey && !l.undone, undo: () => { this.setState({ log: this.st().log.map((x) => x.id === l.id ? Object.assign({}, x, { undone: true }) : x) }); this.mark('undo'); this.toast(T('Normalizzazione annullata: le offerte tornano nelle unità originali.', 'Normalisation undone: quotes are back in their original units.')); } }));
+  const LV = [ ['suggest', T('Suggerisce soltanto', 'Suggest only'), T('Propone, non scrive e non invia nulla.', 'Proposes, never writes or sends.')], ['draft', T('Prepara bozze da approvare', 'Prepare drafts for approval'), T('Compila e scrive; invii tu.', 'Fills in and writes; you send.')], ['auto', T('Agisce entro limiti', 'Act within limits'), T('Invia da solo sotto il tuo limite, con 10 s per annullare.', 'Sends on its own under your limit, with 10 s to undo.')]];
+  const levels = LV.map(([k, l, d]) => ({ l, d, sel: s.autonomy === k ? 'true' : 'false', dot: s.autonomy === k ? '#A99DFA' : 'transparent', fg: s.autonomy === k ? '#E8ECF4' : '#A3AEC2', pick: () => { this.setState({ autonomy: k, msg: null }); if (k === 'auto') this.mark('auto-set'); this.addLog(T('Autonomia impostata: ', 'Autonomy set to: ') + l, 'A. Donati', 'ok'); } }));
+  const NOTES = {
+    rfq: { title: T('Richiesta d’offerta', 'Request for quotation'), items: [
+      { n: '1', h: T('Il contributo dell’AI ha un colore suo', 'AI contributions have their own color'), b: T('Il viola compare solo dove lavora l’agente: si distingue a colpo d’occhio cosa ha scritto la persona e cosa la macchina.', 'Violet appears only where the agent works: what the person wrote and what the machine wrote are distinct at a glance.'), s: 'Agentic UX' },
+      { n: '2', h: T('Confidenza per ogni campo', 'Confidence for every field'), b: T('Dove l’agente deduce invece di leggere, lo dice e chiede conferma. Prova a generare la bozza.', 'Where the agent infers instead of reading, it says so and asks for confirmation. Try generating the draft.'), s: T('Spiegabilità', 'Explainability') },
+      { n: '3', h: T('Niente invio con dati incerti', 'No sending with uncertain data'), b: T('Il pulsante resta bloccato, con il motivo scritto, finché il certificato non è confermato.', 'The button stays locked, with the reason written, until the certificate is confirmed.'), s: 'Human in the loop' }
+    ] },
+    sup: { title: T('Fornitori consigliati', 'Recommended suppliers'), items: [
+      { n: '1', h: T('Ogni posizione ha le sue ragioni', 'Every ranking has its reasons'), b: T('Certificati, tempi, storico: le ragioni accanto al punteggio, comprese quelle negative.', 'Certificates, lead times, history: reasons next to the score, negative ones included.'), s: T('Spiegabilità', 'Explainability') },
+      { n: '2', h: T('Il buyer controlla il criterio', 'The buyer controls the criteria'), b: T('Sposta i pesi: l’ordine cambia subito. L’agente propone, la persona decide cosa conta.', 'Move the weights: the order changes at once. The agent proposes, the person decides what matters.'), s: 'Interaction design' }
+    ] },
+    quo: { title: T('Confronto offerte', 'Quote comparison'), items: [
+      { n: '1', h: T('Offerte rese confrontabili', 'Quotes made comparable'), b: T('Valute, unità e tempi diversi diventano una tabella sola. La normalizzazione si può annullare dal registro.', 'Different currencies, units and lead times become one table. Normalisation can be undone from the activity log.'), s: T('Visualizzazione dati', 'Data visualization') },
+      { n: '2', h: T('Un consiglio con il compromesso dichiarato', 'Advice with the trade-off stated'), b: T('L’agente non dice solo chi è più economico: spiega cosa si perde scegliendolo.', 'The agent does not just name the cheapest: it explains what you give up by choosing it.'), s: 'UX writing' },
+      { n: '3', h: T('Le opzioni non valide sono spiegate', 'Invalid options are explained'), b: T('Chi non rispetta scadenza o certificato non è trattabile, e il motivo è scritto sul pulsante.', 'Suppliers missing the deadline or certificate cannot be negotiated with, and the button says why.'), s: T('Prevenzione degli errori', 'Error prevention') }
+    ] },
+    neg: { title: T('Trattativa', 'Negotiation'), items: [
+      { n: '1', h: T('Un limite come guardrail', 'A limit as a guardrail'), b: T('Prova a scendere sotto la controproposta: l’invio si blocca e il messaggio spiega cosa fare.', 'Try going below the counter-offer: sending is blocked and the message explains what to do.'), s: 'Human in the loop' },
+      { n: '2', h: T('Tre livelli di autonomia', 'Three levels of autonomy'), b: T('Cambia l’autonomia dal registro: suggerimento, bozza da approvare o invio automatico con 10 secondi per annullare.', 'Change autonomy from the activity log: suggestion, draft for approval, or automatic sending with 10 seconds to undo.'), s: 'Agentic UX' }
+    ] },
+    log: { title: T('Registro dell’agente', 'Agent activity log'), items: [
+      { n: '1', h: T('Ogni azione è tracciata', 'Every action is traced'), b: T('Chi ha fatto cosa e chi l’ha approvato: in B2B serve anche per audit e responsabilità.', 'Who did what and who approved it: in B2B it also serves audits and accountability.'), s: T('Fiducia e trasparenza', 'Trust and transparency') },
+      { n: '2', h: T('L’autonomia si regola, non si subisce', 'Autonomy is set, not imposed'), b: T('Il buyer sceglie quanto delegare. I fornitori nuovi richiedono sempre approvazione.', 'The buyer chooses how much to delegate. New suppliers always need approval.'), s: 'Agentic UX' }
+    ] }
+  };
+  const tryDefs = [
+    { k: 'approve', l: T('Genera la RFQ, conferma il certificato e approva una controproposta', 'Generate the RFQ, confirm the certificate and approve a counter-offer') },
+    { k: 'weights', l: T('Cambia i pesi e guarda riordinarsi i fornitori', 'Change the weights and watch suppliers re-rank') },
+    { k: 'auto', l: T('Imposta «Agisce entro limiti» e lascia inviare l’agente', 'Set “Act within limits” and let the agent send') },
+    { k: 'undo', l: T('Annulla un’azione automatica dal registro', 'Undo an automatic action from the log') }
+  ];
+  const skills = ['Agentic UX', T('Pattern di interazione AI', 'AI interaction patterns'), 'IBM Carbon', T('Design system', 'Design system'), T('Ricerca e benchmark', 'Research and benchmarking'), T('Prototipazione', 'Prototyping'), 'WCAG 2.1'];
+  const sh = this.shared(s, t, NOTES[s.view], tryDefs, skills);
+  const autoLabel = { suggest: T('Agente: solo suggerimenti', 'Agent: suggestions only'), draft: T('Agente: bozza da approvare', 'Agent: draft for approval'), auto: T('Agente: agisce entro limiti', 'Agent: acts within limits') }[s.autonomy];
+  return Object.assign(sh, this.backLink(this.st().lang), {
+    t, steps, autoChip: autoLabel,
+    vRfq: s.view === 'rfq', vSup: s.view === 'sup', vQuo: s.view === 'quo', vNeg: s.view === 'neg', vLog: s.view === 'log',
+    req, onReq: (e) => this.setState({ req: e.target.value }), generate, genLabel: s.rfq === 'ready' ? T('Rigenera la bozza', 'Regenerate the draft') : T('Prepara la bozza RFQ', 'Prepare the RFQ draft'),
+    rfqEmpty: s.rfq === 'empty', rfqThinking: s.rfq === 'thinking', rfqReady: s.rfq === 'ready', thinking, fields, draftBd: s.rfq === 'ready' ? 'rgba(139,124,246,0.45)' : '#26314A',
+    certPending: s.cert === 'pending',
+    certYes: () => { this.setState({ cert: 'yes' }); this.addLog(T('Certificato 3.1 confermato', '3.1 certificate confirmed'), 'A. Donati', 'ok'); },
+    certNo: () => { this.setState({ cert: 'no' }); this.addLog(T('Certificato corretto in 2.2', 'Certificate corrected to 2.2'), 'A. Donati', 'ok'); },
+    findCls: canFind ? 'il-pri' : '', findDis: canFind ? 'false' : 'true', findBg: canFind ? '#4589FF' : '#1A2438', findFg: canFind ? '#FFFFFF' : '#4A5670', findCursor: canFind ? 'pointer' : 'not-allowed',
+    findHelp: canFind ? T('Tutti i campi sono confermati.', 'All fields are confirmed.') : T('Conferma il certificato per continuare.', 'Confirm the certificate to continue.'),
+    find: () => { if (!canFind) return; this.setState({ view: 'sup', reached: Math.max(s.reached, 2) }); },
+    sup, weights,
+    sendCls: nSel ? 'il-pri' : '', sendDis: nSel ? 'false' : 'true', sendBg: nSel ? '#4589FF' : '#1A2438', sendFg: nSel ? '#FFFFFF' : '#4A5670',
+    sendLabel: nSel ? T('Invia RFQ a ', 'Send RFQ to ') + nSel + T(nSel === 1 ? ' fornitore' : ' fornitori', nSel === 1 ? ' supplier' : ' suppliers') : T('Seleziona almeno un fornitore', 'Select at least one supplier'), sendRfq,
+    q, ng, onLimit: (e) => this.setState({ limit: e.target.value }), onMsg: (e) => this.setState({ msg: e.target.value }),
+    undoSend: () => { this.setState({ sent: false, undoUntil: 0, reply: false }); const lg = this.st().log; const last = lg[lg.length - 1]; if (last) this.setState({ log: lg.map((x) => x.id === last.id ? Object.assign({}, x, { undone: true }) : x) }); this.mark('undo'); this.toast(T('Invio annullato. Il fornitore non riceverà il messaggio.', 'Send undone. The supplier will not receive the message.')); },
+    order: () => { this.setState({ ordered: true }); this.addLog(T('Ordine ORD-2026-311 creato', 'Order ORD-2026-311 created'), 'A. Donati', 'ok'); this.toast(T('Ordine creato e inviato a ', 'Order created and sent to ') + shortName(tgt) + '.'); },
+    logRows, logEmpty: !(s.log || []).length, levels, limitFmt: eur(limit), goLog: () => this.setState({ view: 'log' }),
+    hasToast: !!s.toast, toast: s.toast, closeToast: () => this.setState({ toast: null })
+  });
+}
+autoSend(id) {
+  this.later(() => { const s = this.st(); if (s.view === 'neg' && !s.sent && s.autonomy === 'auto') { this.renderVals(); if (this._sendNow && !this._over) this._sendNow('auto'); } }, 1200);
+}
+}
+</script>
+</body>
+</html>

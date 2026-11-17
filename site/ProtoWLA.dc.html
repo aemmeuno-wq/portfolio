@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Prototipo Workload Automation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111110}
+button{font:inherit;color:inherit}
+.pc-btn{cursor:pointer;border:0;background:none;padding:0;margin:0}
+.pc-btn:focus-visible,.pc-in:focus-visible{outline:2px solid #D6A27F;outline-offset:2px}
+.pc-ch:hover{color:#FFFFFF}
+@keyframes pcspin{to{transform:rotate(360deg)}}
+@keyframes pcpulse{0%,100%{opacity:1}50%{opacity:0.45}}
+@keyframes pcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition:none !important}}
+
+.wl-row:hover{background:#EAECEE !important}
+.wl-pri:hover{background:#0064D9 !important}
+.wl-sec:hover{background:#EAECEE !important}
+.wl-lnk:hover{text-decoration:underline}
+.wl-in:focus{outline:2px solid #0032A5;outline-offset:1px}
+.pc-back:hover{border-color:#ECEBE6 !important}
+.pc-back:focus-visible{outline:2px solid #D6A27F;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #111110; color: #ECEBE6; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100%">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px clamp(16px, 2.4vw, 32px); border-bottom: 1px solid #2E2D2A">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-width: 0">
+<a href="{{backHref}}" onClick="{{backClick}}" class="pc-back" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid #3A3935; border-radius: 999px; color: #ECEBE6; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{backLabel}}</a>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; color: #9C9A93">{{t.kicker}}</span>
+<span style="font-size: 19px; font-weight: 500; letter-spacing: -0.01em">{{t.title}}</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 14px">
+<div role="group" aria-label="{{t.langLabel}}" style="display: flex; padding: 3px; border: 1px solid #3A3935; border-radius: 999px">
+<button type="button" class="pc-btn" aria-pressed="{{ch.itP}}" onClick="{{ch.setIt}}" style="min-width: 44px; height: 32px; border-radius: 999px; background: {{ch.itBg}}; color: {{ch.itFg}}; font-weight: 500">IT</button>
+<button type="button" class="pc-btn" aria-pressed="{{ch.enP}}" onClick="{{ch.setEn}}" style="min-width: 44px; height: 32px; border-radius: 999px; background: {{ch.enBg}}; color: {{ch.enFg}}; font-weight: 500">EN</button>
+</div>
+<button type="button" class="pc-btn" role="switch" aria-checked="{{ch.notesP}}" onClick="{{ch.toggleNotes}}" style="height: 40px; display: inline-flex; align-items: center; gap: 10px; color: #ECEBE6">
+<span style="width: 36px; height: 20px; border-radius: 999px; background: {{ch.trackBg}}; display: inline-flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: {{ch.knobJ}}; transition: background 160ms ease-out"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{ch.knobBg}}"></span></span>{{t.notesToggle}}</button>
+<button type="button" class="pc-btn pc-ch" onClick="{{ch.reset}}" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; color: #C4C2BB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>{{t.reset}}</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 999 1 760px; min-width: 0; overflow-x: auto; padding: clamp(12px, 2vw, 28px)">
+<div style="min-width: 1000px; height: 780px; position: relative; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #F5F6F7; color: #1D2D3E; font-family: '72', '72full', Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.4; box-shadow: 0 12px 40px rgba(0,0,0,0.35)">
+
+<header style="height: 52px; flex-shrink: 0; background: #FFFFFF; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 2px 4px rgba(34,53,72,0.12); display: flex; align-items: center; gap: 14px; padding: 0 16px; position: relative; z-index: 2">
+<button type="button" class="pc-btn wl-lnk" onClick="{{goMonitor}}" style="font-weight: 700; font-size: 16px; color: #1D2D3E">Workload Automation</button>
+<span style="color: #556B82">{{sub}}</span>
+<div style="margin-left: auto; position: relative; display: flex; align-items: center; gap: 10px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: -3px; left: -30px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<span id="wl-role-l" style="font-size: 13px; color: #556B82">{{t.viewAs}}</span>
+<div role="radiogroup" aria-labelledby="wl-role-l" style="display: flex; height: 32px; border: 1px solid #BCC3CA; border-radius: 8px; overflow: hidden">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{r.sel}}" class="pc-btn" onClick="{{r.pick}}" style="padding: 0 12px; font-size: 13px; font-weight: {{r.w}}; background: {{r.bg}}; color: {{r.fg}}; box-shadow: {{r.sh}}">{{r.label}}</button></sc-for>
+</div>
+</div>
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #0070F2; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">AD</span>
+</header>
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; position: relative">
+
+<!-- MONITOR -->
+<sc-if value="{{vMonitor}}" hint-placeholder-val="{{ true }}">
+<div style="animation: pcin 220ms ease-out">
+<div style="background: #FFFFFF; padding: 18px 28px 0 28px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E5E5E5">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">{{t.monitor}}</h1>
+<div style="display: flex; gap: 8px; align-items: center">
+<div style="position: relative; display: flex; align-items: center"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#556B82" stroke-width="1.8" aria-hidden="true" style="position: absolute; left: 10px"><circle cx="8.5" cy="8.5" r="5"></circle><path d="M12.5 12.5l4.5 4.5"></path></svg><input class="wl-in pc-in" aria-label="{{t.search}}" placeholder="{{t.search}}" value="{{q}}" onChange="{{onQ}}" style="width: 220px; height: 34px; box-sizing: border-box; padding: 0 10px 0 30px; border: 1px solid #BCC3CA; border-bottom-color: #556B82; border-radius: 6px; background: #FFFFFF; font: inherit; color: #1D2D3E"></div>
+<button type="button" class="pc-btn wl-pri" onClick="{{openCreate}}" style="height: 34px; padding: 0 14px; border-radius: 8px; background: #0070F2; color: #FFFFFF; font-weight: 700">{{t.newJob}}</button>
+</div>
+</div>
+<div role="tablist" aria-label="{{t.filters}}" style="position: relative; display: flex; gap: 28px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: -3px; left: -30px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{tb.sel}}" class="pc-btn" onClick="{{tb.pick}}" style="padding: 6px 0 12px 0; color: {{tb.fg}}; font-weight: {{tb.w}}; box-shadow: inset 0 -3px 0 {{tb.bar}}">{{tb.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 18px; padding: 18px 28px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{opBanner}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: {{banner.bg}}; border: 1px solid {{banner.bd}}; border-radius: 8px"><span aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; background: {{banner.dot}}; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{banner.icon}}</span><span style="flex: 1">{{banner.text}}</span><sc-if value="{{banner.hasBtn}}" hint-placeholder-val="{{ true }}"><button type="button" class="pc-btn wl-lnk" onClick="{{openFailed}}" style="color: #0064D9; font-weight: 700">{{t.openJob}}</button></sc-if></div></sc-if>
+<div role="table" aria-label="{{t.monitor}}" style="position: relative; background: #FFFFFF; border-radius: 12px; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 1px 3px rgba(34,53,72,0.12); overflow: hidden">
+<div role="row" style="display: grid; grid-template-columns: {{cols}}; gap: 12px; align-items: center; height: 40px; padding: 0 16px; color: #556B82; font-weight: 700; border-bottom: 1px solid #E5E5E5">
+<sc-for list="{{heads}}" as="h" hint-placeholder-count="4"><span role="columnheader" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{h}}</span></sc-for>
+</div>
+<sc-for list="{{rows}}" as="j" hint-placeholder-count="10">
+<button type="button" role="row" class="pc-btn wl-row" onClick="{{j.open}}" style="position: relative; width: 100%; display: grid; grid-template-columns: {{cols}}; gap: 12px; align-items: center; height: {{rowH}}; padding: 0 16px; border-bottom: 1px solid #EEF0F2; text-align: left; background: {{j.bg}}; box-shadow: inset 4px 0 0 {{j.bar}}">
+<sc-if value="{{j.mk}}" hint-placeholder-val="{{ false }}"><sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if></sc-if>
+<sc-for list="{{j.cells}}" as="cl" hint-placeholder-count="4"><span role="cell" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{cl.fg}}; font-weight: {{cl.w}}; font-family: {{cl.ff}}"><sc-if value="{{cl.pill}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: {{cl.pbg}}; color: {{cl.pfg}}; border: 1px solid {{cl.pbd}}">{{cl.v}}</span></sc-if><sc-if value="{{cl.txt}}" hint-placeholder-val="{{ true }}">{{cl.v}}</sc-if></span></sc-for>
+</button>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 32px 16px; text-align: center; color: #556B82">{{t.empty}}</div></sc-if>
+</div>
+</div>
+<sc-if value="{{showKpi}}" hint-placeholder-val="{{ false }}">
+<div style="width: 230px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; position: relative">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">4</span></sc-if>
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="3"><div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 1px 3px rgba(34,53,72,0.12); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">{{k.l}}</span><span style="font-size: 12px; color: #556B82">{{k.s}}</span><span style="font-size: 30px; line-height: 1.15; color: {{k.fg}}">{{k.v}}</span></div></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- DETAIL -->
+<sc-if value="{{vDetail}}" hint-placeholder-val="{{ false }}">
+<div style="animation: pcin 220ms ease-out">
+<div style="background: #FFFFFF; padding: 16px 28px 18px 28px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E5E5E5">
+<span style="font-size: 13px"><button type="button" class="pc-btn wl-lnk" onClick="{{goMonitor}}" style="color: #0064D9">{{t.monitor}}</button><span style="color: #556B82">&nbsp;/&nbsp;Job {{d.n}}</span></span>
+<div style="display: flex; align-items: center; gap: 12px"><h1 style="margin: 0; font-size: 22px; font-weight: 700">Job {{d.n}} · {{d.name}}</h1><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: {{d.pbg}}; color: {{d.pfg}}; border: 1px solid {{d.pbd}}">{{d.status}}</span>
+<sc-if value="{{d.hasTicket}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #E1F4FF; color: #0064D9">INC-0605</span></sc-if></div>
+<div style="display: flex; gap: 36px; font-size: 13px; position: relative">
+<sc-for list="{{d.facts}}" as="f" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; gap: 2px"><span style="color: #556B82">{{f.l}}</span><span style="font-weight: 700; color: {{f.fg}}; font-family: {{f.ff}}">{{f.v}}</span></span></sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 18px; padding: 18px 28px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; background: #FFFFFF; border-radius: 12px; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 1px 3px rgba(34,53,72,0.12); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">{{d.whatTitle}}</h2>
+<p style="margin: 0; line-height: 1.5">{{d.what}}</p>
+</div>
+<sc-if value="{{d.showLog}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 1px 3px rgba(34,53,72,0.12); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">{{t.log}}</h2>
+<div style="background: #F5F6F7; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px">
+<sc-for list="{{d.log}}" as="l" hint-placeholder-count="6"><span style="color: {{l.fg}}">{{l.x}}</span></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{d.showParams}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 1px 3px rgba(34,53,72,0.12); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">{{t.advParams}}</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; font-size: 13px">
+<sc-for list="{{d.params}}" as="p" hint-placeholder-count="6"><label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{p.l}}</span><input class="wl-in pc-in" value="{{p.v}}" onChange="{{p.on}}" style="height: 32px; box-sizing: border-box; padding: 0 8px; border: 1px solid #BCC3CA; border-bottom-color: #556B82; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1D2D3E"></label></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{d.showCause}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; display: flex; gap: 10px; padding: 12px 14px; background: {{d.causeBg}}; border: 1px solid {{d.causeBd}}; border-radius: 8px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<span aria-hidden="true" style="flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: {{d.causeDot}}; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{d.causeIcon}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">{{d.causeTitle}}</span><span>{{d.cause}}</span></span>
+</div>
+</sc-if>
+<div style="position: relative; background: #FFFFFF; border-radius: 12px; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 1px 3px rgba(34,53,72,0.12); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if>
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">{{t.actions}}</h2>
+<sc-if value="{{d.running}}" hint-placeholder-val="{{ false }}"><span role="status" style="display: flex; align-items: center; gap: 10px; height: 36px"><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 2px solid #0070F2; border-top-color: transparent; animation: pcspin 0.8s linear infinite"></span>{{t.runningOn4}}</span></sc-if>
+<sc-for list="{{d.actions}}" as="a" hint-placeholder-count="2"><button type="button" class="pc-btn {{a.cls}}" onClick="{{a.go}}" style="min-height: 36px; padding: 6px 14px; border-radius: 8px; text-align: left; font-weight: 700; background: {{a.bg}}; color: {{a.fg}}; border: 1px solid {{a.bd}}">{{a.l}}</button></sc-for>
+<span style="font-size: 12px; color: #556B82">{{d.helper}}</span>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- TICKET -->
+<sc-if value="{{vTicket}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 28px; display: flex; gap: 18px; align-items: flex-start; animation: pcin 220ms ease-out">
+<div style="flex: 1; min-width: 0; background: #FFFFFF; border-radius: 12px; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 1px 3px rgba(34,53,72,0.12); padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px"><button type="button" class="pc-btn wl-lnk" onClick="{{goDetail}}" style="color: #0064D9">Job 05</button><span style="color: #556B82">&nbsp;/&nbsp;{{t.newTicket}}</span></span>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">{{t.newTicket}} INC-0605</h1>
+<div style="position: relative; display: flex; gap: 10px; padding: 10px 14px; background: #E1F4FF; border: 1px solid #0070F2; border-radius: 8px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<span aria-hidden="true" style="flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: #0070F2; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">i</span><span>{{t.prefilled}}</span></div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: -3px; left: -30px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.tTitle}} *</span><input class="wl-in pc-in" value="{{tk.title}}" onChange="{{tk.onTitle}}" aria-invalid="{{tk.inv}}" style="height: 36px; box-sizing: border-box; padding: 0 10px; border: 1px solid {{tk.bd}}; border-bottom-color: {{tk.bdb}}; border-radius: 4px; font: inherit; color: #1D2D3E"></label>
+<sc-if value="{{tk.err}}" hint-placeholder-val="{{ false }}"><span role="alert" style="grid-column: 1 / -1; margin-top: -8px; font-size: 12px; color: #AA0808">{{t.titleErr}}</span></sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.priority}}</span><select class="wl-in pc-in" value="{{tk.prio}}" onChange="{{tk.onPrio}}" style="height: 36px; padding: 0 8px; border: 1px solid #BCC3CA; border-bottom-color: #556B82; border-radius: 4px; font: inherit; color: #1D2D3E; background: #FFFFFF"><sc-for list="{{tk.prios}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.assignee}}</span><select class="wl-in pc-in" value="{{tk.team}}" onChange="{{tk.onTeam}}" style="height: 36px; padding: 0 8px; border: 1px solid #BCC3CA; border-bottom-color: #556B82; border-radius: 4px; font: inherit; color: #1D2D3E; background: #FFFFFF"><sc-for list="{{tk.teams}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.description}}</span><span style="min-height: 64px; box-sizing: border-box; padding: 8px 10px; border: 1px solid #BCC3CA; border-bottom-color: #556B82; border-radius: 4px; line-height: 1.5; background: #FAFAFA">{{t.tDesc}}</span></label>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px">
+<button type="button" class="pc-btn wl-sec" onClick="{{goDetail}}" style="height: 36px; padding: 0 14px; border-radius: 8px; color: #0064D9; font-weight: 700">{{t.cancel}}</button>
+<button type="button" class="pc-btn wl-pri" onClick="{{tk.send}}" style="height: 36px; padding: 0 14px; border-radius: 8px; background: #0070F2; color: #FFFFFF; font-weight: 700">{{t.send}}</button>
+</div>
+</div>
+<div style="width: 280px; flex-shrink: 0; position: relative; background: #FFFFFF; border-radius: 12px; box-shadow: 0 0 2px rgba(34,53,72,0.15), 0 1px 3px rgba(34,53,72,0.12); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if>
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">{{t.context}}</h2>
+<sc-for list="{{tk.att}}" as="a" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid #E5E5E5"><span style="font-weight: 700; color: #0064D9">{{a.n}}</span><span style="font-size: 13px; color: #556B82">{{a.m}}</span></div></sc-for>
+<span style="font-weight: 700; margin-top: 6px">{{t.notify}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 13px; background: #EFF1F2; font-size: 13px">{{tk.team}}</span><span style="height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 13px; background: #EFF1F2; font-size: 13px">Operations Manager</span></div>
+</div>
+</div>
+</sc-if>
+
+</main>
+
+<sc-if value="{{vCreate}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 8; background: rgba(29,45,62,0.45); display: flex; align-items: center; justify-content: center; animation: pcin 160ms ease-out">
+<div role="dialog" aria-modal="true" aria-labelledby="wl-new-t" style="width: 560px; max-height: 720px; overflow-y: auto; background: #FFFFFF; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column">
+<div style="padding: 18px 22px 8px 22px"><h2 id="wl-new-t" style="margin: 0; font-size: 18px; font-weight: 700">{{t.newJob}}</h2></div>
+<div style="padding: 8px 22px 16px 22px; display: flex; flex-direction: column; gap: 14px">
+<label style="position: relative; display: flex; flex-direction: column; gap: 4px"><sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if><span style="color: #556B82">{{t.jobName}} *</span><input class="wl-in pc-in" value="{{nj.name}}" onChange="{{nj.onName}}" placeholder="{{t.jobNamePh}}" aria-invalid="{{nj.inv}}" style="height: 36px; box-sizing: border-box; padding: 0 10px; border: 1px solid {{nj.bd}}; border-bottom-color: {{nj.bdb}}; border-radius: 4px; font: inherit; color: #1D2D3E"></label>
+<sc-if value="{{nj.err}}" hint-placeholder-val="{{ false }}"><span role="alert" style="margin-top: -8px; font-size: 12px; color: #AA0808">{{t.jobNameErr}}</span></sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px">
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.template}}</span><select class="wl-in pc-in" value="{{nj.tpl}}" onChange="{{nj.onTpl}}" style="height: 36px; padding: 0 8px; border: 1px solid #BCC3CA; border-bottom-color: #556B82; border-radius: 4px; font: inherit; color: #1D2D3E; background: #FFFFFF"><sc-for list="{{nj.tpls}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.startAt}}</span><select class="wl-in pc-in" value="{{nj.time}}" onChange="{{nj.onTime}}" style="height: 36px; padding: 0 8px; border: 1px solid #BCC3CA; border-bottom-color: #556B82; border-radius: 4px; font: inherit; color: #1D2D3E; background: #FFFFFF"><sc-for list="{{nj.times}}" as="o" hint-placeholder-count="4"><option value="{{o}}">{{o}}</option></sc-for></select></label>
+</div>
+<span style="font-size: 13px; color: #556B82">{{t.autoAgent}}</span>
+<div style="position: relative">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<button type="button" class="pc-btn wl-lnk" aria-expanded="{{nj.advP}}" onClick="{{nj.toggleAdv}}" style="display: flex; align-items: center; gap: 6px; color: #0064D9; font-weight: 700"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="transform: {{nj.chev}}; transition: transform 160ms"><path d="M6 3l5 5-5 5"></path></svg>{{nj.advLabel}}</button>
+</div>
+<sc-if value="{{nj.adv}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; padding: 14px; background: #F5F6F7; border-radius: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.retries}}</span><select class="wl-in pc-in" value="{{nj.retry}}" onChange="{{nj.onRetry}}" style="height: 34px; padding: 0 8px; border: 1px solid #BCC3CA; border-radius: 4px; font: inherit; background: #FFFFFF; color: #1D2D3E"><option value="0">0</option><option value="1">1</option><option value="3">3</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">Timeout</span><select class="wl-in pc-in" value="{{nj.timeout}}" onChange="{{nj.onTimeout}}" style="height: 34px; padding: 0 8px; border: 1px solid #BCC3CA; border-radius: 4px; font: inherit; background: #FFFFFF; color: #1D2D3E"><option value="15 min">15 min</option><option value="30 min">30 min</option><option value="60 min">60 min</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.dependsOn}}</span><select class="wl-in pc-in" value="{{nj.dep}}" onChange="{{nj.onDep}}" style="height: 34px; padding: 0 8px; border: 1px solid #BCC3CA; border-radius: 4px; font: inherit; background: #FFFFFF; color: #1D2D3E"><sc-for list="{{nj.deps}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="color: #556B82">{{t.memory}}</span><select class="wl-in pc-in" value="{{nj.mem}}" onChange="{{nj.onMem}}" style="height: 34px; padding: 0 8px; border: 1px solid #BCC3CA; border-radius: 4px; font: inherit; background: #FFFFFF; color: #1D2D3E"><option value="256 MB">256 MB</option><option value="512 MB">512 MB</option><option value="1 GB">1 GB</option></select></label>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px 18px 22px; border-top: 1px solid #E5E5E5">
+<button type="button" class="pc-btn wl-sec" onClick="{{closeCreate}}" style="height: 36px; padding: 0 14px; border-radius: 8px; color: #0064D9; font-weight: 700">{{t.cancel}}</button>
+<button type="button" class="pc-btn wl-pri" onClick="{{nj.create}}" style="height: 36px; padding: 0 14px; border-radius: 8px; background: #0070F2; color: #FFFFFF; font-weight: 700">{{t.create}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9; max-width: 460px; display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 8px; background: #1D2D3E; color: #FFFFFF; box-shadow: 0 6px 18px rgba(0,0,0,0.3); animation: pcin 200ms ease-out"><span style="font-size: 14px">{{toast}}</span><button type="button" class="pc-btn" onClick="{{closeToast}}" aria-label="{{t.close}}" style="width: 24px; height: 24px; color: #FFFFFF">×</button></div>
+</sc-if>
+
+</div>
+</div>
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="{{t.notesKicker}}" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 2.4vw, 32px) 40px clamp(16px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 32px; border-left: 1px solid #2E2D2A">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #9C9A93">{{t.notesKicker}}</span>
+<span aria-live="polite" style="font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">{{nt.title}}</span>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<sc-for list="{{nt.items}}" as="n" hint-placeholder-count="3">
+<li style="display: flex; gap: 14px">
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center">{{n.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-weight: 500; line-height: 1.3">{{n.h}}</span>
+<span style="font-size: 15px; color: #C4C2BB; line-height: 1.5; text-wrap: pretty">{{n.b}}</span>
+<span style="align-self: flex-start; font-size: 12px; color: #D6A27F; border: 1px solid #4A3C31; border-radius: 999px; padding: 2px 10px">{{n.s}}</span>
+</div>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #2E2D2A">
+<span style="font-size: 13px; color: #9C9A93">{{t.tryTitle}} · {{tryCount}}</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{tries}}" as="r" hint-placeholder-count="4">
+<li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: {{r.fg}}"><span aria-hidden="true" style="flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{r.ring}}; background: {{r.fill}}; color: #111110; font-size: 11px; line-height: 15px; text-align: center; font-weight: 700">{{r.mark}}</span><span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{r.sr}}</span>{{r.label}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #2E2D2A">
+<span style="font-size: 13px; color: #9C9A93">{{t.skillsTitle}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{skills}}" as="k" hint-placeholder-count="6">
+<span style="font-size: 13px; color: #ECEBE6; background: #1E1D1B; border: 1px solid #2E2D2A; border-radius: 999px; padding: 4px 12px">{{k}}</span>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #9C9A93; line-height: 1.5">{{t.disclaimer}}</span>
+</div>
+</aside>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onClose":{"editor":null},"startLang":{"editor":"enum","default":"it","options":["it","en"]},"backTo":{"editor":"enum","default":"scura","options":["scura","chiara","esplorativa"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+defaults() {
+  return { lang: this.props.startLang === 'en' ? 'en' : 'it', notes: true, role: 'mgr', view: 'monitor', modalCreate: false, tab: 'all', q: '', tried: {}, toast: null,
+    job05: 'failed', ticket: false, escalated: false, tkTitle: null, tkPrio: 'high', tkTeam: null, tkErr: false,
+    created: [], nName: '', nTpl: null, nTime: '22:00', nAdv: null, nRetry: '1', nTimeout: '30 min', nDep: null, nMem: '512 MB', nErr: false,
+    pMem: '512 MB', pRetry: '0', pTimeout: '15 min' };
+}
+
+st() { return Object.assign({}, this.defaults(), this.state || {}); }
+set(p) { this.setState(p); }
+mark(key) { const tr = Object.assign({}, (this.state && this.state.tried) || {}); if (!tr[key]) { tr[key] = true; this.setState({ tried: tr }); } }
+later(fn, ms) { this._timers = this._timers || []; this._timers.push(setTimeout(fn, ms)); }
+componentWillUnmount() { (this._timers || []).forEach(clearTimeout); if (this._iv) clearInterval(this._iv); }
+toast(msg) { this.setState({ toast: msg, toastId: Date.now() }); const id = Date.now(); this._lastToast = id; this.later(() => { if (this._lastToast === id) this.setState({ toast: null }); }, 4200); }
+shared(s, t, notesMap, tryDefs, skills) {
+  const on = (a) => a ? { bg: '#ECEBE6', fg: '#111110', p: 'true' } : { bg: 'transparent', fg: '#C4C2BB', p: 'false' };
+  const it = on(s.lang === 'it'), en = on(s.lang === 'en');
+  const tried = s.tried || {};
+  const tries = tryDefs.map((d) => { const done = !!tried[d.k]; return { label: d.l, fg: done ? '#9C9A93' : '#ECEBE6', ring: done ? '#D6A27F' : '#5A5852', fill: done ? '#D6A27F' : 'transparent', mark: done ? '✓' : '', sr: done ? t.done + ': ' : '' }; });
+  const doneN = tryDefs.filter((d) => tried[d.k]).length;
+  return {
+    notes: !!s.notes,
+    ch: {
+      itP: it.p, itBg: it.bg, itFg: it.fg, enP: en.p, enBg: en.bg, enFg: en.fg,
+      setIt: () => this.set({ lang: 'it' }), setEn: () => this.set({ lang: 'en' }),
+      notesP: s.notes ? 'true' : 'false', trackBg: s.notes ? '#D6A27F' : '#3A3935', knobJ: s.notes ? 'flex-end' : 'flex-start', knobBg: s.notes ? '#111110' : '#9C9A93',
+      toggleNotes: () => this.set({ notes: !s.notes }),
+      reset: () => { (this._timers || []).forEach(clearTimeout); this._timers = []; this.setState(Object.assign(this.defaults(), { lang: s.lang, notes: s.notes, tried: {} })); }
+    },
+    nt: notesMap,
+    tries, tryCount: doneN + ' / ' + tryDefs.length,
+    skills
+  };
+}
+
+strings(lang) {
+  const it = {
+    kicker: 'Prototipo interattivo · dati di esempio', title: 'Workload Automation · tre livelli di complessità', langLabel: 'Lingua', notesToggle: 'Note di design', reset: 'Ricomincia',
+    notesKicker: 'Note di design', tryTitle: 'Prova a', skillsTitle: 'Competenze del CV in questo progetto', done: 'Fatto', disclaimer: 'Ricostruzione illustrativa: dati, nomi e numeri sono di esempio.',
+    viewAs: 'Vista', monitor: 'Monitor dei job', search: 'Cerca job', newJob: 'Nuovo job', filters: 'Filtri', empty: 'Nessun job corrisponde alla ricerca.', openJob: 'Apri il job',
+    log: 'Log di esecuzione', advParams: 'Parametri avanzati', actions: 'Azioni', runningOn4: 'In esecuzione su AGENT-04…', newTicket: 'Nuovo ticket',
+    prefilled: 'Campi compilati dal contesto dell’errore del job 05. Controlla e invia.', tTitle: 'Titolo', titleErr: 'Il titolo è obbligatorio.', priority: 'Priorità', assignee: 'Assegnato a', description: 'Descrizione',
+    tDesc: 'Exit 137 su AGENT-02 alle 07:02. Memoria disponibile 128 MB su 512 richiesti. Log e metriche dell’agente allegati.', cancel: 'Annulla', send: 'Invia ticket', context: 'Contesto allegato', notify: 'Notifica a',
+    jobName: 'Nome del job', jobNamePh: 'Ad esempio Backup notturno CRM', jobNameErr: 'Inserisci un nome per il job.', template: 'Modello', startAt: 'Avvio', autoAgent: 'L’agente viene scelto in automatico in base al carico.',
+    retries: 'Tentativi automatici', dependsOn: 'Dipende da', memory: 'Memoria richiesta', create: 'Crea job', close: 'Chiudi'
+  };
+  const en = {
+    kicker: 'Interactive prototype · sample data', title: 'Workload Automation · three levels of complexity', langLabel: 'Language', notesToggle: 'Design notes', reset: 'Start over',
+    notesKicker: 'Design notes', tryTitle: 'Try to', skillsTitle: 'CV skills in this project', done: 'Done', disclaimer: 'Illustrative reconstruction: data, names and numbers are samples.',
+    viewAs: 'View', monitor: 'Job monitor', search: 'Search jobs', newJob: 'New job', filters: 'Filters', empty: 'No job matches the search.', openJob: 'Open the job',
+    log: 'Run log', advParams: 'Advanced parameters', actions: 'Actions', runningOn4: 'Running on AGENT-04…', newTicket: 'New ticket',
+    prefilled: 'Fields filled in from job 05’s error context. Review and send.', tTitle: 'Title', titleErr: 'A title is required.', priority: 'Priority', assignee: 'Assigned to', description: 'Description',
+    tDesc: 'Exit 137 on AGENT-02 at 07:02. 128 MB memory available out of 512 required. Agent log and metrics attached.', cancel: 'Cancel', send: 'Send ticket', context: 'Attached context', notify: 'Notify',
+    jobName: 'Job name', jobNamePh: 'For example Nightly CRM backup', jobNameErr: 'Enter a name for the job.', template: 'Template', startAt: 'Start', autoAgent: 'The agent is picked automatically based on load.',
+    retries: 'Automatic retries', dependsOn: 'Depends on', memory: 'Required memory', create: 'Create job', close: 'Close'
+  };
+  return lang === 'en' ? en : it;
+}
+backLink(lang) {
+  const to = this.props.backTo || 'scura';
+  const it = { scura: 'VarianteScura', chiara: 'VarianteChiara', esplorativa: 'Esplorativa' };
+  const en = { scura: 'DarkEN', chiara: 'LightEN', esplorativa: 'DarkEN' };
+  const file = 'Main';
+  return { backHref: 'index.html', backLabel: lang === 'en' ? 'Back to portfolio' : 'Torna al portfolio', backClick: (e) => { if (typeof this.props.onClose === 'function') { if (e && e.preventDefault) e.preventDefault(); this.props.onClose(); } } };
+}
+renderVals() {
+  const s = this.st(); const L = s.lang; const t = this.strings(L); const T = (a, b) => L === 'en' ? b : a;
+  const role = s.role; const op = role === 'op', mgr = role === 'mgr', pow = role === 'pow';
+  const PILL = {
+    done: ['#F5FAE5', '#256F3A', '#BDE986', T('Completato', 'Completed')], run: ['#E1F4FF', '#0064D9', '#89D1FF', T('In corso', 'Running')],
+    wait: ['#EFF1F2', '#556B82', '#D9D9D9', T('Pianificato', 'Scheduled')], fail: ['#FFEAF4', '#AA0808', '#FFC3D9', T('Fallito', 'Failed')]
+  };
+  const j5 = s.job05 === 'failed' ? 'fail' : s.job05 === 'running' ? 'run' : 'done';
+  const base = [
+    ['01', T('Ingestione file', 'File ingestion'), 'AGENT-01', '08:14', 'done', '14 8 * * *', '—', '0/3', '0'],
+    ['02', T('Trasformazione dati', 'Data transformation'), 'AGENT-03', '09:31', 'run', '31 9 * * *', '01', '0/3', '—'],
+    ['03', T('Push data warehouse EU', 'EU data warehouse push'), 'AGENT-01', '10:00', 'wait', '0 10 * * *', '02', '0/3', '—'],
+    ['04', T('Report giornaliero', 'Daily report'), 'AGENT-04', '10:30', 'wait', '30 10 * * *', '03', '0/1', '—'],
+    ['05', T('Verifica backup', 'Backup check'), s.job05 === 'failed' ? 'AGENT-02' : 'AGENT-04', s.job05 === 'failed' ? '07:02' : '10:16', j5, '2 7 * * *', '—', '0/0', s.job05 === 'failed' ? '137' : s.job05 === 'done' ? '0' : '—'],
+    ['06', T('Sincronizzazione CRM', 'CRM sync'), 'AGENT-03', '09:45', 'run', '45 9 * * *', '—', '0/3', '—'],
+    ['07', T('Archiviazione log', 'Log archiving'), 'AGENT-04', '11:00', 'wait', '0 11 * * *', '—', '0/1', '—'],
+    ['08', T('Calcolo fatturazione', 'Billing calculation'), 'AGENT-01', '06:30', 'done', '30 6 * * *', '—', '0/3', '0'],
+    ['09', T('Export ordini ERP', 'ERP order export'), 'AGENT-02', '07:45', 'done', '45 7 * * *', '08', '0/3', '0'],
+    ['10', T('Pulizia cache', 'Cache cleanup'), 'AGENT-03', '12:00', 'wait', '0 12 * * *', '—', '0/1', '—']
+  ].concat((s.created || []).map((c, i) => [String(11 + i), c.name, 'AGENT-04', c.time, 'wait', '0 ' + c.time.split(':')[0] + ' * * *', c.dep || '—', '0/' + c.retry, '—']));
+  const cnt = (k) => base.filter((r) => r[4] === k).length;
+  const tabsDef = [['all', T('Tutti', 'All'), base.length], ['run', T('In esecuzione', 'Running'), cnt('run')], ['wait', T('Pianificati', 'Scheduled'), cnt('wait')], ['fail', T('Falliti', 'Failed'), cnt('fail')]];
+  const q = (s.q || '').toLowerCase().trim();
+  const filtered = base.filter((r) => (s.tab === 'all' || r[4] === s.tab) && (!q || (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().indexOf(q) >= 0));
+  const headsDef = op ? ['Job', T('Stato', 'Status'), T('Avvio', 'Start')] : mgr ? ['N.', 'Job', T('Agente', 'Agent'), T('Avvio', 'Start'), T('Stato', 'Status')] : ['N.', 'Job', T('Agente', 'Agent'), 'Cron', T('Dipende da', 'Depends on'), T('Tentativi', 'Retries'), 'Exit', T('Stato', 'Status')];
+  const cols = op ? 'minmax(0, 2.6fr) 1fr 0.8fr' : mgr ? '40px minmax(0, 2fr) 1fr 0.7fr 1fr' : '34px minmax(0, 1.6fr) 0.9fr 1.05fr 0.8fr 0.6fr 0.45fr 0.9fr';
+  const txt = (v, fg, w, ff) => ({ txt: true, pill: false, v, fg: fg || '#1D2D3E', w: w || '400', ff: ff || 'inherit' });
+  const pill = (k) => ({ txt: false, pill: true, v: PILL[k][3], pbg: PILL[k][0], pfg: PILL[k][1], pbd: PILL[k][2], fg: '#1D2D3E', w: '400', ff: 'inherit' });
+  const mono = "'IBM Plex Mono', monospace";
+  const openJob = (n) => () => { if (n === '05') this.setState({ view: 'detail' }); else this.toast(T('In questo prototipo il dettaglio è disponibile per il job 05.', 'In this prototype the detail view is available for job 05.')); };
+  const rows = filtered.map((r) => {
+    const failed = r[4] === 'fail';
+    const cells = op ? [txt(r[1], null, '700'), pill(r[4]), txt(r[3], '#556B82')]
+      : mgr ? [txt(r[0], '#556B82'), txt(r[1], null, '700'), txt(r[2], '#556B82'), txt(r[3], '#556B82'), pill(r[4])]
+      : [txt(r[0], '#556B82', '400', mono), txt(r[1], null, '700'), txt(r[2], '#556B82', '400', mono), txt(r[5], '#556B82', '400', mono), txt(r[6], '#556B82', '400', mono), txt(r[7], '#556B82', '400', mono), txt(r[8], failed ? '#AA0808' : '#556B82', failed ? '700' : '400', mono), pill(r[4])];
+    return { cells, open: openJob(r[0]), bg: failed ? '#FFF8FB' : '#FFFFFF', bar: failed ? '#AA0808' : 'transparent', mk: r[0] === '05' };
+  });
+  const roles = [['op', T('Operatore', 'Operator')], ['mgr', 'Manager'], ['pow', 'Power user']].map(([k, l]) => ({ label: l, sel: role === k ? 'true' : 'false', w: role === k ? '700' : '400', bg: role === k ? '#EBF8FF' : '#FFFFFF', fg: role === k ? '#0064D9' : '#1D2D3E', sh: role === k ? 'inset 0 0 0 1px #0064D9' : 'none',
+    pick: () => { this.setState({ role: k }); if (k !== s.role) this.mark('role'); } }));
+  const failedN = cnt('fail');
+  const banner = failedN ? { bg: '#FFEAF4', bd: '#F53232', dot: '#AA0808', icon: '!', text: T('1 job richiede attenzione: Verifica backup non è terminato.', '1 job needs attention: Backup check did not finish.'), hasBtn: true }
+    : { bg: '#F5FAE5', bd: '#36A41D', dot: '#256F3A', icon: '✓', text: T('Tutti i job di oggi procedono regolarmente.', 'All of today’s jobs are on track.'), hasBtn: false };
+  const kpis = [
+    { l: T('Tasso di successo', 'Success rate'), s: T('Ultimi 7 giorni', 'Last 7 days'), v: L === 'en' ? (failedN ? '99.2%' : '99.4%') : (failedN ? '99,2%' : '99,4%'), fg: '#1D2D3E' },
+    { l: T('Job eseguiti', 'Jobs run'), s: T('Questa settimana', 'This week'), v: L === 'en' ? '1,204' : '1.204', fg: '#1D2D3E' },
+    { l: T('Job falliti', 'Failed jobs'), s: T('Oggi', 'Today'), v: String(failedN), fg: failedN ? '#AA0808' : '#256F3A' }
+  ];
+  // detail
+  const P = PILL[j5];
+  const logBase = [['[07:02:10] ' + T('Job in coda su AGENT-02', 'Job queued on AGENT-02'), '#556B82'], ['[07:02:14] ' + T('Avvio del job di backup', 'Backup job started'), '#556B82'], ['[07:02:14] ' + T('Memoria disponibile: 128 MB', 'Available memory: 128 MB'), '#556B82'], ['[07:02:16] ' + T('Allocazione buffer: 512 MB richiesti', 'Buffer allocation: 512 MB required'), '#AA5808'], ['[07:02:17] ' + T('ERRORE: processo terminato per memoria esaurita', 'ERROR: process killed, out of memory'), '#AA0808'], ['[07:02:17] ' + T('Uscita con codice 137', 'Exited with code 137'), '#AA0808']];
+  const logMore = s.job05 === 'failed' ? [] : [['[10:16:02] ' + T('Job spostato su AGENT-04 da A. Donati', 'Job moved to AGENT-04 by A. Donati'), '#0064D9'], ['[10:16:03] ' + T('Memoria disponibile: 9,8 GB', 'Available memory: 9.8 GB'), '#556B82']].concat(s.job05 === 'done' ? [['[10:16:41] ' + T('Verifica checksum completata: 1.204 file', 'Checksum check complete: 1,204 files'), '#556B82'], ['[10:16:42] ' + T('Uscita con codice 0', 'Exited with code 0'), '#256F3A']] : []);
+  const failed = s.job05 === 'failed';
+  const actions = [];
+  const A = (l, go, kind) => ({ l, go, cls: kind === 'pri' ? 'wl-pri' : 'wl-sec', bg: kind === 'pri' ? '#0070F2' : '#FFFFFF', fg: kind === 'pri' ? '#FFFFFF' : '#0064D9', bd: kind === 'pri' ? '#0070F2' : '#BCC3CA' });
+  const moveRun = () => { this.setState({ job05: 'running' }); this.later(() => { this.setState({ job05: 'done' }); this.mark('fix'); this.toast(T('Job 05 completato su AGENT-04.', 'Job 05 completed on AGENT-04.')); }, 2400); };
+  if (failed && op) actions.push(A(s.escalated ? T('Segnalato al manager ✓', 'Reported to manager ✓') : T('Segnala al manager', 'Report to manager'), () => { if (!s.escalated) { this.setState({ escalated: true }); this.toast(T('Segnalazione inviata all’Operations Manager.', 'Report sent to the Operations Manager.')); } }, s.escalated ? 'sec' : 'pri'));
+  if (failed && !op) actions.push(A(T('Sposta su AGENT-04 e riesegui', 'Move to AGENT-04 and rerun'), moveRun, 'pri'));
+  if (!op && !s.ticket) actions.push(A(T('Apri ticket di incidente', 'Open incident ticket'), () => this.setState({ view: 'ticket' }), failed ? 'sec' : 'sec'));
+  if (pow && failed) actions.push(A(T('Salva parametri e riesegui', 'Save parameters and rerun'), moveRun, 'sec'));
+  const d = {
+    n: '05', name: T('Verifica backup', 'Backup check'), status: P[3], pbg: P[0], pfg: P[1], pbd: P[2], hasTicket: !!s.ticket,
+    facts: (op ? [{ l: T('Ultimo avvio', 'Last start'), v: failed ? '07:02' : '10:16', fg: '#1D2D3E', ff: 'inherit' }, { l: T('Prossimo avvio', 'Next start'), v: T('domani 07:02', 'tomorrow 07:02'), fg: '#1D2D3E', ff: 'inherit' }]
+      : [{ l: T('Agente', 'Agent'), v: failed ? 'AGENT-02' : 'AGENT-04', fg: '#1D2D3E', ff: 'inherit' }, { l: T('Durata', 'Duration'), v: failed ? '0 m 03 s' : s.job05 === 'done' ? '0 m 40 s' : '—', fg: '#1D2D3E', ff: 'inherit' }, { l: T('Ultimo avvio', 'Last start'), v: failed ? '07:02' : '10:16', fg: '#1D2D3E', ff: 'inherit' }])
+      .concat(pow ? [{ l: 'Exit code', v: failed ? '137' : s.job05 === 'done' ? '0' : '—', fg: failed ? '#AA0808' : '#1D2D3E', ff: mono }, { l: 'Cron', v: '2 7 * * *', fg: '#1D2D3E', ff: mono }] : []),
+    whatTitle: T('Cosa è successo', 'What happened'),
+    what: s.job05 === 'done' ? T('Il job è stato spostato su AGENT-04 ed è terminato correttamente. Il backup di oggi è verificato.', 'The job was moved to AGENT-04 and finished correctly. Today’s backup is verified.')
+      : s.job05 === 'running' ? T('Il job è in esecuzione su AGENT-04, che ha memoria sufficiente.', 'The job is running on AGENT-04, which has enough memory.')
+      : op ? T('Il controllo del backup si è fermato perché il server non aveva abbastanza memoria. Non serve intervenire sui file: segnala il problema e il manager sceglierà come procedere.', 'The backup check stopped because the server ran out of memory. The files need no action: report it and the manager will decide how to proceed.')
+      : mgr ? T('Il job si è interrotto dopo 3 secondi: AGENT-02 non aveva la memoria richiesta. Gli altri job dell’agente non sono coinvolti.', 'The job stopped after 3 seconds: AGENT-02 did not have the required memory. The agent’s other jobs are not affected.')
+      : T('Processo terminato dal kernel (SIGKILL, exit 137) durante l’allocazione del buffer da 512 MB. Memoria libera su AGENT-02: 128 MB.', 'Process killed by the kernel (SIGKILL, exit 137) while allocating the 512 MB buffer. Free memory on AGENT-02: 128 MB.'),
+    showLog: !op, log: (mgr ? logBase.slice(3) : logBase).concat(logMore).map(([x, fg]) => ({ x, fg })),
+    showParams: pow,
+    params: [['memLimit', T('Memoria richiesta', 'Required memory'), s.pMem, 'pMem'], ['retries', T('Tentativi', 'Retries'), s.pRetry, 'pRetry'], ['timeout', 'Timeout', s.pTimeout, 'pTimeout']].map(([k, l, v, key]) => ({ l, v, on: (e) => this.setState({ [key]: e.target.value }) }))
+      .concat([{ l: T('Agente preferito', 'Preferred agent'), v: 'AGENT-04', on: () => {} }, { l: 'Cron', v: '2 7 * * *', on: () => {} }, { l: T('Coda', 'Queue'), v: 'backup-eu', on: () => {} }]),
+    showCause: true,
+    causeBg: failed ? '#FFEAF4' : '#F5FAE5', causeBd: failed ? '#F53232' : '#36A41D', causeDot: failed ? '#AA0808' : '#256F3A', causeIcon: failed ? '!' : '✓',
+    causeTitle: failed ? (op ? T('Serve un intervento', 'Action needed') : T('Causa probabile', 'Probable cause')) : T('Risolto', 'Resolved'),
+    cause: failed ? (op ? T('Il problema non dipende da te. Segnalalo con un clic.', 'This is not caused by you. Report it in one click.') : T('AGENT-02 ha 128 MB disponibili, il job ne richiede 512. AGENT-04 ha 9,8 GB liberi.', 'AGENT-02 has 128 MB available, the job needs 512. AGENT-04 has 9.8 GB free.')) : T('Il job ora gira su un agente con memoria sufficiente.', 'The job now runs on an agent with enough memory.'),
+    running: s.job05 === 'running', actions,
+    helper: op ? T('Le azioni sugli agenti sono disponibili ai manager.', 'Agent actions are available to managers.') : pow ? T('Le modifiche ai parametri valgono dalla prossima esecuzione.', 'Parameter changes apply from the next run.') : T('Spostare il job non modifica la sua pianificazione.', 'Moving the job does not change its schedule.')
+  };
+  // ticket
+  const teams = [T('Team operazioni', 'Operations team'), T('Team infrastruttura', 'Infrastructure team'), T('Team backup', 'Backup team')];
+  const tkTitle = s.tkTitle === null ? T('Job 05: memoria esaurita su AGENT-02', 'Job 05: out of memory on AGENT-02') : s.tkTitle;
+  const tkBad = s.tkErr && !tkTitle.trim();
+  const tk = {
+    title: tkTitle, onTitle: (e) => this.setState({ tkTitle: e.target.value, tkErr: false }), err: tkBad, inv: tkBad ? 'true' : 'false', bd: tkBad ? '#AA0808' : '#BCC3CA', bdb: tkBad ? '#AA0808' : '#556B82',
+    prio: s.tkPrio, onPrio: (e) => this.setState({ tkPrio: e.target.value }), prios: [{ v: 'high', l: T('Alta', 'High') }, { v: 'med', l: T('Media', 'Medium') }, { v: 'low', l: T('Bassa', 'Low') }],
+    team: s.tkTeam || teams[0], teams, onTeam: (e) => this.setState({ tkTeam: e.target.value }),
+    att: [{ n: T('Log di esecuzione', 'Run log'), m: T('6 righe · 07:02:10 – 07:02:17', '6 lines · 07:02:10 – 07:02:17') }, { n: T('Metriche di AGENT-02', 'AGENT-02 metrics'), m: T('Memoria, CPU, ultime 24 ore', 'Memory, CPU, last 24 hours') }, { n: T('Storico del job', 'Job history'), m: T('Ultime 10 esecuzioni, 9 completate', 'Last 10 runs, 9 completed') }],
+    send: () => { if (!tkTitle.trim()) { this.setState({ tkErr: true }); return; } this.setState({ ticket: true, view: 'detail' }); this.mark('ticket'); this.toast(T('Ticket INC-0605 inviato a ', 'Ticket INC-0605 sent to ') + (s.tkTeam || teams[0]) + '.'); }
+  };
+  // new job
+  const tpls = [T('Backup', 'Backup'), T('Trasferimento file', 'File transfer'), T('Report', 'Report')];
+  const advOpen = s.nAdv === null ? pow : s.nAdv;
+  const deps = [T('Nessuna', 'None')].concat(base.slice(0, 4).map((r) => 'Job ' + r[0]));
+  const nBad = s.nErr && !s.nName.trim();
+  const nj = {
+    name: s.nName, onName: (e) => this.setState({ nName: e.target.value, nErr: false }), err: nBad, inv: nBad ? 'true' : 'false', bd: nBad ? '#AA0808' : '#BCC3CA', bdb: nBad ? '#AA0808' : '#556B82',
+    tpl: s.nTpl || tpls[0], tpls, onTpl: (e) => this.setState({ nTpl: e.target.value }),
+    time: s.nTime, times: ['13:00', '18:00', '22:00', '02:00'], onTime: (e) => this.setState({ nTime: e.target.value }),
+    adv: advOpen, advP: advOpen ? 'true' : 'false', chev: advOpen ? 'rotate(90deg)' : 'none', advLabel: advOpen ? T('Nascondi opzioni avanzate', 'Hide advanced options') : T('Mostra opzioni avanzate', 'Show advanced options'),
+    toggleAdv: () => this.setState({ nAdv: !advOpen }),
+    retry: s.nRetry, onRetry: (e) => this.setState({ nRetry: e.target.value }), timeout: s.nTimeout, onTimeout: (e) => this.setState({ nTimeout: e.target.value }),
+    dep: s.nDep || deps[0], deps, onDep: (e) => this.setState({ nDep: e.target.value }), mem: s.nMem, onMem: (e) => this.setState({ nMem: e.target.value }),
+    create: () => {
+      const nm = s.nName.trim(); if (!nm) { this.setState({ nErr: true }); return; }
+      const dep = (s.nDep && s.nDep.indexOf('Job') === 0) ? s.nDep.replace('Job ', '') : null;
+      this.setState({ created: (s.created || []).concat([{ name: nm, time: s.nTime, dep, retry: s.nRetry }]), view: 'monitor', modalCreate: false, tab: 'all', q: '', nName: '', nErr: false, nAdv: null });
+      if (advOpen) this.mark('create');
+      this.toast(T('Job «', 'Job “') + nm + T('» pianificato alle ', '” scheduled at ') + s.nTime + '.');
+    }
+  };
+  // notes
+  const NOTES = {
+    monitor: { title: T('Monitor dei job', 'Job monitor') + ' · ' + (op ? T('Operatore', 'Operator') : mgr ? 'Manager' : 'Power user'), items: [
+      { n: '1', h: T('Tre livelli sugli stessi dati', 'Three levels over the same data'), b: T('Cambia vista: l’operatore vede stato e orari, il manager anche agenti e indicatori, il power user cron, dipendenze e codici. Nessuno perde funzioni, ognuno vede quello che gli serve.', 'Switch view: operators see status and times, managers also agents and indicators, power users cron, dependencies and codes. Nobody loses features; everyone sees what they need.'), s: T('Divulgazione progressiva', 'Progressive disclosure') },
+      { n: '2', h: T('I filtri dicono già quanti', 'Filters already say how many'), b: T('Il numero nella scheda risponde prima del clic. Prova la scheda Falliti o cerca un job per nome.', 'The count in the tab answers before the click. Try the Failed tab or search a job by name.'), s: T('Scansionabilità', 'Scannability') },
+      { n: '3', h: T('L’eccezione emerge da sola', 'The exception stands out on its own'), b: T('Barra laterale, fondo e stato testuale insieme: il job fallito si trova anche in scala di grigi.', 'Side bar, background and text status together: the failed job is findable even in grayscale.'), s: 'WCAG 2.1 · 1.4.1' },
+      { n: '4', h: T('SAP Fiori per tabelle dense', 'SAP Fiori for dense tables'), b: T('Fiori Horizon legge bene stati e tabelle: schede KPI, pill semantiche e azioni in testata secondo le linee guida.', 'Fiori Horizon reads states and tables well: KPI cards, semantic pills and header actions per the guidelines.'), s: 'SAP Fiori' }
+    ] },
+    detail: { title: 'Job 05 · ' + (op ? T('Operatore', 'Operator') : mgr ? 'Manager' : 'Power user'), items: [
+      { n: '1', h: T('Il linguaggio cambia con il ruolo', 'Language changes with the role'), b: T('Stesso errore, tre spiegazioni: parole semplici per l’operatore, impatto per il manager, dettaglio tecnico per il power user.', 'Same error, three explanations: plain words for operators, impact for managers, technical detail for power users.'), s: 'UX writing' },
+      { n: '2', h: T('Prima la diagnosi, poi l’azione', 'Diagnosis first, then action'), b: T('Osservando gli operatori, il tempo si perdeva a capire la causa. La causa probabile è in alto, accanto alla soluzione.', 'Observing operators, time was lost working out the cause. The probable cause sits at the top, next to the fix.'), s: T('Ricerca con utenti', 'User research') },
+      { n: '3', h: T('Un percorso di escalation chiaro', 'A clear escalation path'), b: T('L’operatore segnala, il manager risolve o apre un ticket già compilato. Prova a spostare il job su AGENT-04.', 'Operators report, managers fix or open a prefilled ticket. Try moving the job to AGENT-04.'), s: T('Flussi di lavoro', 'Workflow design') }
+    ] },
+    ticket: { title: T('Ticket di incidente', 'Incident ticket'), items: [
+      { n: '1', h: T('Precompilato dal contesto', 'Prefilled from context'), b: T('Titolo, descrizione e allegati arrivano dall’errore: chi apre il ticket controlla invece di riscrivere.', 'Title, description and attachments come from the error: the person opening it reviews instead of retyping.'), s: T('Riduzione dello sforzo', 'Effort reduction') },
+      { n: '2', h: T('Un solo campo obbligatorio', 'Only one required field'), b: T('Prova a cancellare il titolo e inviare: l’errore compare vicino al campo, con il motivo.', 'Try clearing the title and sending: the error appears by the field, with the reason.'), s: 'WCAG 2.1 · 3.3.1' },
+      { n: '3', h: T('Chi viene avvisato è visibile', 'Who gets notified is visible'), b: T('Cambiando team assegnato, cambia anche l’elenco delle notifiche: nessuna sorpresa dopo l’invio.', 'Changing the assigned team updates the notification list too: no surprises after sending.'), s: 'Interaction design' }
+    ] },
+    create: { title: T('Nuovo job', 'New job'), items: [
+      { n: '1', h: T('Opzioni avanzate nascoste, non rimosse', 'Advanced options hidden, not removed'), b: T('Per operatore e manager sono chiuse, per il power user aperte. Un clic le mostra a chiunque.', 'Closed for operators and managers, open for power users. One click shows them to anyone.'), s: T('Divulgazione progressiva', 'Progressive disclosure') },
+      { n: '2', h: T('Default sensati', 'Sensible defaults'), b: T('Modello, orario e agente hanno già un valore: per creare un job basta un nome.', 'Template, time and agent already have a value: a name is all it takes to create a job.'), s: 'Interaction design' }
+    ] }
+  };
+  const tryDefs = [
+    { k: 'role', l: T('Cambia vista tra Operatore, Manager e Power user', 'Switch view between Operator, Manager and Power user') },
+    { k: 'fix', l: T('Risolvi il job fallito spostandolo su un altro agente', 'Fix the failed job by moving it to another agent') },
+    { k: 'ticket', l: T('Invia il ticket di incidente precompilato', 'Send the prefilled incident ticket') },
+    { k: 'create', l: T('Crea un job usando le opzioni avanzate', 'Create a job using the advanced options') }
+  ];
+  const skills = ['SAP Fiori', T('Divulgazione progressiva', 'Progressive disclosure'), T('Ricerca con utenti', 'User research'), 'UX writing', 'Interaction design', 'WCAG 2.1', T('Specifiche per lo sviluppo', 'Developer handoff')];
+  const sh = this.shared(s, t, NOTES[s.modalCreate ? 'create' : (s.view === 'monitor' ? 'monitor' : s.view)], tryDefs, skills);
+  return Object.assign(sh, this.backLink(this.st().lang), {
+    t, roles,
+    sub: s.view === 'detail' ? T('Dettaglio job', 'Job detail') : s.view === 'ticket' ? T('Nuovo ticket', 'New ticket') : '',
+    vMonitor: s.view === 'monitor', vDetail: s.view === 'detail', vTicket: s.view === 'ticket', vCreate: !!s.modalCreate,
+    tabs: tabsDef.map(([k, l, n]) => ({ label: l + ' (' + n + ')', sel: s.tab === k ? 'true' : 'false', fg: s.tab === k ? '#0064D9' : '#556B82', w: s.tab === k ? '700' : '400', bar: s.tab === k ? '#0064D9' : 'transparent', pick: () => this.setState({ tab: k }) })),
+    q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+    heads: headsDef, cols, rowH: pow ? '36px' : '44px', rows, empty: rows.length === 0,
+    opBanner: op, banner, showKpi: !op, kpis,
+    openFailed: () => this.setState({ view: 'detail' }),
+    d, tk, nj,
+    goMonitor: () => this.setState({ view: 'monitor' }), goDetail: () => this.setState({ view: 'detail' }),
+    openCreate: () => this.setState({ modalCreate: true }), closeCreate: () => this.setState({ modalCreate: false, nErr: false }),
+    hasToast: !!s.toast, toast: s.toast, closeToast: () => this.setState({ toast: null })
+  });
+}
+}
+</script>
+</body>
+</html>
