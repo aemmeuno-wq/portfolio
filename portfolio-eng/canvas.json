@@ -1,0 +1,85 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "MainEN.dc.html": {
+      "expand": "fill",
+      "h": 7100,
+      "is_interactive": true,
+      "title": "Portfolio ENG",
+      "w": 1440,
+      "x": -2040,
+      "y": 0
+    },
+    "ProtoIndustraLink.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Prototipo · IndustraLink",
+      "w": 1440,
+      "x": 1620,
+      "y": 7100
+    },
+    "ProtoOneTest.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Prototipo · OneTest",
+      "w": 1440,
+      "x": 1520,
+      "y": 1383
+    },
+    "ProtoTechnip.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Prototipo · Technip OMS",
+      "w": 1440,
+      "x": 1620,
+      "y": 5536
+    },
+    "ProtoWLA.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Prototipo · Workload Automation",
+      "w": 1440,
+      "x": 1620,
+      "y": 3914
+    },
+    "Schermata.dc.html": {
+      "h": 720,
+      "title": "Componente · Schermate progetti",
+      "w": 1280,
+      "x": 4109,
+      "y": 0
+    },
+    "SchermataEN.dc.html": {
+      "h": 720,
+      "title": "Component · Project screens (EN)",
+      "w": 1280,
+      "x": 4109,
+      "y": 840
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-01T09:12:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {},
+  "order": [
+    "MainEN.dc.html",
+    "Schermata.dc.html",
+    "SchermataEN.dc.html",
+    "ProtoOneTest.dc.html",
+    "ProtoWLA.dc.html",
+    "ProtoTechnip.dc.html",
+    "ProtoIndustraLink.dc.html"
+  ],
+  "pages": [],
+  "title": "Variante C · Esplorativa immersiva"
+}

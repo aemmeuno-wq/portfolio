@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Prototipo Technip OMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111110}
+button{font:inherit;color:inherit}
+.pc-btn{cursor:pointer;border:0;background:none;padding:0;margin:0}
+.pc-btn:focus-visible,.pc-in:focus-visible{outline:2px solid #D6A27F;outline-offset:2px}
+.pc-ch:hover{color:#FFFFFF}
+@keyframes pcspin{to{transform:rotate(360deg)}}
+@keyframes pcpulse{0%,100%{opacity:1}50%{opacity:0.45}}
+@keyframes pcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition:none !important}}
+
+.tp-b:hover{filter:brightness(1.18)}
+.tp-row:hover{background:rgba(160,174,192,0.08) !important}
+.pc-back:hover{border-color:#ECEBE6 !important}
+.pc-back:focus-visible{outline:2px solid #D6A27F;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #111110; color: #ECEBE6; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100%">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px clamp(16px, 2.4vw, 32px); border-bottom: 1px solid #2E2D2A">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-width: 0">
+<a href="{{backHref}}" onClick="{{backClick}}" class="pc-back" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid #3A3935; border-radius: 999px; color: #ECEBE6; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{backLabel}}</a>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; color: #9C9A93">{{t.kicker}}</span>
+<span style="font-size: 19px; font-weight: 500; letter-spacing: -0.01em">{{t.title}}</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 14px">
+<div role="group" aria-label="{{t.langLabel}}" style="display: flex; padding: 3px; border: 1px solid #3A3935; border-radius: 999px">
+<button type="button" class="pc-btn" aria-pressed="{{ch.itP}}" onClick="{{ch.setIt}}" style="min-width: 44px; height: 32px; border-radius: 999px; background: {{ch.itBg}}; color: {{ch.itFg}}; font-weight: 500">IT</button>
+<button type="button" class="pc-btn" aria-pressed="{{ch.enP}}" onClick="{{ch.setEn}}" style="min-width: 44px; height: 32px; border-radius: 999px; background: {{ch.enBg}}; color: {{ch.enFg}}; font-weight: 500">EN</button>
+</div>
+<button type="button" class="pc-btn" role="switch" aria-checked="{{ch.notesP}}" onClick="{{ch.toggleNotes}}" style="height: 40px; display: inline-flex; align-items: center; gap: 10px; color: #ECEBE6">
+<span style="width: 36px; height: 20px; border-radius: 999px; background: {{ch.trackBg}}; display: inline-flex; align-items: center; padding: 2px; box-sizing: border-box; justify-content: {{ch.knobJ}}; transition: background 160ms ease-out"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{ch.knobBg}}"></span></span>{{t.notesToggle}}</button>
+<button type="button" class="pc-btn pc-ch" onClick="{{ch.reset}}" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; color: #C4C2BB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>{{t.reset}}</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 999 1 760px; min-width: 0; overflow-x: auto; padding: clamp(12px, 2vw, 28px)">
+<div style="min-width: 1000px; height: 780px; position: relative; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: {{k.bg}}; color: {{k.text}}; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.3; box-shadow: 0 12px 40px rgba(0,0,0,0.35)">
+
+<header style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 24px; padding: 0 8px 0 20px; background: {{k.bar}}; border-bottom: 1px solid {{k.border}}; white-space: nowrap">
+<span style="color: {{k.title}}; font-weight: 600; letter-spacing: 0.06em">{{hdTitle}}</span>
+<span style="color: {{k.muted}}; font-variant-numeric: tabular-nums">{{clock}} UTC</span>
+<span style="margin-left: auto; color: {{k.text2}}">● {{t.sysOk}}</span>
+<span style="color: {{k.muted}}">{{t.operator}}</span>
+<span style="position: relative; display: flex"><sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; left: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">4</span></sc-if><button type="button" class="pc-btn tp-b" onClick="{{toggleDay}}" aria-pressed="{{dayP}}" style="height: 44px; min-width: 120px; padding: 0 14px 0 32px; border: 1px solid {{k.btnBd}}; color: {{k.text}}; letter-spacing: 0.06em; font-size: 13px">{{dayLabel}}</button></span>
+</header>
+
+<sc-if value="{{bn.show}}" hint-placeholder-val="{{ true }}">
+<div role="alert" style="position: relative; height: 52px; flex-shrink: 0; display: flex; align-items: center; gap: 16px; padding: 0 8px 0 20px; background: {{bn.bg}}; border-bottom: 1px solid {{bn.bd}}; white-space: nowrap">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; left: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: {{bn.fg}}; font-weight: 600; animation: {{bn.anim}}; padding-left: 22px">{{bn.text}}</span>
+<sc-if value="{{bn.canAck}}" hint-placeholder-val="{{ true }}"><button type="button" class="pc-btn tp-b" onClick="{{ackTop}}" style="height: 44px; padding: 0 18px; border: 1px solid {{bn.fg}}; color: {{bn.fg}}; font-weight: 600; letter-spacing: 0.06em">{{t.ack}}</button></sc-if>
+<button type="button" class="pc-btn tp-b" onClick="{{goAlarms}}" style="height: 44px; padding: 0 14px; color: {{k.text2}}; letter-spacing: 0.04em">{{t.allAlarms}} →</button>
+</div>
+</sc-if>
+
+<div style="flex: 1; min-height: 0; display: flex">
+<nav aria-label="{{t.navLabel}}" style="width: 104px; flex-shrink: 0; display: flex; flex-direction: column; background: {{k.bar}}; border-right: 1px solid {{k.border}}">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+<button type="button" class="pc-btn tp-b" onClick="{{n.go}}" aria-current="{{n.cur}}" style="position: relative; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px solid {{k.border}}; background: {{n.bg}}; color: {{n.fg}}; box-shadow: inset 3px 0 0 {{n.bar}}; font-size: 11px; letter-spacing: 0.1em">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="{{n.icon}}"></path></svg>{{n.label}}
+<sc-if value="{{n.badge}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 12px; right: 22px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; background: {{k.red}}; color: {{k.bg}}; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center">{{n.badgeN}}</span></sc-if>
+</button>
+</sc-for>
+</nav>
+
+<main style="flex: 1; min-width: 0; overflow-y: auto; position: relative">
+
+<!-- ROOM -->
+<sc-if value="{{vRoom}}" hint-placeholder-val="{{ true }}">
+<div style="min-height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: {{k.border}}">
+<div style="position: relative; background: {{k.bg}}; padding: 0 20px 20px 20px; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">PIPELINE</span>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="4">
+<button type="button" class="pc-btn tp-row" onClick="{{l.go}}" style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid {{k.line}}; text-align: left"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{k.text2}}">{{l.name}}</span><span style="flex-shrink: 0; white-space: nowrap; color: {{l.fg}}; font-weight: 600">{{l.status}}</span></button>
+</sc-for>
+<span style="margin-top: 16px; font-size: 12px; color: {{k.muted}}; line-height: 1.5">{{t.tapLine}}</span>
+</div>
+<div style="background: {{k.bg}}; padding: 0 20px 20px 20px; display: flex; flex-direction: column; min-width: 0">
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">{{t.automations}}</span>
+<sc-for list="{{autos}}" as="a" hint-placeholder-count="5">
+<div style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid {{k.line}}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{k.text2}}">{{a.name}}</span><span style="flex-shrink: 0; white-space: nowrap; color: {{a.fg}}; font-weight: 600">{{a.status}}</span></div>
+</sc-for>
+</div>
+<div style="background: {{k.bg}}; padding: 0 20px 20px 20px; display: flex; flex-direction: column; min-width: 0">
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">{{t.pressureB}}</span>
+<div aria-hidden="true" style="height: 200px; flex-shrink: 0; margin-top: 16px; position: relative; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid {{k.border2}}">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="24"><div style="flex: 1; height: {{b.h}}; background: {{b.fg}}; transition: height 400ms ease-out"></div></sc-for>
+<span style="position: absolute; left: 0; right: 0; bottom: 70.3%; border-top: 1px dashed {{k.red}}"></span>
+</div>
+<div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{k.line}}"><span style="color: {{k.text2}}">{{t.current}}</span><span aria-live="off" style="color: {{pNow.fg}}; font-weight: 600; font-variant-numeric: tabular-nums">{{pNow.v}} BAR</span></div>
+<div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{k.line}}"><span style="color: {{k.text2}}">{{t.threshold}}</span><span style="color: {{k.red}}; font-weight: 600">{{thr}} BAR</span></div>
+<div style="position: relative; margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if>
+<sc-if value="{{canStartFlush}}" hint-placeholder-val="{{ true }}"><button type="button" class="pc-btn tp-b" onClick="{{openConfirm}}" style="height: 56px; background: {{k.okBg}}; border: 1px solid {{k.okBd}}; color: {{k.okFg}}; font-weight: 600; letter-spacing: 0.06em">{{t.startFlush}}</button></sc-if>
+<sc-if value="{{flushBusy}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn tp-b" onClick="{{goFlush}}" style="height: 56px; border: 1px solid {{k.amber}}; color: {{k.amber}}; font-weight: 600; letter-spacing: 0.06em">{{t.flushRunning}} →</button></sc-if>
+<sc-if value="{{flushDone}}" hint-placeholder-val="{{ false }}"><span style="height: 56px; display: flex; align-items: center; justify-content: center; border: 1px solid {{k.border2}}; color: {{k.text2}}; letter-spacing: 0.06em">✓ {{t.flushDone}}</span></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- LINE DETAIL -->
+<sc-if value="{{vLine}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100%; display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 1px; background: {{k.border}}">
+<div style="position: relative; background: {{k.bg}}; padding: 0 20px 20px 20px; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">{{t.sensors}}</span>
+<sc-for list="{{sensors}}" as="x" hint-placeholder-count="5">
+<div style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid {{k.line}}"><span style="color: {{k.text2}}; white-space: nowrap">{{x.name}}</span><span style="white-space: nowrap; color: {{x.fg}}; font-weight: 600; font-variant-numeric: tabular-nums">{{x.v}}</span></div>
+</sc-for>
+</div>
+<div style="position: relative; background: {{k.bg}}; padding: 0 20px 20px 20px; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">{{t.pressureLast}}</span>
+<div aria-hidden="true" style="height: 320px; flex-shrink: 0; margin-top: 18px; position: relative; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid {{k.border2}}">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="24"><div style="flex: 1; height: {{b.h}}; background: {{b.fg}}; transition: height 400ms ease-out"></div></sc-for>
+<span style="position: absolute; left: 0; right: 0; bottom: 70.3%; border-top: 1px dashed {{k.red}}"></span>
+<span style="position: absolute; right: 0; bottom: 70.3%; transform: translateY(-4px); font-size: 11px; color: {{k.red}}; background: {{k.bg}}; padding-left: 6px">{{t.threshold}} {{thr}}</span>
+</div>
+<div style="height: 28px; display: flex; align-items: center; justify-content: space-between; color: {{k.muted}}; font-size: 12px"><span>−24 s</span><span>−12 s</span><span>{{t.now}}</span></div>
+<span style="margin-top: 8px; color: {{pNow.fg}}">{{lineStatus}}</span>
+<div style="margin-top: auto; display: flex; gap: 8px; padding-top: 16px">
+<sc-if value="{{canStartFlush}}" hint-placeholder-val="{{ true }}"><button type="button" class="pc-btn tp-b" onClick="{{openConfirm}}" style="flex: 1; height: 56px; background: {{k.okBg}}; border: 1px solid {{k.okBd}}; color: {{k.okFg}}; font-weight: 600; letter-spacing: 0.06em">{{t.startFlush}}</button></sc-if>
+<button type="button" class="pc-btn tp-b" onClick="{{goRoom}}" style="flex: 1; height: 56px; border: 1px solid {{k.btnBd}}; color: {{k.text2}}; letter-spacing: 0.06em">← {{t.backRoom}}</button>
+</div>
+</div>
+<div style="position: relative; background: {{k.bg}}; padding: 0 20px 20px 20px; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if>
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">{{t.anomalies}}</span>
+<sc-for list="{{lineLog}}" as="l" hint-placeholder-count="4">
+<div style="min-height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 4px; border-bottom: 1px solid {{k.line}}"><span style="color: {{l.fg}}; font-weight: 600">{{l.time}} · {{l.ev}}</span><span style="color: {{k.text2}}; font-size: 12px">{{l.note}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- FLUSH -->
+<sc-if value="{{vFlush}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100%; display: grid; grid-template-columns: 1.6fr 1fr; gap: 1px; background: {{k.border}}">
+<div style="position: relative; background: {{k.bg}}; padding: 0 24px 24px 24px; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">{{fl.head}}</span>
+<ol style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{fl.steps}}" as="st" hint-placeholder-count="5">
+<li aria-current="{{st.cur}}" style="min-height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 14px; border-bottom: 1px solid {{k.line}}; background: {{st.bg}}"><span aria-hidden="true" style="width: 20px; text-align: center; color: {{st.fg}}; font-weight: 600; animation: {{st.anim}}">{{st.mark}}</span><span style="flex: 1; color: {{st.fg}}; font-weight: {{st.w}}">{{st.label}}</span><span style="color: {{k.muted}}; font-size: 12px">{{st.note}}</span></li>
+</sc-for>
+</ol>
+<div style="margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; color: {{k.muted}}; font-size: 12px"><span>{{t.progress}}</span><span>{{fl.pct}}</span></div>
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{fl.pctN}}" aria-label="{{t.progress}}" style="height: 8px; background: {{k.border}}"><div style="width: {{fl.pct}}; height: 100%; background: {{fl.barFg}}; transition: width 500ms ease-out"></div></div>
+</div>
+</div>
+<div style="position: relative; background: {{k.bg}}; padding: 0 20px 24px 20px; display: flex; flex-direction: column; min-width: 0">
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">{{t.params}}</span>
+<sc-for list="{{fl.params}}" as="p" hint-placeholder-count="4"><div style="min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid {{k.line}}"><span style="color: {{k.text2}}">{{p.l}}</span><span style="color: {{p.fg}}; font-weight: 600; font-variant-numeric: tabular-nums">{{p.v}}</span></div></sc-for>
+<div style="position: relative; margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="top: -10px; left: -10px; position: absolute; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if>
+<sc-if value="{{fl.idle}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn tp-b" onClick="{{openConfirm}}" style="height: 56px; background: {{k.okBg}}; border: 1px solid {{k.okBd}}; color: {{k.okFg}}; font-weight: 600; letter-spacing: 0.06em">{{t.startFlush}}</button></sc-if>
+<sc-if value="{{fl.canStop}}" hint-placeholder-val="{{ true }}"><button type="button" class="pc-btn tp-b" onClick="{{fl.stop}}" style="height: 56px; border: 1px solid {{fl.stopBd}}; background: {{fl.stopBg}}; color: {{k.red}}; font-weight: 600; letter-spacing: 0.06em">{{fl.stopLabel}}</button></sc-if>
+<sc-if value="{{fl.over}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn tp-b" onClick="{{goRoom}}" style="height: 56px; border: 1px solid {{k.btnBd}}; color: {{k.text}}; font-weight: 600; letter-spacing: 0.06em">← {{t.backRoom}}</button></sc-if>
+<span style="font-size: 12px; color: {{k.muted}}; line-height: 1.5">{{fl.helper}}</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ALARMS -->
+<sc-if value="{{vAlarms}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100%; display: grid; grid-template-columns: 2.4fr 1fr; gap: 1px; background: {{k.border}}">
+<div style="background: {{k.bg}}; padding: 16px 20px 20px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div role="tablist" aria-label="{{t.filters}}" style="position: relative; display: flex; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">2</span></sc-if>
+<sc-for list="{{al.chips}}" as="c" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{c.sel}}" class="pc-btn tp-b" onClick="{{c.pick}}" style="height: 44px; padding: 0 14px; border: 1px solid {{c.bd}}; color: {{c.fg}}; font-size: 12px; letter-spacing: 0.04em">{{c.l}}</button></sc-for>
+</div>
+<div role="table" aria-label="{{t.alarmList}}" style="position: relative; display: flex; flex-direction: column">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; left: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<div role="row" style="display: grid; grid-template-columns: 56px 44px 92px minmax(0, 1fr) 150px; gap: 10px; height: 36px; align-items: center; padding: 0 12px 0 34px; border-bottom: 1px solid {{k.border2}}; font-size: 11px; letter-spacing: 0.12em; color: {{k.muted}}"><span role="columnheader">{{t.colTime}}</span><span role="columnheader">PRI</span><span role="columnheader">TAG</span><span role="columnheader">{{t.colDesc}}</span><span role="columnheader">{{t.colState}}</span></div>
+<sc-for list="{{al.rows}}" as="r" hint-placeholder-count="7">
+<button type="button" role="row" aria-selected="{{r.selP}}" class="pc-btn tp-row" onClick="{{r.pick}}" style="display: grid; grid-template-columns: 56px 44px 92px minmax(0, 1fr) 150px; gap: 10px; min-height: 52px; align-items: center; padding: 0 12px 0 34px; border-bottom: 1px solid {{k.line}}; text-align: left; background: {{r.bg}}; box-shadow: inset 3px 0 0 {{r.bar}}">
+<span role="cell" style="color: {{k.text2}}">{{r.time}}</span>
+<span role="cell" style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: {{r.pc}}; font-weight: 600; font-size: 12px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="position: absolute; inset: 0"><path d="{{r.shape}}" fill="{{r.pbg}}" stroke="{{r.pc}}" stroke-width="1.4" stroke-linejoin="round"></path></svg><span style="position: relative; padding-top: {{r.padT}}">{{r.p}}</span></span>
+<span role="cell" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.tag}}</span>
+<span role="cell" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{r.dfg}}; font-weight: {{r.w}}">{{r.desc}}</span>
+<span role="cell" style="white-space: nowrap; color: {{r.sfg}}; font-weight: {{r.w}}; animation: {{r.anim}}">{{r.state}}</span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: auto; display: flex; gap: 8px">
+<sc-if value="{{al.canAckAll}}" hint-placeholder-val="{{ true }}"><button type="button" class="pc-btn tp-b" onClick="{{al.ackAll}}" style="height: 52px; padding: 0 22px; background: {{k.okBg}}; border: 1px solid {{k.okBd}}; color: {{k.okFg}}; font-weight: 600; letter-spacing: 0.06em">{{al.ackAllLabel}}</button></sc-if>
+<button type="button" class="pc-btn tp-b" onClick="{{al.export}}" style="height: 52px; padding: 0 22px; border: 1px solid {{k.btnBd}}; color: {{k.text2}}; letter-spacing: 0.06em">{{t.exportLog}}</button>
+</div>
+</div>
+<div style="position: relative; background: {{k.bg}}; padding: 0 20px 20px 20px; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">3</span></sc-if>
+<span style="height: 44px; flex-shrink: 0; display: flex; align-items: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}; border-bottom: 1px solid {{k.border2}}">{{t.detail}} · {{al.sel.tag}}</span>
+<sc-for list="{{al.sel.kv}}" as="p" hint-placeholder-count="5"><div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid {{k.line}}"><span style="color: {{k.text2}}">{{p.l}}</span><span style="color: {{p.fg}}; font-weight: 600; text-align: right">{{p.v}}</span></div></sc-for>
+<span style="margin-top: 18px; font-size: 11px; letter-spacing: 0.14em; color: {{k.muted}}">{{t.suggested}}</span>
+<span style="padding-top: 8px; line-height: 1.5">{{al.sel.action}}</span>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 16px">
+<sc-if value="{{al.sel.canAck}}" hint-placeholder-val="{{ true }}"><button type="button" class="pc-btn tp-b" onClick="{{al.sel.ack}}" style="height: 52px; border: 1px solid {{al.sel.fg}}; color: {{al.sel.fg}}; font-weight: 600; letter-spacing: 0.06em">{{t.ack}}</button></sc-if>
+<sc-if value="{{al.sel.canFlush}}" hint-placeholder-val="{{ true }}"><button type="button" class="pc-btn tp-b" onClick="{{openConfirm}}" style="height: 52px; background: {{k.okBg}}; border: 1px solid {{k.okBd}}; color: {{k.okFg}}; font-weight: 600; letter-spacing: 0.06em">{{t.startFlush}}</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+
+<sc-if value="{{confirmOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 8; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; animation: pcin 160ms ease-out">
+<div role="dialog" aria-modal="true" aria-labelledby="tp-dlg" style="position: relative; width: 520px; background: {{k.panel}}; border: 1px solid {{k.amber}}; color: {{k.text}}; display: flex; flex-direction: column">
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; left: 6px; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px rgba(17,17,16,0.85); pointer-events: none">1</span></sc-if>
+<div style="padding: 20px 24px 8px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; letter-spacing: 0.14em; color: {{k.amber}}; padding-left: 22px">{{t.critical}}</span><h2 id="tp-dlg" style="margin: 0; font-size: 18px; font-weight: 600">{{t.confirmTitle}}</h2></div>
+<ul style="margin: 0; padding: 8px 24px 16px 24px; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{effects}}" as="e" hint-placeholder-count="3"><li style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid {{k.line}}"><span style="color: {{k.text2}}">{{e.l}}</span><span style="font-weight: 600; color: {{e.fg}}">{{e.v}}</span></li></sc-for>
+</ul>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 24px 24px 24px">
+<button type="button" class="pc-btn tp-b" onClick="{{closeConfirm}}" style="height: 56px; border: 1px solid {{k.btnBd}}; color: {{k.text2}}; letter-spacing: 0.06em">{{t.cancel}}</button>
+<button type="button" class="pc-btn tp-b" onClick="{{startFlush}}" style="height: 56px; background: {{k.okBg}}; border: 1px solid {{k.okBd}}; color: {{k.okFg}}; font-weight: 600; letter-spacing: 0.06em">{{t.requestStart}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; right: 16px; bottom: 16px; z-index: 9; max-width: 420px; display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: {{k.panel}}; border: 1px solid {{k.text2}}; color: {{k.text}}; animation: pcin 200ms ease-out"><span style="flex: 1">{{toast}}</span><button type="button" class="pc-btn" onClick="{{closeToast}}" aria-label="{{t.close}}" style="width: 32px; height: 32px; color: inherit">×</button></div>
+</sc-if>
+
+</div>
+</div>
+<sc-if value="{{notes}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="{{t.notesKicker}}" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 2.4vw, 32px) 40px clamp(16px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 32px; border-left: 1px solid #2E2D2A">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #9C9A93">{{t.notesKicker}}</span>
+<span aria-live="polite" style="font-size: 22px; line-height: 1.2; letter-spacing: -0.015em">{{nt.title}}</span>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<sc-for list="{{nt.items}}" as="n" hint-placeholder-count="3">
+<li style="display: flex; gap: 14px">
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #D6A27F; color: #111110; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center">{{n.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-weight: 500; line-height: 1.3">{{n.h}}</span>
+<span style="font-size: 15px; color: #C4C2BB; line-height: 1.5; text-wrap: pretty">{{n.b}}</span>
+<span style="align-self: flex-start; font-size: 12px; color: #D6A27F; border: 1px solid #4A3C31; border-radius: 999px; padding: 2px 10px">{{n.s}}</span>
+</div>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #2E2D2A">
+<span style="font-size: 13px; color: #9C9A93">{{t.tryTitle}} · {{tryCount}}</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{tries}}" as="r" hint-placeholder-count="4">
+<li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: {{r.fg}}"><span aria-hidden="true" style="flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{r.ring}}; background: {{r.fill}}; color: #111110; font-size: 11px; line-height: 15px; text-align: center; font-weight: 700">{{r.mark}}</span><span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{r.sr}}</span>{{r.label}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #2E2D2A">
+<span style="font-size: 13px; color: #9C9A93">{{t.skillsTitle}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{skills}}" as="k" hint-placeholder-count="6">
+<span style="font-size: 13px; color: #ECEBE6; background: #1E1D1B; border: 1px solid #2E2D2A; border-radius: 999px; padding: 4px 12px">{{k}}</span>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #9C9A93; line-height: 1.5">{{t.disclaimer}}</span>
+</div>
+</aside>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onClose":{"editor":null},"startLang":{"editor":"enum","default":"it","options":["it","en"]},"backTo":{"editor":"enum","default":"scura","options":["scura","chiara","esplorativa"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+defaults() {
+  return { lang: this.props.startLang === 'en' ? 'en' : 'it', notes: true, day: false, view: 'room', tick: 0, tried: {}, toast: null, confirm: false,
+    flush: 'idle', fstep: 0, stopArm: false, ack1: false, ack2: false, alFilter: 'all', selAl: 'a1',
+    hist: [51.2, 50.9, 51.0, 50.6, 50.1, 49.8, 49.2, 48.6, 48.0, 47.3, 46.6, 46.0, 45.4, 44.9, 44.5, 44.1, 43.8, 43.5, 43.2, 43.0, 42.8, 42.6, 42.4, 42.3] };
+}
+
+st() { return Object.assign({}, this.defaults(), this.state || {}); }
+set(p) { this.setState(p); }
+mark(key) { const tr = Object.assign({}, (this.state && this.state.tried) || {}); if (!tr[key]) { tr[key] = true; this.setState({ tried: tr }); } }
+later(fn, ms) { this._timers = this._timers || []; this._timers.push(setTimeout(fn, ms)); }
+componentWillUnmount() { (this._timers || []).forEach(clearTimeout); if (this._iv) clearInterval(this._iv); }
+toast(msg) { this.setState({ toast: msg, toastId: Date.now() }); const id = Date.now(); this._lastToast = id; this.later(() => { if (this._lastToast === id) this.setState({ toast: null }); }, 4200); }
+shared(s, t, notesMap, tryDefs, skills) {
+  const on = (a) => a ? { bg: '#ECEBE6', fg: '#111110', p: 'true' } : { bg: 'transparent', fg: '#C4C2BB', p: 'false' };
+  const it = on(s.lang === 'it'), en = on(s.lang === 'en');
+  const tried = s.tried || {};
+  const tries = tryDefs.map((d) => { const done = !!tried[d.k]; return { label: d.l, fg: done ? '#9C9A93' : '#ECEBE6', ring: done ? '#D6A27F' : '#5A5852', fill: done ? '#D6A27F' : 'transparent', mark: done ? '✓' : '', sr: done ? t.done + ': ' : '' }; });
+  const doneN = tryDefs.filter((d) => tried[d.k]).length;
+  return {
+    notes: !!s.notes,
+    ch: {
+      itP: it.p, itBg: it.bg, itFg: it.fg, enP: en.p, enBg: en.bg, enFg: en.fg,
+      setIt: () => this.set({ lang: 'it' }), setEn: () => this.set({ lang: 'en' }),
+      notesP: s.notes ? 'true' : 'false', trackBg: s.notes ? '#D6A27F' : '#3A3935', knobJ: s.notes ? 'flex-end' : 'flex-start', knobBg: s.notes ? '#111110' : '#9C9A93',
+      toggleNotes: () => this.set({ notes: !s.notes }),
+      reset: () => { (this._timers || []).forEach(clearTimeout); this._timers = []; this.setState(Object.assign(this.defaults(), { lang: s.lang, notes: s.notes, tried: {} })); }
+    },
+    nt: notesMap,
+    tries, tryCount: doneN + ' / ' + tryDefs.length,
+    skills
+  };
+}
+
+componentDidMount() {
+  this._iv = setInterval(() => {
+    const s = this.st(); const tk = (s.tick || 0) + 1;
+    const n = Math.sin(tk * 1.7) * 0.2 + Math.cos(tk * 0.9) * 0.12;
+    const target = s.flush === 'done' ? 48.1 : s.flush === 'running' ? [41.0, 20.4, 20.2, 34.5, 46.9][s.fstep] : 42.3;
+    const last = s.hist[s.hist.length - 1];
+    const next = Math.round((last + (target - last) * 0.55 + n) * 10) / 10;
+    this.setState({ tick: tk, hist: s.hist.slice(1).concat([next]) });
+  }, 1000);
+}
+strings(lang) {
+  const it = {
+    kicker: 'Prototipo interattivo · dati di esempio', title: 'Technip OMS · sala controllo e campo', langLabel: 'Lingua', notesToggle: 'Note di design', reset: 'Ricomincia',
+    notesKicker: 'Note di design', tryTitle: 'Prova a', skillsTitle: 'Competenze del CV in questo progetto', done: 'Fatto', disclaimer: 'Ricostruzione illustrativa: dati, nomi e numeri sono di esempio.',
+    sysOk: 'SISTEMA ATTIVO', operator: 'OP. TURNO B', ack: 'RICONOSCI', allAlarms: 'ALLARMI', navLabel: 'Sezioni', automations: 'AUTOMAZIONI', pressureB: 'PRESSIONE LINEA B · LIVE',
+    current: 'ATTUALE', threshold: 'SOGLIA', startFlush: 'AVVIA FLUSSAGGIO', flushRunning: 'FLUSSAGGIO IN CORSO', flushDone: 'FLUSSAGGIO COMPLETATO', tapLine: 'Tocca una linea per il dettaglio.',
+    sensors: 'SENSORI · TEMPO REALE', pressureLast: 'PRESSIONE · ULTIMI 24 S', now: 'ORA', backRoom: 'SALA CONTROLLO', anomalies: 'REGISTRO ANOMALIE', progress: 'AVANZAMENTO', params: 'PARAMETRI',
+    filters: 'Filtri allarmi', alarmList: 'Elenco allarmi', colTime: 'ORA', colDesc: 'DESCRIZIONE', colState: 'STATO', exportLog: 'ESPORTA REGISTRO', detail: 'DETTAGLIO', suggested: 'AZIONE CONSIGLIATA',
+    critical: 'AZIONE CRITICA · RICHIEDE APPROVAZIONE', confirmTitle: 'Avviare il flussaggio di VLV-B-04?', cancel: 'ANNULLA', requestStart: 'RICHIEDI E AVVIA', close: 'Chiudi'
+  };
+  const en = {
+    kicker: 'Interactive prototype · sample data', title: 'Technip OMS · control room and field', langLabel: 'Language', notesToggle: 'Design notes', reset: 'Start over',
+    notesKicker: 'Design notes', tryTitle: 'Try to', skillsTitle: 'CV skills in this project', done: 'Done', disclaimer: 'Illustrative reconstruction: data, names and numbers are samples.',
+    sysOk: 'SYSTEM ONLINE', operator: 'OP. SHIFT B', ack: 'ACKNOWLEDGE', allAlarms: 'ALARMS', navLabel: 'Sections', automations: 'AUTOMATIONS', pressureB: 'LINE B PRESSURE · LIVE',
+    current: 'CURRENT', threshold: 'THRESHOLD', startFlush: 'START FLUSHING', flushRunning: 'FLUSHING IN PROGRESS', flushDone: 'FLUSHING COMPLETE', tapLine: 'Tap a line for detail.',
+    sensors: 'SENSORS · REAL TIME', pressureLast: 'PRESSURE · LAST 24 S', now: 'NOW', backRoom: 'CONTROL ROOM', anomalies: 'ANOMALY LOG', progress: 'PROGRESS', params: 'PARAMETERS',
+    filters: 'Alarm filters', alarmList: 'Alarm list', colTime: 'TIME', colDesc: 'DESCRIPTION', colState: 'STATE', exportLog: 'EXPORT LOG', detail: 'DETAIL', suggested: 'SUGGESTED ACTION',
+    critical: 'CRITICAL ACTION · NEEDS APPROVAL', confirmTitle: 'Start flushing VLV-B-04?', cancel: 'CANCEL', requestStart: 'REQUEST AND START', close: 'Close'
+  };
+  return lang === 'en' ? en : it;
+}
+runFlush() {
+  const step = (i) => {
+    if ((this.state && this.state.flush) !== 'running') return;
+    if (i > 4) { this.setState({ flush: 'done', fstep: 5 }); this.mark('flush'); const L = this.st().lang; this.toast(L === 'en' ? 'Flushing complete. Line B is back to normal pressure.' : 'Flussaggio completato. La linea B è tornata alla pressione normale.'); return; }
+    this.setState({ fstep: i }); this.later(() => step(i + 1), 2200);
+  };
+  this.later(() => { this.setState({ flush: 'running', fstep: 0 }); this.later(() => step(1), 2200); }, 1600);
+}
+backLink(lang) {
+  const to = this.props.backTo || 'scura';
+  const it = { scura: 'VarianteScura', chiara: 'VarianteChiara', esplorativa: 'Esplorativa' };
+  const en = { scura: 'DarkEN', chiara: 'LightEN', esplorativa: 'DarkEN' };
+  const file = 'Main';
+  return { backHref: file + '.dc.html', backLabel: lang === 'en' ? 'Back to portfolio' : 'Torna al portfolio', backClick: (e) => { if (typeof this.props.onClose === 'function') { if (e && e.preventDefault) e.preventDefault(); this.props.onClose(); } } };
+}
+renderVals() {
+  const s = this.st(); const L = s.lang; const t = this.strings(L); const T = (a, b) => L === 'en' ? b : a;
+  const num = (v) => { const x = v.toFixed(1); return L === 'en' ? x : x.replace('.', ','); };
+  const k = s.day ? { bg: '#F4F4F0', bar: '#E7E8E4', panel: '#FFFFFF', border: '#C4C8CE', border2: '#AEB4BC', line: '#DADDE1', text: '#111418', text2: '#3A4250', muted: '#5A6474', title: '#7A4F00', amber: '#8A5A00', red: '#B42318', ok: '#3A4250', okBg: '#E3EEE6', okBd: '#4E7A5E', okFg: '#1E4D2E', btnBd: '#9AA2AD', bars: '#9AA3AF' }
+    : { bg: '#0A0C10', bar: '#0D1018', panel: '#0D1018', border: '#1E2435', border2: '#2A3245', line: '#141925', text: '#E2E8F0', text2: '#A0AEC0', muted: '#8391A6', title: '#E8B84B', amber: '#E0B458', red: '#F28B82', ok: '#A0AEC0', okBg: '#1B2420', okBd: '#4E6B5B', okFg: '#CFE3D6', btnBd: '#2D3748', bars: '#3A4558' };
+  const done = s.flush === 'done';
+  const pVal = s.hist[s.hist.length - 1];
+  const low = pVal < 45;
+  const a1State = done ? 'clr' : s.ack1 ? 'ack' : 'new';
+  const a2State = s.ack2 ? 'ack' : 'new';
+  // banner
+  const unacked = (a1State === 'new' ? 1 : 0) + (a2State === 'new' ? 1 : 0);
+  const bn = a1State === 'new' ? { show: true, bg: s.day ? '#FBE4E1' : '#2A1212', bd: s.day ? '#E8A39B' : '#5A1E1E', fg: k.red, anim: 'pcpulse 1.2s ease-in-out infinite', text: '▲ ' + T('LINEA B / EST · PRESSIONE BASSA · 14:31 · DA RICONOSCERE', 'LINE B / EAST · LOW PRESSURE · 14:31 · UNACKNOWLEDGED'), canAck: true }
+    : a1State === 'ack' ? { show: true, bg: s.day ? '#F7EEDB' : '#1E1A10', bd: s.day ? '#D9C08A' : '#4A3D1E', fg: k.amber, anim: 'none', text: '▲ ' + T('LINEA B / EST · PRESSIONE BASSA · RICONOSCIUTO · IN GESTIONE', 'LINE B / EAST · LOW PRESSURE · ACKNOWLEDGED · IN HAND'), canAck: false }
+    : { show: false };
+  const nav = [
+    ['room', T('SALA', 'ROOM'), 'M3 4h18v12H3zM8 20h8M12 16v4'],
+    ['line', T('LINEA B', 'LINE B'), 'M2 12h5l2-5 4 10 2-5h7'],
+    ['flush', T('SEQUENZE', 'SEQUENCES'), 'M5 4h14M5 9h14M5 14h9M5 19h6'],
+    ['alarms', T('ALLARMI', 'ALARMS'), 'M12 3l10 18H2zM12 10v5M12 18v.5']
+  ].map(([v, label, icon]) => { const a = s.view === v; return { label, icon, cur: a ? 'page' : 'false', bg: a ? (s.day ? '#FFFFFF' : '#141925') : 'transparent', fg: a ? k.text : k.muted, bar: a ? k.title : 'transparent', go: () => { this.setState({ view: v }); if (v === 'line') this.mark('line'); }, badge: v === 'alarms' && unacked > 0, badgeN: String(unacked) }; });
+  const lineB = done ? { status: T('● ATTIVA', '● ACTIVE'), fg: k.ok } : s.flush === 'running' || s.flush === 'approval' ? { status: T('◆ FLUSSAGGIO', '◆ FLUSHING'), fg: k.amber } : { status: T('▲ DEGRADATA', '▲ DEGRADED'), fg: k.amber };
+  const lines = [
+    { name: T('LINEA A / NORD', 'LINE A / NORTH'), status: T('● ATTIVA', '● ACTIVE'), fg: k.ok, go: () => this.toast(T('Dettaglio disponibile per la linea B in questo prototipo.', 'Detail available for line B in this prototype.')) },
+    { name: T('LINEA B / EST', 'LINE B / EAST'), status: lineB.status, fg: lineB.fg, go: () => { this.setState({ view: 'line' }); this.mark('line'); } },
+    { name: T('LINEA C / OFFSHORE', 'LINE C / OFFSHORE'), status: T('● ATTIVA', '● ACTIVE'), fg: k.ok, go: () => this.toast(T('Dettaglio disponibile per la linea B in questo prototipo.', 'Detail available for line B in this prototype.')) },
+    { name: T('LINEA D / BACKUP', 'LINE D / BACKUP'), status: T('■ FERMA', '■ STOPPED'), fg: k.red, go: () => this.toast(T('Linea D in manutenzione programmata.', 'Line D under planned maintenance.')) }
+  ];
+  const autos = [
+    { name: T('CONTROLLO PRESSIONE', 'PRESSURE CONTROL'), status: T('● IN CORSO', '● RUNNING'), fg: k.ok },
+    { name: T('BILANCIAMENTO FLUSSO', 'FLOW BALANCING'), status: T('PIANIFICATO', 'SCHEDULED'), fg: k.muted },
+    { name: T('SINCRONIA VALVOLE', 'VALVE SYNC'), status: s.flush === 'running' ? T('▲ IN PAUSA', '▲ PAUSED') : T('● IN CORSO', '● RUNNING'), fg: s.flush === 'running' ? k.amber : k.ok },
+    { name: T('FLUSSAGGIO VLV-B-04', 'VLV-B-04 FLUSHING'), status: done ? T('✓ COMPLETATO', '✓ COMPLETE') : s.flush === 'running' ? T('◆ PASSO ', '◆ STEP ') + (s.fstep + 1) + '/5' : s.flush === 'approval' ? T('IN APPROVAZIONE', 'AWAITING APPROVAL') : T('PRONTO', 'READY'), fg: s.flush === 'idle' ? k.muted : done ? k.ok : k.amber },
+    { name: T('RILEVAMENTO PERDITE', 'LEAK DETECTION'), status: T('● IN CORSO', '● RUNNING'), fg: k.ok }
+  ];
+  const bars = s.hist.map((v) => ({ h: Math.max(2, Math.min(100, v / 64 * 100)).toFixed(1) + '%', fg: v < 45 ? k.amber : k.bars }));
+  const sec = 7 + (s.tick || 0); const mm = 32 + Math.floor(sec / 60); const ss = sec % 60;
+  const clock = '14:' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+  const flowV = done ? 2240 : s.flush === 'running' ? 980 : 1840;
+  const sensors = [
+    { name: T('PRESSIONE', 'PRESSURE'), v: num(pVal) + ' BAR' + (low ? ' ▼' : ''), fg: low ? k.amber : k.text },
+    { name: T('PORTATA', 'FLOW'), v: (L === 'en' ? flowV.toLocaleString('en-US') : flowV.toLocaleString('it-IT')) + ' m³/h', fg: done ? k.text : k.amber },
+    { name: T('VIBRAZIONE', 'VIBRATION'), v: done ? T('NORMALE', 'NORMAL') : T('ALTA ▲', 'HIGH ▲'), fg: done ? k.text : k.red },
+    { name: T('TEMPERATURA', 'TEMPERATURE'), v: (61 + Math.round(Math.sin((s.tick || 0) / 3))) + ' °C', fg: k.text },
+    { name: 'VLV-B-04', v: done ? T('APERTA 100%', 'OPEN 100%') : s.flush === 'running' ? T('IN FLUSSAGGIO', 'FLUSHING') : T('APERTA 40%', 'OPEN 40%'), fg: done ? k.text : k.amber }
+  ];
+  const lineLog = (done ? [{ time: '14:4x', ev: T('FLUSSAGGIO COMPLETATO', 'FLUSHING COMPLETE'), note: T('Pressione ripristinata, VLV-B-04 aperta al 100%', 'Pressure restored, VLV-B-04 100% open'), fg: k.text }] : [])
+    .concat([{ time: '14:31', ev: T('PRESSIONE BASSA', 'LOW PRESSURE'), note: T('Sotto soglia per 13 minuti', 'Below threshold for 13 minutes'), fg: done ? k.muted : k.red },
+      { time: '14:28', ev: T('VIBRAZIONE ALTA', 'HIGH VIBRATION'), note: T('Sensore VB-07, tratto 3', 'Sensor VB-07, section 3'), fg: k.amber },
+      { time: '14:18', ev: T('SOGLIA SUPERATA', 'THRESHOLD CROSSED'), note: T('Pressione sotto 45,0 BAR', 'Pressure below 45.0 BAR'), fg: k.amber },
+      { time: '13:50', ev: T('CONTROLLO OK', 'CHECK OK'), note: T('Ispezione automatica completata', 'Automatic inspection complete'), fg: k.ok }]).map((l) => Object.assign(l, { time: l.time === '14:4x' ? clock.slice(0, 5) : l.time }));
+  // flush
+  const stepLabels = [T('Isola la valvola a monte', 'Isolate the upstream valve'), T('Riduci la pressione a 20 BAR', 'Reduce pressure to 20 BAR'), T('Flussaggio di VLV-B-04', 'Flush VLV-B-04'), T('Ripristina la pressione', 'Restore pressure'), T('Riapri la linea B', 'Reopen line B')];
+  const fstate = s.flush;
+  const fl = {
+    head: fstate === 'running' ? T('SEQUENZA VLV-FLUSH-B04 · PASSO ', 'SEQUENCE VLV-FLUSH-B04 · STEP ') + (s.fstep + 1) + T(' DI 5', ' OF 5') : fstate === 'approval' ? T('SEQUENZA VLV-FLUSH-B04 · IN APPROVAZIONE', 'SEQUENCE VLV-FLUSH-B04 · AWAITING APPROVAL') : fstate === 'done' ? T('SEQUENZA VLV-FLUSH-B04 · COMPLETATA', 'SEQUENCE VLV-FLUSH-B04 · COMPLETE') : fstate === 'stopped' ? T('SEQUENZA VLV-FLUSH-B04 · INTERROTTA', 'SEQUENCE VLV-FLUSH-B04 · STOPPED') : T('SEQUENZA VLV-FLUSH-B04 · PRONTA', 'SEQUENCE VLV-FLUSH-B04 · READY'),
+    steps: stepLabels.map((label, i) => {
+      const st = fstate === 'done' || (fstate === 'running' && i < s.fstep) || (fstate === 'stopped' && i < s.fstep) ? 'done' : fstate === 'running' && i === s.fstep ? 'now' : fstate === 'stopped' && i === s.fstep ? 'stop' : 'next';
+      return { label, cur: st === 'now' ? 'step' : 'false', mark: st === 'done' ? '✓' : st === 'now' ? '▶' : st === 'stop' ? '■' : '○', fg: st === 'done' ? k.text2 : st === 'now' ? k.amber : st === 'stop' ? k.red : k.muted, w: st === 'now' ? '600' : '400', bg: st === 'now' ? (s.day ? '#F7EEDB' : 'rgba(232,184,75,0.08)') : 'transparent', anim: st === 'now' ? 'pcpulse 1.6s ease-in-out infinite' : 'none', note: st === 'done' ? 'OK' : st === 'now' ? T('IN CORSO', 'RUNNING') : st === 'stop' ? T('FERMATO', 'STOPPED') : '' };
+    }),
+    pctN: String(fstate === 'done' ? 100 : fstate === 'running' || fstate === 'stopped' ? s.fstep * 20 : 0),
+    barFg: fstate === 'stopped' ? k.red : k.amber,
+    params: [{ l: T('VALVOLA', 'VALVE'), v: 'VLV-B-04', fg: k.text }, { l: T('PRESSIONE ATTUALE', 'CURRENT PRESSURE'), v: num(pVal) + ' BAR', fg: low ? k.amber : k.text }, { l: T('PRESSIONE TARGET', 'TARGET PRESSURE'), v: '20,0 → 48,0 BAR'.replace(/,/g, L === 'en' ? '.' : ','), fg: k.text },
+      { l: T('APPROVAZIONE', 'APPROVAL'), v: fstate === 'approval' ? T('IN ATTESA…', 'PENDING…') : fstate === 'idle' ? T('RICHIESTA', 'REQUIRED') : T('✓ OPS MANAGER', '✓ OPS MANAGER'), fg: fstate === 'approval' ? k.amber : k.text }],
+    idle: fstate === 'idle' || fstate === 'stopped', canStop: fstate === 'running', over: fstate === 'done',
+    stopLabel: s.stopArm ? T('TOCCA DI NUOVO PER INTERROMPERE', 'TAP AGAIN TO STOP') : T('■ INTERROMPI', '■ STOP'), stopBd: s.stopArm ? k.red : (s.day ? '#E8A39B' : '#742A2A'), stopBg: s.stopArm ? (s.day ? '#FBE4E1' : '#2A1212') : 'transparent',
+    stop: () => {
+      if (!s.stopArm) { this.setState({ stopArm: true }); this.later(() => this.setState({ stopArm: false }), 3000); return; }
+      this.setState({ flush: 'stopped', stopArm: false }); this.toast(T('Sequenza interrotta in sicurezza. La valvola resta isolata.', 'Sequence stopped safely. The valve stays isolated.'));
+    },
+    helper: fstate === 'running' ? T('L’interruzione chiede una seconda conferma entro 3 secondi.', 'Stopping asks for a second confirmation within 3 seconds.') : fstate === 'approval' ? T('L’Operations Manager riceve la richiesta sul suo dispositivo.', 'The Operations Manager receives the request on their device.') : fstate === 'done' ? T('Sequenza registrata nel log del turno.', 'Sequence recorded in the shift log.') : T('Ogni passo è configurabile dal Business Analyst, senza codice.', 'Each step is configurable by the Business Analyst, without code.')
+  };
+  fl.pct = fl.pctN + '%';
+  // alarms
+  const alarmsAll = [
+    { id: 'a1', time: '14:31', p: 1, tag: 'PT-B-112', desc: T('PRESSIONE BASSA LINEA B', 'LOW PRESSURE LINE B'), st: a1State },
+    { id: 'a2', time: '14:28', p: 2, tag: 'VB-07', desc: T('VIBRAZIONE ALTA TRATTO 3', 'HIGH VIBRATION SECTION 3'), st: a2State },
+    { id: 'a3', time: '14:18', p: 2, tag: 'PT-B-112', desc: T('SOGLIA 45,0 BAR SUPERATA', '45.0 BAR THRESHOLD CROSSED'), st: done ? 'clr' : 'ack' },
+    { id: 'a4', time: '13:42', p: 3, tag: 'FT-C-031', desc: T('PORTATA FUORI INTERVALLO', 'FLOW OUT OF RANGE'), st: 'clr' },
+    { id: 'a5', time: '12:05', p: 3, tag: 'LINE-D', desc: T('LINEA D IN MANUTENZIONE', 'LINE D UNDER MAINTENANCE'), st: 'ack' },
+    { id: 'a6', time: '11:47', p: 3, tag: 'TT-A-020', desc: T('TEMPERATURA ALTA', 'HIGH TEMPERATURE'), st: 'clr' },
+    { id: 'a7', time: '10:12', p: 2, tag: 'VLV-A-02', desc: T('FINECORSA NON RAGGIUNTO', 'LIMIT SWITCH NOT REACHED'), st: 'clr' }
+  ];
+  const pcol = (p) => p === 1 ? k.red : p === 2 ? k.amber : k.muted;
+  const stl = { new: T('● DA RICONOSCERE', '● UNACKED'), ack: T('RICONOSCIUTO', 'ACKED'), clr: T('RIENTRATO', 'CLEARED') };
+  const fil = s.alFilter;
+  const shown = alarmsAll.filter((a) => fil === 'all' || (fil === 'new' && a.st === 'new') || (fil === 'active' && a.st !== 'clr'));
+  const ackIds = (ids) => { const p = {}; if (ids.indexOf('a1') >= 0) p.ack1 = true; if (ids.indexOf('a2') >= 0) p.ack2 = true; this.setState(p); if (ids.indexOf('a1') >= 0) this.mark('ack'); };
+  const selA = alarmsAll.find((a) => a.id === s.selAl) || alarmsAll[0];
+  const actionFor = { a1: T('Flussaggio di VLV-B-04 con approvazione dell’Operations Manager.', 'Flush VLV-B-04 with Operations Manager approval.'), a2: T('Ispezione del tratto 3 al prossimo giro. La vibrazione scende con il flussaggio della linea B.', 'Inspect section 3 on the next round. Vibration drops once line B is flushed.') };
+  const al = {
+    chips: [['all', T('TUTTI', 'ALL'), alarmsAll.length], ['new', T('DA RICONOSCERE', 'UNACKED'), alarmsAll.filter((a) => a.st === 'new').length], ['active', T('ATTIVI', 'ACTIVE'), alarmsAll.filter((a) => a.st !== 'clr').length]]
+      .map(([kk, l, n]) => ({ l: l + ' · ' + n, sel: fil === kk ? 'true' : 'false', bd: fil === kk ? k.title : k.btnBd, fg: fil === kk ? k.text : k.text2, pick: () => this.setState({ alFilter: kk }) })),
+    rows: shown.map((a) => { const sel = a.id === selA.id; const isNew = a.st === 'new'; return {
+      time: a.time, p: String(a.p), tag: a.tag, desc: a.desc, state: stl[a.st], pc: pcol(a.p), pbg: a.p === 1 ? (s.day ? '#FBE4E1' : '#2A1212') : a.p === 2 ? (s.day ? '#F7EEDB' : '#2A2312') : 'transparent',
+      shape: a.p === 1 ? 'M14 2.5 L26 25 H2 Z' : a.p === 2 ? 'M14 1.5 L26.5 14 L14 26.5 L1.5 14 Z' : 'M3.5 3.5 H24.5 V24.5 H3.5 Z', padT: a.p === 1 ? '7px' : '0',
+      dfg: a.st === 'clr' ? k.muted : k.text, w: isNew ? '600' : '400', sfg: isNew ? pcol(a.p) : a.st === 'ack' ? k.text2 : k.muted, anim: isNew ? 'pcpulse 1.2s ease-in-out infinite' : 'none',
+      selP: sel ? 'true' : 'false', bg: sel ? (s.day ? '#F7EEDB' : 'rgba(232,184,75,0.08)') : 'transparent', bar: sel ? k.title : 'transparent', pick: () => this.setState({ selAl: a.id }) }; }),
+    canAckAll: unacked > 0, ackAllLabel: T('RICONOSCI TUTTI', 'ACKNOWLEDGE ALL') + ' (' + unacked + ')',
+    ackAll: () => { ackIds(['a1', 'a2']); this.toast(T('Allarmi riconosciuti dall’operatore del turno B.', 'Alarms acknowledged by the shift B operator.')); },
+    export: () => this.toast(T('Registro del turno esportato in CSV.', 'Shift log exported as CSV.')),
+    sel: {
+      tag: selA.tag, fg: pcol(selA.p),
+      kv: [{ l: T('PRIORITÀ', 'PRIORITY'), v: String(selA.p), fg: pcol(selA.p) }, { l: T('STATO', 'STATE'), v: stl[selA.st].replace('● ', ''), fg: selA.st === 'new' ? pcol(selA.p) : k.text }, { l: T('ORA', 'TIME'), v: selA.time, fg: k.text },
+        { l: T('VALORE', 'VALUE'), v: selA.id === 'a1' || selA.id === 'a3' ? num(pVal) + ' BAR' : '—', fg: low && (selA.id === 'a1' || selA.id === 'a3') ? k.amber : k.text }, { l: T('SOGLIA', 'THRESHOLD'), v: selA.id === 'a1' || selA.id === 'a3' ? num(45) + ' BAR' : '—', fg: k.text }],
+      action: actionFor[selA.id] || T('Nessuna azione: l’allarme è rientrato o già in gestione.', 'No action: the alarm has cleared or is already in hand.'),
+      canAck: selA.st === 'new', ack: () => { ackIds([selA.id]); },
+      canFlush: selA.id === 'a1' && (s.flush === 'idle' || s.flush === 'stopped')
+    }
+  };
+  const effects = [{ l: T('LINEA B A 20 BAR', 'LINE B AT 20 BAR'), v: T('CIRCA 9 S', 'ABOUT 9 S'), fg: k.amber }, { l: T('PORTATA RIDOTTA', 'REDUCED FLOW'), v: '−47%', fg: k.amber }, { l: T('APPROVAZIONE', 'APPROVAL'), v: 'OPS MANAGER', fg: k.text }, { l: T('INTERRUZIONE', 'STOP'), v: T('SEMPRE DISPONIBILE', 'ALWAYS AVAILABLE'), fg: k.text }];
+  const NOTES = {
+    room: { title: T('Sala controllo', 'Control room'), items: [
+      { n: '1', h: T('L’allarme lampeggia finché qualcuno lo riconosce', 'The alarm flashes until someone acknowledges it'), b: T('Poi resta fisso finché la causa non rientra. Due stati distinti, come prevede la gestione degli allarmi nelle sale controllo.', 'Then it stays steady until the cause clears. Two distinct states, as control-room alarm management requires.'), s: T('Sistemi critici · ISA-18.2', 'Critical systems · ISA-18.2') },
+      { n: '2', h: T('Il colore è riservato alle anomalie', 'Color is reserved for anomalies'), b: T('Ciò che funziona è grigio: ambra e rosso si notano subito, anche con la coda dell’occhio.', 'What works is gray: amber and red stand out at once, even in peripheral vision.'), s: T('Design system SCADA', 'SCADA design system') },
+      { n: '3', h: T('Target ampi per tablet e guanti', 'Large targets for tablets and gloves'), b: T('Ogni comando misura almeno 44 px e nessuna azione dipende dall’hover: vincoli emersi osservando gli operatori sul campo.', 'Every control is at least 44 px and no action relies on hover: constraints that came from watching field operators.'), s: 'Contextual inquiry · WCAG 2.5.5' },
+      { n: '4', h: T('Modalità giorno per l’esterno', 'Day mode for outdoors'), b: T('Il fondo scuro riduce la luce in sala; all’aperto serve il chiaro. Stessa struttura, contrasto AA in entrambi.', 'The dark background cuts glare in the room; outdoors needs light. Same structure, AA contrast in both.'), s: 'WCAG 2.1 · 1.4.3' }
+    ] },
+    line: { title: T('Dettaglio linea B', 'Line B detail'), items: [
+      { n: '1', h: T('Numeri in monospace, cifre allineate', 'Monospace numbers, aligned digits'), b: T('I valori cambiano ogni secondo senza far saltare il layout: si leggono anche mentre si aggiornano.', 'Values change every second without shifting the layout: readable even while updating.'), s: T('Leggibilità dei dati', 'Data legibility') },
+      { n: '2', h: T('Andamento e soglia nello stesso grafico', 'Trend and threshold in one chart'), b: T('Le barre sotto soglia diventano ambra: si capisce da quanto tempo e di quanto, senza leggere numeri.', 'Bars below the threshold turn amber: how long and by how much, without reading numbers.'), s: 'Data visualization' },
+      { n: '3', h: T('Un registro per il cambio turno', 'A log for shift handover'), b: T('Ogni evento ha ora e nota breve: chi arriva capisce cosa è successo senza chiedere via radio.', 'Each event has a time and short note: the next shift understands what happened without radio calls.'), s: T('Ricerca sul campo', 'Field research') }
+    ] },
+    flush: { title: T('Sequenza di flussaggio', 'Flushing sequence'), items: [
+      { n: '1', h: T('Un’azione critica chiede conferma e approvazione', 'A critical action asks for confirmation and approval'), b: T('La finestra elenca gli effetti prima dell’avvio: pressione, portata, chi approva.', 'The dialog lists effects before starting: pressure, flow, who approves.'), s: T('Prevenzione degli errori', 'Error prevention') },
+      { n: '2', h: T('Il passo corrente è sempre evidente', 'The current step is always obvious'), b: T('Fatto, in corso, da fare: forma, colore e testo. I passi li configura il Business Analyst senza scrivere codice.', 'Done, running, to do: shape, color and text. The Business Analyst configures steps without writing code.'), s: 'Interaction design' },
+      { n: '3', h: T('Interrompere è sempre possibile', 'Stopping is always possible'), b: T('Ma serve un secondo tocco entro 3 secondi: protegge da tocchi accidentali sul tablet.', 'But it needs a second tap within 3 seconds: protection against accidental taps on a tablet.'), s: T('Controllo dell’utente', 'User control') }
+    ] },
+    alarms: { title: T('Elenco allarmi', 'Alarm list'), items: [
+      { n: '1', h: T('Priorità con forma e numero', 'Priority by shape and number'), b: T('Triangolo per la 1, rombo per la 2, quadrato per la 3: distinguibili anche senza colore.', 'Triangle for 1, diamond for 2, square for 3: distinguishable even without color.'), s: 'WCAG 2.1 · 1.4.1' },
+      { n: '2', h: T('Filtri che rispondono al turno', 'Filters that match the shift'), b: T('Da riconoscere e attivi sono le due domande che l’operatore si fa prendendo il turno.', 'Unacked and active are the two questions an operator asks when taking over the shift.'), s: T('Ricerca con utenti', 'User research') },
+      { n: '3', h: T('Dall’allarme all’azione', 'From alarm to action'), b: T('Il dettaglio propone l’azione consigliata e la avvia da qui, senza cambiare schermata.', 'The detail suggests the action and starts it from here, without changing screen.'), s: T('Flussi di lavoro', 'Workflow design') }
+    ] }
+  };
+  const tryDefs = [
+    { k: 'ack', l: T('Riconosci l’allarme di pressione', 'Acknowledge the pressure alarm') },
+    { k: 'line', l: T('Apri la linea B e guarda i sensori in tempo reale', 'Open line B and watch the live sensors') },
+    { k: 'flush', l: T('Avvia il flussaggio e portalo a termine', 'Start flushing and see it through') },
+    { k: 'day', l: T('Passa alla modalità giorno', 'Switch to day mode') }
+  ];
+  const skills = [T('Design system SCADA', 'SCADA design system'), 'Contextual inquiry', T('Prototipazione su tablet', 'Tablet prototyping'), 'WCAG 2.1', 'Data visualization', 'Interaction design', T('Sistemi critici', 'Critical systems')];
+  const sh = this.shared(s, t, NOTES[s.view], tryDefs, skills);
+  const titles = { room: T('OMS · SALA CONTROLLO 01', 'OMS · CONTROL ROOM 01'), line: T('LINEA B / EST · DETTAGLIO', 'LINE B / EAST · DETAIL'), flush: 'VLV-FLUSH-B04', alarms: T('ALLARMI · TURNO B', 'ALARMS · SHIFT B') };
+  return Object.assign(sh, this.backLink(this.st().lang), {
+    t, k, nav, bn, lines, autos, bars, sensors, lineLog, fl, al, effects, clock,
+    hdTitle: titles[s.view],
+    vRoom: s.view === 'room', vLine: s.view === 'line', vFlush: s.view === 'flush', vAlarms: s.view === 'alarms',
+    pNow: { v: num(pVal), fg: low ? k.amber : k.text }, thr: num(45),
+    lineStatus: done ? T('Pressione nella norma.', 'Pressure within range.') : s.flush === 'running' ? T('Flussaggio in corso: la pressione bassa è prevista.', 'Flushing in progress: low pressure is expected.') : T('Sotto soglia da 14:18.', 'Below threshold since 14:18.'),
+    canStartFlush: s.flush === 'idle' || s.flush === 'stopped', flushBusy: s.flush === 'running' || s.flush === 'approval', flushDone: done,
+    dayP: s.day ? 'true' : 'false', dayLabel: s.day ? T('☾ NOTTE', '☾ NIGHT') : T('☀ GIORNO', '☀ DAY'),
+    toggleDay: () => { this.setState({ day: !s.day }); if (!s.day) this.mark('day'); },
+    ackTop: () => { ackIds(['a1']); },
+    goAlarms: () => this.setState({ view: 'alarms' }), goRoom: () => this.setState({ view: 'room' }), goFlush: () => this.setState({ view: 'flush' }),
+    confirmOpen: !!s.confirm, openConfirm: () => this.setState({ confirm: true }), closeConfirm: () => this.setState({ confirm: false }),
+    startFlush: () => { this.setState({ confirm: false, flush: 'approval', fstep: 0, view: 'flush' }); this.runFlush(); },
+    hasToast: !!s.toast, toast: s.toast, closeToast: () => this.setState({ toast: null })
+  });
+}
+}
+</script>
+</body>
+</html>
