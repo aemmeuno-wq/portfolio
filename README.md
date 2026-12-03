@@ -1,18 +1,18 @@
 # portfolio
-repository for my portfolio and projects
+Repository for my portfolio and projects.
 
-## Struttura
+## Structure
 
-- `site/` — versione pubblicabile del portfolio (sito statico, nessuna build). `index.html` è la home in inglese; i prototipi interattivi (`Proto*.dc.html`) si aprono dalla home e funzionano anche come pagine a sé.
-- `portfolio-eng/` — sorgenti originali del canvas di Claude Design (`.dc.html` + `canvas.json`).
-- `onetest-components/` — componenti React di OneTest (IBM Carbon) con Storybook: `npm install && npm run storybook`.
-- `netlify.toml` — dice a Netlify di pubblicare la cartella `site/`.
+- `site/` — publishable version of the portfolio (static site, no build step). `index.html` is the English home page; the interactive prototypes (`Proto*.dc.html`) open from the home page and also work as standalone pages.
+- `portfolio-eng/` — original Claude Design canvas sources (`.dc.html` + `canvas.json`).
+- `onetest-components/` — OneTest React components (IBM Carbon) with Storybook: `npm install && npm run storybook`.
+- `netlify.toml` — tells Netlify to publish the `site/` folder.
 
-`site/support.js` è il runtime che rende le pagine `.dc.html` (include React, licenza MIT).
+`site/support.js` is the runtime that renders the `.dc.html` pages (includes React, MIT licence).
 
-## Anteprima locale
+## Local preview
 
 ```
 cd site && python3 -m http.server 8000
 ```
-poi apri http://localhost:8000
+then open http://localhost:8000

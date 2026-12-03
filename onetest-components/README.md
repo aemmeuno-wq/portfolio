@@ -1,26 +1,26 @@
 # OneTest · Components
 
-Componenti React della piattaforma QA **OneTest**, ricostruiti dal prototipo del portfolio
-(`site/ProtoOneTest.dc.html`) su base IBM Carbon, con Storybook.
+React components for the **OneTest** QA platform, rebuilt from the portfolio prototype
+(`site/ProtoOneTest.dc.html`) on IBM Carbon, documented in Storybook.
 
-## Avvio
+## Getting started
 
 ```
 cd onetest-components
 npm install
 npm run storybook        # http://localhost:6006
-npm run build-storybook  # sito statico in storybook-static/
+npm run build-storybook  # static site in storybook-static/
 ```
 
-## Contenuto
+## Contents
 
-- `src/tokens.css` — token colore/spaziatura/tipografia, tema chiaro (g10) e scuro (g100) via `data-theme`
-- `src/components.css` — stili dei componenti
+- `src/tokens.css` — colour, spacing and type tokens; light (g10) and dark (g100) themes via `data-theme`
+- `src/components.css` — component styles
 - `src/components/index.jsx` — Button, StatusIndicator, Tag, InlineNotification, Toast, KpiTile/KpiRow,
   DataTable, SideNav, ProgressIndicator, Header, TextInput, Select, NumberInput, Toggle,
   ContentSwitcher, Checkbox/Radio, Modal
-- `src/stories/` — stories per Foundations, Components e il pattern **Quality gate** interattivo
+- `src/stories/` — stories for Foundations, Components and the interactive **Quality gate** pattern
 
-Addon: Essentials, Accessibility (axe), Themes (selettore chiaro/scuro nella toolbar).
+Addons: Essentials, Accessibility (axe), Themes (light/dark switch in the toolbar).
 
-Ricostruzione illustrativa: dati, nomi e numeri sono di esempio.
+Illustrative reconstruction: data, names and numbers are samples.

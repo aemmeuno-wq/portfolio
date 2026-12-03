@@ -75,10 +75,10 @@ export function KpiRow({ items }) {
 }
 
 /* DataTable — columns: [{ key, header, numeric, render }] ; rows may carry tone ('error'|'new') and selected */
-export function DataTable({ title, columns, rows, getRowKey = (r, i) => r.id ?? i, onRowSelect }) {
+export function DataTable({ title, titleAs: TitleTag = 'h2', columns, rows, getRowKey = (r, i) => r.id ?? i, onRowSelect }) {
   return (
     <div className="ot-table-wrap">
-      {title && <h3 className="ot-table-title">{title}</h3>}
+      {title && <TitleTag className="ot-table-title">{title}</TitleTag>}
       <table className="ot-table">
         <thead>
           <tr>{columns.map((c) => <th key={c.key} scope="col">{c.header}</th>)}</tr>
