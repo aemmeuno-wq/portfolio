@@ -26,13 +26,14 @@ export const Kpis = () => (
 export const SuitesTable = () => (
   <DataTable
     title="Release suites"
+    description="Release v4.2.0 · Staging · EU-West-01"
     rows={suites}
     columns={[
       { key: 'name', header: 'Suite' },
       { key: 'tests', header: 'Test cases', numeric: true },
       { key: 'time', header: 'Duration', numeric: true },
       { key: 'st', header: 'Status', render: (r) => <StatusIndicator status={r.st} /> },
-      { key: 'act', header: <span className="ot-visually-hidden">Actions</span>, render: (r) => (r.open ? <Button kind="ghost" size="sm">See results</Button> : null) },
+      { key: 'act', header: <span className="cds--visually-hidden">Actions</span>, render: (r) => (r.open ? <Button kind="ghost" size="sm">See results</Button> : null) },
     ]}
   />
 );
@@ -51,7 +52,7 @@ export const SelectableRows = () => {
       rows={cases}
       onRowSelect={(r) => setSel(r.id)}
       columns={[
-        { key: 'id', header: 'ID', render: (r) => <button type="button" className="ot-link-btn" onClick={() => setSel(r.id)} aria-pressed={r.selected}>{r.id}</button> },
+        { key: 'id', header: 'ID', numeric: true, render: (r) => <button type="button" className="ot-link-btn" onClick={() => setSel(r.id)} aria-pressed={r.selected}>{r.id}</button> },
         { key: 'name', header: 'Test case' },
         { key: 'time', header: 'Time', numeric: true },
         { key: 'st', header: 'Status', render: (r) => <StatusIndicator status={r.st} /> },

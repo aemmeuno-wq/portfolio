@@ -25,5 +25,7 @@ export const Tags = () => (
     <Tag type="blue">Ready for approval</Tag>
     <Tag type="green">Approved</Tag>
     <Tag type="gray">Staging · EU-West-01</Tag>
+    <Tag type="purple">Regression</Tag>
+    <Tag type="cool-gray">AGENT-3</Tag>
   </div>
 );

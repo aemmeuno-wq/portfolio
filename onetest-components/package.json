@@ -9,17 +9,21 @@
     "build-storybook": "storybook build -o storybook-static"
   },
   "dependencies": {
+    "@carbon/icons-react": "^11.93.0",
+    "@carbon/react": "^1.122.0",
+    "@carbon/styles": "^1.121.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^8.6.14",
     "@storybook/addon-essentials": "^8.6.14",
-    "@storybook/addon-themes": "^8.6.14",
     "@storybook/blocks": "^8.6.14",
+    "@storybook/manager-api": "^8.6.19",
     "@storybook/react": "^8.6.14",
     "@storybook/react-vite": "^8.6.14",
     "@storybook/test": "^8.6.19",
+    "@storybook/theming": "^8.6.19",
     "@vitejs/plugin-react": "^4.3.4",
     "storybook": "^8.6.14",
     "vite": "^6.0.0"

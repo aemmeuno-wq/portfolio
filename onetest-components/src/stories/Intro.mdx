@@ -2,13 +2,14 @@ import { Meta } from '@storybook/blocks';
 
 <Meta title="Intro" />
 
-# OneTest · Components
+# OneTest · Components on IBM Carbon
 
 UI components for **OneTest**, a unified QA platform, rebuilt from the portfolio prototype
-(`site/ProtoOneTest.dc.html`) on **IBM Carbon** (g10 light and g100 dark themes).
+(`site/ProtoOneTest.dc.html`) on the official **IBM Carbon** library (`@carbon/react` v11).
 
-- **Theme**: use the toolbar switch to move between light and dark.
-- **Accessibility**: the *Accessibility* panel runs axe on every story. Status is never carried by colour alone (shape + text), every control has an accessible name and a visible focus, and the modal traps focus and closes with Esc.
+- **Carbon underneath**: every component wraps a Carbon component (Button, Tag, IconIndicator, DataTable, UI Shell, ProgressIndicator, form controls, Modal, notifications). OneTest adds only defaults, the QA status vocabulary and page patterns.
+- **Theme**: use the *Theme* switch in the toolbar to move between Carbon **g10** (light) and **g100** (dark).
+- **Accessibility**: the *Accessibility* panel runs axe on every story. Status is shown with Carbon's icon indicator (icon + colour + text), and focus trapping in the modal comes from Carbon.
 - **Data**: all data is sample data.
 
 Illustrative reconstruction · Andrea Donati

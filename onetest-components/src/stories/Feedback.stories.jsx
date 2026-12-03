@@ -14,11 +14,14 @@ export const InlineSuccess = () => (
 export const InlineWarning = () => (
   <InlineNotification kind="warning" title="p95 response time 860 ms">Above the 800 ms threshold. Non-blocking.</InlineNotification>
 );
+export const InlineInfo = () => (
+  <InlineNotification kind="info" title="New suite queued">First run on the next merge to main.</InlineNotification>
+);
 
 export const ToastMessage = () => {
   const [open, setOpen] = useState(true);
   return open ? (
-    <Toast onClose={() => setOpen(false)}>Defect DEF-1042 created with log, screenshot and trace attached.</Toast>
+    <Toast title="Defect DEF-1042 created" onClose={() => setOpen(false)}>Log, screenshot and trace attached.</Toast>
   ) : (
     <Button kind="tertiary" onClick={() => setOpen(true)}>Show toast</Button>
   );

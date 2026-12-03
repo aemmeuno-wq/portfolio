@@ -1,0 +1,46 @@
+/* OneTest layer on top of IBM Carbon.
+   Colours come from Carbon theme tokens (--cds-*), so g10/g100 switch automatically.
+   Spacing and type use Carbon's scale values (spacing-05 = 1rem, heading-04 = 28/36), because the
+   precompiled Carbon CSS does not expose those scales as custom properties. */
+
+.ot-canvas {
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+.ot-canvas--fullscreen { padding: 0; }
+
+/* KPI tiles */
+.ot-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px; background: var(--cds-border-subtle-01); }
+.ot-kpi { min-height: 0; }
+.ot-kpi__label { margin: 0 0 0.5rem; font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.32px; color: var(--cds-text-secondary); }
+.ot-kpi__value { margin: 0; font-size: 1.75rem; line-height: 2.25rem; font-weight: 400; color: var(--cds-text-primary); }
+.ot-kpi__value--danger { color: var(--cds-text-error); }
+
+/* Data table extras */
+.ot-num { font-family: 'IBM Plex Mono', Menlo, monospace; font-variant-numeric: tabular-nums; }
+.cds--data-table tr.ot-row--error td { background: var(--cds-notification-background-error); }
+.cds--data-table tr.ot-row--error td:first-child { box-shadow: inset 3px 0 0 var(--cds-support-error); }
+.cds--data-table tr.ot-row--new td { background: var(--cds-notification-background-info); }
+.ot-link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--cds-link-primary); cursor: pointer; }
+.ot-link-btn:hover { color: var(--cds-link-primary-hover); text-decoration: underline; }
+.ot-link-btn:focus-visible { outline: 1px solid var(--cds-focus); }
+.cds--data-table tr.cds--data-table--selected .ot-link-btn { color: var(--cds-text-primary); text-decoration: underline; }
+
+/* UI shell inside a story: in-flow instead of fixed */
+.ot-shell-header.cds--header { position: relative; }
+.ot-shell-sidenav.cds--side-nav { position: relative; inset: auto; height: auto; min-height: 100%; z-index: 0; }
+.ot-shell-sidenav .cds--side-nav__navigation { position: relative; }
+.ot-sidenav-head { padding: 1rem 1rem 0.5rem; font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.32px; color: var(--cds-text-helper); list-style: none; }
+
+/* Page scaffolding for patterns */
+.ot-page { display: flex; flex-direction: column; min-height: 100vh; background: var(--cds-background); }
+.ot-page__body { display: flex; flex: 1; }
+.ot-page__main { flex: 1; min-width: 0; padding: 2rem; display: grid; gap: 1.5rem; align-content: start; }
+.ot-page__title { margin: 0; font-size: 1.75rem; line-height: 2.25rem; font-weight: 400; }
+.ot-page__titlebar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.ot-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.ot-helper { font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.32px; color: var(--cds-text-helper); }
+.ot-toast-dock { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 9000; }

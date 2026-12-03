@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { HeaderGlobalAction } from '@carbon/react';
+import { Renew, Notification } from '@carbon/icons-react';
 import { Header, SideNav, DataTable, StatusIndicator, Tag, InlineNotification, Button, Modal, Toast, KpiRow } from '../components';
-import { NAV } from './Navigation.stories';
+import { NAV } from './data';
 
 export default { title: 'Patterns/Quality gate', parameters: { layout: 'fullscreen' } };
 
@@ -19,13 +21,15 @@ export const ReleaseDecision = () => {
     { id: 6, name: 'QA Lead approval', th: 'Required', v: approved ? 'A. Donati' : '—', k: approved ? 'approved' : 'wait' },
   ].map((r) => ({ ...r, tone: r.k === 'notmet' ? 'error' : undefined }));
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Header />
-      <div style={{ display: 'flex', flex: 1 }}>
+    <div className="ot-page">
+      <Header>
+        <HeaderGlobalAction aria-label="Notifications"><Notification size={20} /></HeaderGlobalAction>
+      </Header>
+      <div className="ot-page__body">
         <SideNav items={NAV} current="gate" />
-        <main style={{ flex: 1, padding: 32, display: 'grid', gap: 24, alignContent: 'start' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-            <h1 style={{ margin: 0, fontWeight: 400, fontSize: 28 }}>Release v4.2.0 · Quality gate</h1>
+        <main className="ot-page__main">
+          <div className="ot-page__titlebar">
+            <h1 className="ot-page__title">Release v4.2.0 · Quality gate</h1>
             <Tag type={state === 'blocked' ? 'red' : state === 'approved' ? 'green' : 'blue'}>
               {state === 'blocked' ? 'Blocked' : state === 'approved' ? 'Approved' : 'Ready for approval'}
             </Tag>
@@ -53,8 +57,8 @@ export const ReleaseDecision = () => {
               { key: 'k', header: 'Result', render: (r) => <StatusIndicator status={r.k} /> },
             ]}
           />
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-            {!fixed && <Button kind="tertiary" onClick={() => { setFixed(true); setToast('TC-0055 passed. Quality gate updated.'); }}>Rerun 3DS Payments</Button>}
+          <div className="ot-actions">
+            {!fixed && <Button kind="tertiary" renderIcon={Renew} onClick={() => { setFixed(true); setToast('TC-0055 passed. Quality gate updated.'); }}>Rerun 3DS Payments</Button>}
             <Button disabled={state !== 'ready'} onClick={() => setModal(true)}>{approved ? 'Release approved' : 'Approve as QA Lead'}</Button>
             <span className="ot-helper">
               {state === 'blocked' ? 'Available once every blocking criterion is met.' : state === 'ready' ? 'The p95 warning does not block the release.' : 'Approved by A. Donati.'}
@@ -66,7 +70,7 @@ export const ReleaseDecision = () => {
         onPrimary={() => { setApproved(true); setModal(false); setToast('Release v4.2.0 approved as QA Lead.'); }} onClose={() => setModal(false)}>
         The gate is met. One non-blocking warning remains: p95 response time is 860 ms, above the 800 ms threshold.
       </Modal>
-      {toast && <div style={{ position: 'fixed', right: 24, bottom: 24 }}><Toast onClose={() => setToast(null)}>{toast}</Toast></div>}
+      {toast && <div className="ot-toast-dock"><Toast onClose={() => setToast(null)}>{toast}</Toast></div>}
     </div>
   );
 };

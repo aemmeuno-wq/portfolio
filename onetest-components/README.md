@@ -1,7 +1,7 @@
 # OneTest · Components
 
 React components for the **OneTest** QA platform, rebuilt from the portfolio prototype
-(`site/ProtoOneTest.dc.html`) on IBM Carbon, documented in Storybook.
+(`site/ProtoOneTest.dc.html`) on the official IBM Carbon library (`@carbon/react` v11), documented in a Carbon-themed Storybook.
 
 ## Getting started
 
@@ -14,13 +14,14 @@ npm run build-storybook  # static site in storybook-static/
 
 ## Contents
 
-- `src/tokens.css` — colour, spacing and type tokens; light (g10) and dark (g100) themes via `data-theme`
-- `src/components.css` — component styles
-- `src/components/index.jsx` — Button, StatusIndicator, Tag, InlineNotification, Toast, KpiTile/KpiRow,
-  DataTable, SideNav, ProgressIndicator, Header, TextInput, Select, NumberInput, Toggle,
-  ContentSwitcher, Checkbox/Radio, Modal
-- `src/stories/` — stories for Foundations, Components and the interactive **Quality gate** pattern
+- `src/components/index.jsx` — OneTest wrappers over Carbon: Button, StatusIndicator (Carbon IconIndicator), Tag,
+  InlineNotification, Toast, KpiTile/KpiRow (Tile), DataTable, Header and SideNav (UI Shell), ProgressIndicator,
+  TextInput/TextArea, Select, NumberInput, Toggle, ContentSwitcher, Checkbox, RadioGroup, Modal
+- `src/ot.css` — the small OneTest layer (KPI row, row tones, page scaffolding), coloured only with Carbon tokens (`--cds-*`)
+- `src/stories/` — Foundations (Carbon tokens), Components and the interactive **Quality gate** pattern
+- `.storybook/preview.jsx` — wraps every story in Carbon `<Theme>`; toolbar switch between **g10** and **g100**
+- `.storybook/manager.js` — Storybook interface themed in Carbon (IBM Plex, Blue 60, square corners, Gray 100 toolbar)
 
-Addons: Essentials, Accessibility (axe), Themes (light/dark switch in the toolbar).
+Addons: Essentials, Accessibility (axe).
 
 Illustrative reconstruction: data, names and numbers are samples.
