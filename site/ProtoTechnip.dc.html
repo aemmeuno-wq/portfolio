@@ -27,7 +27,7 @@ button{font:inherit;color:inherit}
 .pc-back:focus-visible{outline:2px solid #D6A27F;outline-offset:2px}
 </style>
 </helmet>
-<div style="background: #111110; color: #ECEBE6; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100%">
+<div lang="{{lang}}" style="background: #111110; color: #ECEBE6; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100%">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px clamp(16px, 2.4vw, 32px); border-bottom: 1px solid #2E2D2A">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-width: 0">
 <a href="{{backHref}}" onClick="{{backClick}}" class="pc-back" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid #3A3935; border-radius: 999px; color: #ECEBE6; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{backLabel}}</a>
@@ -509,6 +509,7 @@ renderVals() {
   const sh = this.shared(s, t, NOTES[s.view], tryDefs, skills);
   const titles = { room: T('OMS · SALA CONTROLLO 01', 'OMS · CONTROL ROOM 01'), line: T('LINEA B / EST · DETTAGLIO', 'LINE B / EAST · DETAIL'), flush: 'VLV-FLUSH-B04', alarms: T('ALLARMI · TURNO B', 'ALARMS · SHIFT B') };
   return Object.assign(sh, this.backLink(this.st().lang), {
+    lang: this.st().lang,
     t, k, nav, bn, lines, autos, bars, sensors, lineLog, fl, al, effects, clock,
     hdTitle: titles[s.view],
     vRoom: s.view === 'room', vLine: s.view === 'line', vFlush: s.view === 'flush', vAlarms: s.view === 'alarms',

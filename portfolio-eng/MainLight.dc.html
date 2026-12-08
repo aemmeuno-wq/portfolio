@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andrea Donati, exploratory portfolio (EN, light)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..600,0..100;1,9..144,200..600,0..100&amp;family=Familjen+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC}
+a{color:#23221F;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover{color:#000000}
+ul{margin:0;padding:0;list-style:none}
+::selection{background:var(--accent,#9A5A2E);color:#FFFFFF}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+html{scroll-padding-top:88px}
+.cta{transition:filter 160ms cubic-bezier(0.16,1,0.3,1)}
+.cta:hover{filter:brightness(1.08)}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[data-strip]{scrollbar-color:#5E5B54 transparent}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){.hero-in{animation:rise 400ms cubic-bezier(0.16,1,0.3,1) both}.d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.rise{transition:transform 350ms cubic-bezier(0.16,1,0.3,1)}.rise.pre{transform:translateY(12px)}}
+body{background:#F6F3EC}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto;font-variation-settings:'SOFT' 60;font-weight:340;margin:0;text-wrap:balance}
+[data-proto-dialog] h1,[data-proto-dialog] h2,[data-proto-dialog] h3{font-family:inherit;font-variation-settings:normal;letter-spacing:normal;line-height:inherit;font-size:inherit;text-wrap:inherit}
+h1{font-size:clamp(34px,4.1vw,60px);line-height:1.02;letter-spacing:-0.035em}
+h2{font-size:clamp(30px,3.4vw,48px);line-height:1.06;letter-spacing:-0.03em}
+h3{font-size:clamp(24px,2.4vw,34px);line-height:1.12;letter-spacing:-0.02em}
+.eyebrow{font-family:'Familjen Grotesk',system-ui,sans-serif !important;font-size:13px !important;font-weight:500 !important;line-height:1.4 !important;letter-spacing:0.01em !important;font-variation-settings:normal !important;color:#5E5B54;margin:0}
+h1 em,h3 em{font-style:italic}
+.ink{position:relative;z-index:1}
+.glass{background:rgba(255,253,248,0.9) !important;box-shadow:inset 0 0 0 1px rgba(28,27,25,0.07)}
+.glass.guide-panel{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:rgba(255,253,248,0.86) !important}
+.gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
+.grain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.05}
+.bar{position:fixed;top:0;left:0;right:0;height:1px;z-index:5;transform-origin:0 50%;transform:scaleX(0);background:currentColor;color:var(--accent,#9A5A2E);opacity:0.55}
+@keyframes wght{from{font-variation-settings:'SOFT' 100,'wght' 200;letter-spacing:-0.01em;opacity:0}to{font-variation-settings:'SOFT' 60,'wght' 340;letter-spacing:-0.035em;opacity:1}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes shot{from{transform:translateY(12px)}to{transform:none}}
+@media (prefers-reduced-motion: no-preference){
+h1.hero-in{animation:wght 500ms cubic-bezier(0.16,1,0.3,1) both}
+@supports (animation-timeline: scroll()){.bar{animation:grow linear both;animation-timeline:scroll(root)}}
+@supports (animation-timeline: view()){.shot{animation:shot linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+}
+@media (prefers-reduced-motion: reduce){.bar{display:none}}
+@media (hover: none), (max-width: 899px){.glass{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:rgba(255,253,248,0.92) !important}}
+[data-motion="off"] .hero-in,[data-motion="off"] .shot{animation:none !important}[data-motion="off"] .rise{transition:none !important}[data-motion="off"] .rise.pre{transform:none}[data-motion="off"] .bar{display:none}
+.skip{position:absolute;left:16px;top:-80px;z-index:10;padding:12px 18px;border-radius:6px;background:#1C1B19;color:#F6F3EC !important;text-decoration:none;font-weight:500}.skip:focus{top:12px}
+.pan-hint{display:none !important}
+.res-card{transition:border-color 200ms ease-out}
+.res-card:hover{border-color:rgba(28,27,25,0.16) !important}
+.res-btn{transition:background-color 160ms ease-out,border-color 160ms ease-out}
+.res-btn:hover{background:rgba(28,27,25,0.06) !important;border-color:rgba(28,27,25,0.32) !important;color:#1C1B19}
+.res-btn:focus-visible{outline:2px solid var(--accent,#9A5A2E);outline-offset:3px}
+.chip-row{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+.chip-row button:hover{border-color:rgba(28,27,25,0.32) !important;color:#1C1B19 !important}
+.chip-row button:focus-visible{outline:2px solid var(--accent,#9A5A2E);outline-offset:2px}
+.work-card{transition:border-color 200ms ease-out,background-color 200ms ease-out}
+.work-card .work-shot{transition:opacity 300ms cubic-bezier(0.16,1,0.3,1)}
+.work-card:hover{border-color:rgba(28,27,25,0.2) !important;background:#FBF9F4 !important;color:inherit}
+.work-card:hover .work-shot{opacity:0.88}
+.work-card:focus-visible,.pn-card:focus-visible,.to-top:focus-visible{outline:2px solid #1C1B19;outline-offset:3px}
+.pn-card{transition:border-color 200ms ease-out,background-color 200ms ease-out}
+.pn-card:hover{border-color:rgba(28,27,25,0.22) !important;background:rgba(28,27,25,0.03);color:inherit}
+.nav-link:hover span{border-bottom-color:rgba(28,27,25,0.35) !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes ghl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent,#9A5A2E) 55%,transparent)}100%{box-shadow:0 0 0 18px color-mix(in srgb,var(--accent,#9A5A2E) 0%,transparent)}}
+.guide-hl{outline:none}
+.nino-q::placeholder{color:#6B6861}
+.nino-q:focus-visible{outline:2px solid var(--accent,#9A5A2E);outline-offset:1px}
+@media (prefers-reduced-motion: no-preference){.guide-hl{animation:ghl 900ms ease-out 2;border-radius:6px}}
+[data-motion="off"] .guide-hl{animation:none !important}
+#guide-q::placeholder{color:#6B6861}
+#guide-q:focus-visible{outline:2px solid var(--accent,#9A5A2E);outline-offset:1px}
+@media (max-width: 699px){.guide-panel{height:min(62vh, 560px) !important}}
+@media (max-width: 899px){.pan-hint{display:block !important}}
+</style>
+</helmet>
+<div style="--accent: {{accent}}; background: transparent; color: #1C1B19; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+<canvas class="gl" data-gl="1" aria-hidden="true"></canvas>
+<div class="bar" aria-hidden="true"></div>
+<svg class="grain" aria-hidden="true" focusable="false" style="height: 8424px"><filter id="grain-f"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grain-f)"></rect></svg>
+
+
+<div class="guide" style="position: fixed; right: clamp(12px, 2vw, 24px); bottom: clamp(12px, 2vw, 24px); z-index: 20; opacity: {{floatOp}}; visibility: {{floatVis}}; transition: opacity 200ms ease-out, visibility 200ms; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none">
+<sc-if value="{{guideIsOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="false" aria-labelledby="guide-title" onKeyDown="{{guideKey}}" class="glass guide-panel" style="pointer-events: auto; width: min(400px, calc(100vw - 24px)); height: min(600px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #FFFDF8; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(28, 27, 25, 0.09)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 14px 20px; border-bottom: 1px solid rgba(28, 27, 25, 0.08)">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h2 id="guide-title" style="font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; margin: 0"><em>Nino</em></h2>
+<span style="font-size: 13px; color: #5E5B54">The portfolio guide: search a topic or take the tour</span>
+</div>
+<button type="button" onClick="{{guideClose}}" aria-label="Close Nino" style="flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 0; background: #ECE7DC; color: #1C1B19; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+<div data-guide-log="1" aria-live="polite" style="flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; scrollbar-color: #8A857C transparent">
+<sc-for list="{{guideMsgs}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: {{m.align}}">
+<p style="margin: 0; max-width: 88%; padding: 10px 14px; border-radius: {{m.radius}}; background: {{m.bg}}; color: {{m.fg}}; font-size: 15px; line-height: 1.5; text-wrap: pretty"><span class="sr-only">{{m.who}}: </span>{{m.text}}</p>
+<sc-for list="{{m.results}}" as="r" hint-placeholder-count="0">
+<button type="button" onClick="{{r.act}}" style="width: 100%; text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(28, 27, 25, 0.1); background: #F2EEE6; color: #1C1B19; font: inherit; cursor: pointer">
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><span style="font-weight: 600; font-size: 15px">{{r.title}}</span><span style="flex: none; font-size: 13px; color: {{accent}}">{{r.cta}} <span aria-hidden="true">→</span></span></span>
+<span style="font-size: 13px; color: #5E5B54; text-wrap: pretty">{{r.text}}</span>
+<sc-if value="{{r.hasWhy}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #3D3B36"><span style="color: {{accent}}">Why:</span> {{r.why}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="chip-row" style="display: flex; flex-wrap: nowrap; gap: 6px; padding: 0 32px 10px 16px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{guideChips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.act}}" style="flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #8A857C; background: transparent; color: #1C1B19; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap">{{c.label}}</button></sc-for>
+</div>
+<form onSubmit="{{guideSubmit}}" role="search" style="display: flex; gap: 8px; padding: 12px 16px 16px 16px; border-top: 1px solid rgba(28, 27, 25, 0.08)">
+<label for="guide-q" class="sr-only">What are you looking for in the portfolio?</label>
+<input id="guide-q" data-guide-input="1" type="search" autocomplete="off" placeholder="E.g. AI agents, design systems, contact" value="{{guideQ}}" onInput="{{guideInput}}" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #8A857C; background: #FFFFFF; color: #1C1B19; font: inherit; font-size: 15px">
+<button type="submit" aria-label="Search" style="flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 0; background: {{accent}}; color: #FFFFFF; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 8px; pointer-events: none"><a href="#top" class="to-top" aria-label="Back to top" style="pointer-events: auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid rgba(28, 27, 25, 0.14); background: rgba(255, 253, 248, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #1C1B19; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a><button type="button" data-guide-launch="1" onClick="{{guideToggle}}" aria-expanded="{{guideExpanded}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid rgba(28, 27, 25, 0.14); background: rgba(255, 253, 248, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #1C1B19; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25)"><svg width="18" height="18" style="color: {{accent}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"></path><path d="M18 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>{{guideLaunchLabel}}</button></div>
+</div>
+<sc-if value="{{protoOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{protoTitle}}" onKeyDown="{{protoKey}}" data-proto-dialog="1" tabIndex="-1" style="position: fixed; inset: 0; z-index: 40; background: #F6F3EC; overflow: auto; overscroll-behavior: contain; outline: none">
+<sc-if value="{{protoIsOnetest}}" hint-placeholder-val="{{ false }}"><dc-import name="ProtoOneTest" start-lang="en" on-close="{{closeProto}}" hint-size="100%,100vh"></dc-import></sc-if>
+<sc-if value="{{protoIsWla}}" hint-placeholder-val="{{ false }}"><dc-import name="ProtoWLA" start-lang="en" on-close="{{closeProto}}" hint-size="100%,100vh"></dc-import></sc-if>
+<sc-if value="{{protoIsTechnip}}" hint-placeholder-val="{{ false }}"><dc-import name="ProtoTechnip" start-lang="en" on-close="{{closeProto}}" hint-size="100%,100vh"></dc-import></sc-if>
+<sc-if value="{{protoIsIndustralink}}" hint-placeholder-val="{{ false }}"><dc-import name="ProtoIndustraLink" start-lang="en" on-close="{{closeProto}}" hint-size="100%,100vh"></dc-import></sc-if>
+<sc-if value="{{protoIsTesty}}" hint-placeholder-val="{{ false }}"><dc-import name="ProtoTesty" start-lang="en" on-close="{{closeProto}}" hint-size="100%,100vh"></dc-import></sc-if>
+</div>
+</sc-if>
+<div class="ink" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px)">
+<a class="skip" href="#lavori-b">Skip to case studies</a>
+
+<header class="site-head" style="position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 32px; padding: 10px clamp(20px, 4vw, 56px); margin: 0 calc(-1 * clamp(20px, 4vw, 56px)); background: rgba(246, 243, 236, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(28, 27, 25, 0.06)">
+<a href="#top" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 400; font-size: 17px">Andrea Donati</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 15px">
+<sc-for list="{{navItems}}" as="n" hint-placeholder-count="4"><a href="{{n.href}}" aria-current="{{n.current}}" class="nav-link" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: {{n.color}}"><span style="padding: 3px 0; border-bottom: 1px solid {{n.line}}; transition: border-color 200ms ease-out">{{n.label}}</span></a></sc-for>
+<a href="#contatti-b" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: {{accent}}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{accent}}"></span>Available now</a>
+</nav>
+</header>
+
+<section id="top" style="padding: clamp(40px, 7vw, 104px) 0 clamp(72px, 9vw, 136px) 0; display: flex; flex-direction: column; gap: clamp(48px, 6vw, 88px)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px clamp(40px, 5vw, 80px); align-items: center">
+<div style="display: flex; flex-direction: column; gap: 32px; min-width: 0">
+<h1 class="hero-in" style="margin: 0">{{claim}}</h1>
+<p class="hero-in d1" style="margin: 0; max-width: 34ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty">Senior UX/UI Designer with 10+ years on enterprise and B2B SaaS products: design systems, user research and Agentic UX.</p>
+<div class="hero-in d2"><a class="cta" href="#featured-b" style="display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none; background: {{accent}}; color: #FFFFFF">See the case studies<span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="hero-in d3" style="margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div role="group" aria-labelledby="nino-hero-title" style="display: flex; flex-direction: column; height: clamp(340px, 40vh, 400px); background: rgba(28, 27, 25, 0.025); border: 1px solid rgba(28, 27, 25, 0.1); border-radius: 12px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid rgba(28, 27, 25, 0.07)">
+<span aria-hidden="true" style="flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; color: {{accent}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"></path><path d="M18 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1">
+<span style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span id="nino-hero-title" style="font-family: 'Fraunces', Georgia, serif; font-size: 16px; font-style: italic; letter-spacing: -0.01em">Nino</span><span style="font-size: 12px; color: #5E5B54">portfolio search agent</span></span>
+</div>
+<span style="flex: none; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(28, 27, 25, 0.14); color: #5E5B54">Autonomy: suggests</span>
+</div>
+<div data-guide-log="hero" aria-live="{{heroLive}}" style="flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: #8A857C transparent">
+<sc-for list="{{guideMsgs}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: {{m.align}}">
+<p style="margin: 0; max-width: 88%; padding: 8px 12px; border-radius: {{m.radius}}; background: {{m.bg}}; color: {{m.fg}}; font-size: 14px; line-height: 1.5; text-wrap: pretty"><span class="sr-only">{{m.who}}: </span>{{m.text}}</p>
+<sc-for list="{{m.results}}" as="r" hint-placeholder-count="0">
+<button type="button" onClick="{{r.act}}" style="width: 100%; text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(28, 27, 25, 0.09); background: transparent; color: #1C1B19; font: inherit; cursor: pointer">
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><span style="font-weight: 500; font-size: 14px">{{r.title}}</span><span style="flex: none; font-size: 13px; color: {{accent}}">{{r.cta}} <span aria-hidden="true">→</span></span></span>
+<span style="font-size: 13px; color: #5E5B54; text-wrap: pretty">{{r.text}}</span>
+<sc-if value="{{r.hasWhy}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #3D3B36"><span style="color: {{accent}}">Why:</span> {{r.why}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="chip-row" style="display: flex; flex-wrap: nowrap; gap: 6px; padding: 0 32px 8px 14px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{guideChips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.act}}" style="flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(28, 27, 25, 0.14); background: transparent; color: #3D3B36; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap">{{c.label}}</button></sc-for>
+</div>
+<form onSubmit="{{guideSubmit}}" role="search" style="display: flex; gap: 8px; padding: 10px 14px 12px 14px; border-top: 1px solid rgba(28, 27, 25, 0.07)">
+<label for="nino-hero-q" class="sr-only">Ask Nino what you’re looking for in the portfolio</label>
+<input id="nino-hero-q" class="nino-q" type="search" autocomplete="off" placeholder="Ask Nino: AI agents, design systems, contact" value="{{guideQ}}" onInput="{{guideInput}}" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #6B6861; background: transparent; color: #1C1B19; font: inherit; font-size: 15px">
+<button type="submit" aria-label="Ask Nino" style="flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #6B6861; background: transparent; color: {{accent}}; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+</div>
+<figcaption style="font-size: 14px; color: {{muted}}; text-wrap: pretty">Nino is an agent built on three Agentic UX patterns: it explains <span style="color: #1C1B19">why</span> it suggests a spot, <span style="color: #1C1B19">proposes without acting</span> on its own, and every jump <span style="color: #1C1B19">can be undone</span> with “Back to where I was”.</figcaption>
+</figure>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">Role</dt><dd style="margin: 0">Senior UX/UI Designer</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">Experience</dt><dd style="margin: 0">10 years, 7 in B2B SaaS</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">Focus</dt><dd style="margin: 0">Agentic UX, design system</dd></div>
+</dl>
+</section>
+
+<section id="lavori-b" style="display: flex; flex-direction: column; gap: 40px; padding: 64px 0 136px 0">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="rise" style="margin: 0">Work</h2>
+<p style="margin: 0; font-size: 17px; color: #5E5B54; text-wrap: pretty">Selected case studies and projects. The original work is confidential: screens are rebuilt with sample data.</p>
+</div>
+<section id="featured-b" aria-labelledby="featured-h" class="glass" style="scroll-margin-top: 88px; display: flex; flex-direction: column; gap: 32px; padding: clamp(24px, 3.5vw, 44px); border-radius: 16px; background: #ECE7DC; border: 1px solid {{accent}}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: {{accent}}; color: #FFFFFF"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2.1 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.8 3.6 14.3l1.1-4.9L.9 6.1l5-.5z"></path></svg>Featured · start here</span>
+<h3 id="featured-h" style="margin: 0">Designed, built, then tested: one story in three parts.</h3>
+<p style="margin: 0; font-size: 17px; color: #3D3B36; text-wrap: pretty">OneTest is the enterprise product I designed. Testy is the agent I built to audit design work. Then I pointed Testy at OneTest and published what it found. Together they show how I design, how I build, and how I hold my own work to account.</p>
+</div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<li style="display: flex"><a class="work-card" href="#case-onetest" style="flex: 1; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 12px; overflow: hidden; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)"><span aria-hidden="true" class="work-shot" style="display: block; height: 180px; overflow: hidden; border-bottom: 1px solid rgba(28, 27, 25, 0.06); pointer-events: none"><dc-import name="SchermataEN" kind="onetest" screen="1" tone="light" hint-size="100%,180px"></dc-import></span><span style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px 20px"><span style="font-size: 13px; color: {{accent}}; font-variant-numeric: tabular-nums">01 · Designed</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">OneTest</span><span style="font-size: 15px; color: #3D3B36; text-wrap: pretty">11 testing tools brought into one enterprise product on IBM Carbon, for HCLSoftware.</span></span></a></li>
+<li style="display: flex"><a class="work-card" href="#case-testy" style="flex: 1; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 12px; overflow: hidden; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)"><span aria-hidden="true" class="work-shot" style="display: block; height: 180px; overflow: hidden; border-bottom: 1px solid rgba(28, 27, 25, 0.06); pointer-events: none"><dc-import name="SchermataEN" kind="testy" screen="1" tone="light" hint-size="100%,180px"></dc-import></span><span style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px 20px"><span style="font-size: 13px; color: {{accent}}; font-variant-numeric: tabular-nums">02 · Built</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">Testy</span><span style="font-size: 15px; color: #3D3B36; text-wrap: pretty">A design ops agent with three subagents that audits design systems, accessibility and handoff.</span></span></a></li>
+<li style="display: flex"><a class="work-card" href="#case-audit" style="flex: 1; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 12px; overflow: hidden; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)"><span aria-hidden="true" class="work-shot" style="display: block; height: 180px; overflow: hidden; border-bottom: 1px solid rgba(28, 27, 25, 0.06); pointer-events: none"><dc-import name="SchermataEN" kind="testy" screen="4" tone="light" hint-size="100%,180px"></dc-import></span><span style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px 20px"><span style="font-size: 13px; color: {{accent}}; font-variant-numeric: tabular-nums">03 · Tested</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">OneTest, audited by Testy</span><span style="font-size: 15px; color: #3D3B36; text-wrap: pretty">A WCAG 2.2 AA audit of my own prototype: 14 issues, every one with measured evidence.</span></span></a></li>
+</ol>
+</section>
+<h3 style="margin: 0; padding-top: 24px; font-size: clamp(20px, 1.8vw, 24px)">All case studies</h3>
+<nav aria-label="Case studies"><ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="5"><li class="rise" style="display: flex">
+<a class="work-card" href="#case-{{p.key}}" style="flex: 1; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 12px; overflow: hidden; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)">
+<span aria-hidden="true" class="work-shot" style="display: block; height: clamp(200px, 19vw, 260px); overflow: hidden; border-bottom: 1px solid rgba(28, 27, 25, 0.06); pointer-events: none"><dc-import name="SchermataEN" kind="{{p.key}}" screen="1" tone="light" hint-size="100%,260px"></dc-import></span>
+<span style="display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 24px 22px">
+<span style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid {{accent}}; color: {{accent}}">{{p.tag}}</span><sc-if value="{{p.featured}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: {{accent}}; color: #FFFFFF"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2.1 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.8 3.6 14.3l1.1-4.9L.9 6.1l5-.5z"></path></svg>Featured</span></sc-if></span>
+<span style="font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance">{{p.name}}</span>
+<span style="font-size: 13px; color: #5E5B54">{{p.org}}</span>
+<span style="font-size: 15px; color: #3D3B36; text-wrap: pretty">{{p.lead}}</span>
+</span>
+</a>
+</li></sc-for>
+</ul></nav>
+<div style="display: flex; flex-direction: column; gap: 144px; margin-top: 56px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="5">
+<article id="case-{{p.key}}" style="content-visibility: auto; contain-intrinsic-size: auto 1800px; scroll-margin-top: 88px; display: flex; flex-direction: column; gap: 32px; padding-top: 24px">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5E5B54; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="#lavori-b" style="color: #5E5B54; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px">Work</a><span aria-hidden="true">/</span><span aria-current="location" style="color: #1C1B19">{{p.name}}</span></nav>
+<div class="rise" style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end">
+<h3 style="margin: 0; flex: 3 1 520px">{{p.title}}</h3>
+<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: #23221F; font-size: 18px; text-wrap: pretty">{{p.lead}}</p>
+<p style="margin: 0; font-size: 16px; color: #5E5B54">{{p.kind}}</p>
+</div>
+</div>
+<div class="rise" role="region" aria-roledescription="carousel" aria-label="{{p.galleryLabel}}" tabIndex="0" onKeyDown="{{p.onKey}}" onTouchStart="{{p.onTouchStart}}" onTouchEnd="{{p.onTouchEnd}}" style="display: flex; flex-direction: column; gap: 16px; touch-action: pan-y; outline-offset: 6px">
+<div data-strip="1" tabIndex="-1" style="overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; -webkit-overflow-scrolling: touch"><div class="shot" role="img" aria-label="{{p.cur.alt}}" style="min-width: max(100%, 900px)">
+<dc-import name="SchermataEN" kind="{{p.key}}" screen="{{p.cur.screen}}" tone="light" hint-size="100%,680px"></dc-import>
+</div></div>
+<p class="pan-hint" style="margin: -4px 0 0 0; font-size: 13px; color: #5E5B54">Scroll the screen sideways to see all of it.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<p aria-live="polite" style="margin: 0; font-size: 16px; color: #5E5B54; flex: 1 1 200px; text-wrap: pretty"><span style="font-variant-numeric: tabular-nums; color: #23221F">{{p.pos}}</span>&nbsp;&nbsp;{{p.cur.cap}}</p>
+<div style="display: flex; gap: 8px"><button type="button" aria-label="{{p.prevLabel}}" onClick="{{p.prev}}" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 0; background: #ECE7DC; color: #23221F; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" aria-label="{{p.nextLabel}}" onClick="{{p.next}}" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 0; background: #ECE7DC; color: #23221F; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+</div>
+<div data-strip="1" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(128px, 1fr); gap: clamp(8px, 1.5vw, 16px); overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 3px 3px 8px 3px; margin: -3px -3px 0 -3px">
+<sc-for list="{{p.thumbs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" aria-label="{{t.label}}" aria-current="{{t.current}}" style="scroll-snap-align: start; padding: 0; background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; gap: 8px; text-align: left; font: inherit; color: inherit">
+<span style="display: block; width: 100%; pointer-events: none; border-radius: 2px; opacity: {{t.op}}; transition: opacity 160ms ease-out; box-shadow: 0 0 0 {{t.ring}} {{accent}}"><dc-import name="SchermataEN" kind="{{t.key}}" screen="{{t.screen}}" tone="light" hint-size="100%,120px"></dc-import></span>
+<span style="font-size: 13px; color: {{t.color}}">{{t.short}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: -8px"><sc-if value="{{p.hasProto}}" hint-placeholder-val="{{ true }}"><button type="button" class="cta" onClick="{{p.openProto}}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none; background: {{accent}}; color: #FFFFFF; border: 0; font-family: inherit; cursor: pointer">{{p.protoLabel}}<span aria-hidden="true">→</span></button></sc-if><sc-if value="{{p.hasLinks}}" hint-placeholder-val="{{ false }}"><a class="cta" href="https://claude.ai/artifact/DDYZTKZeQ2oeUPK2LWLDgC" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none; background: {{accent}}; color: #FFFFFF">Open the Storybook<span aria-hidden="true">↗</span><span class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(opens in a new tab)</span></a><a href="https://claude.ai/artifact/E7fS6xKdKbKyn8eUKeeH7K" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none; border: 1px solid rgba(28, 27, 25, 0.28); color: #1C1B19">Read the audit report<span aria-hidden="true">↗</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(opens in a new tab)</span></a></sc-if></div>
+<dl class="rise glass" style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 40px; padding: 20px 24px; background: #ECE7DC">
+<sc-for list="{{p.facts}}" as="f" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">{{f.k}}</dt><dd style="margin: 0; text-wrap: pretty">{{f.v}}</dd></div></sc-for>
+</dl>
+<sc-if value="{{p.compact}}" hint-placeholder-val="{{ false }}"><div><button type="button" onClick="{{p.toggle}}" aria-expanded="{{p.expanded}}" aria-controls="{{p.detailId}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #ECE7DC; color: inherit; font: inherit; font-size: 15px; cursor: pointer">{{p.toggleLabel}}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{p.rot}}); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1)"><path d="m6 9 6 6 6-6"></path></svg></button></div></sc-if>
+<sc-if value="{{p.showDetail}}" hint-placeholder-val="{{ true }}"><div id="{{p.detailId}}" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 64px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h4 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">The challenge</h4>
+<p style="margin: 0; color: #23221F; text-wrap: pretty">{{p.challenge}}</p>
+<p style="margin: 0; font-size: 16px; color: #5E5B54">{{p.who}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h4 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">Design system</h4>
+<p style="margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">{{p.ds}}</p>
+<p style="margin: 0; color: #23221F; font-size: 16px; text-wrap: pretty">{{p.dsWhy}}</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h4 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">Process</h4>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px">
+<sc-for list="{{p.phases}}" as="ph" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px">
+<span style="font-weight: 500">{{ph.name}}</span>
+<span style="font-size: 16px; color: #23221F; text-wrap: pretty">{{ph.desc}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 40px; padding-top: 8px"><div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">{{p.ctxLabel}}</p><p style="margin: 0; color: #23221F; text-wrap: pretty"><span style="color: #23221F; font-weight: 500">{{p.ctx.stat}}</span> {{p.ctx.text}}</p><p style="margin: 0; font-size: 13px; color: #5E5B54">{{p.srcLabel}} <a href="{{p.ctx.url}}" target="_blank" rel="noopener" style="display: inline-block; padding: 14px 0; margin: -14px 0; color: inherit">{{p.ctx.src}}<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> (opens in a new tab)</span></a></p></div><div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">{{p.testLabel}}</p><p style="margin: 0; color: #23221F; text-wrap: pretty">{{p.test.method}}</p><p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54; margin-top: 8px">{{p.goalLabel}}</p><ul style="margin: 0; padding-left: 18px; list-style: disc; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{p.test.goals}}" as="g" hint-placeholder-count="3"><li style="text-wrap: pretty">{{g.t}}</li></sc-for></ul></div></div>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 24px; background: #ECE7DC" class="glass">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px"><h4 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: #5E5B54">{{p.aiLabel}}</h4><span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid #8A857C; color: #23221F">{{p.ai.status}}</span></div>
+<p style="margin: 0; color: #23221F; text-wrap: pretty">{{p.ai.intro}}</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 40px">
+<sc-for list="{{p.ai.agents}}" as="ag" hint-placeholder-count="3"><li style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><span style="font-weight: 500">{{ag.name}}</span><span style="font-size: 16px; color: #23221F; text-wrap: pretty">{{ag.does}}</span><span style="font-size: 13px; color: #5E5B54; text-wrap: pretty">{{ag.level}}</span></li></sc-for>
+</ul>
+<p style="margin: 0; font-size: 16px; color: #23221F; text-wrap: pretty"><span style="font-weight: 500">{{p.aiRuleLabel}}</span> {{p.ai.rule}}</p>
+</div>
+</div></sc-if>
+<sc-if value="{{p.isTesty}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 56px; margin-top: 16px">
+
+<section aria-labelledby="ty-who-h" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px"><h4 id="ty-who-h" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 340; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.02em">Who Testy is for</h4><p style="margin: 0; color: #5E5B54; text-wrap: pretty">One primary user, so the problem stays sharp. Two others meet Testy through the same reports. Sample personas, used to walk through the scenarios.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<article style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 40px; padding: 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid {{accent}}">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: {{accent}}; color: #FFFFFF">Primary user</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em">Marco, design system lead</span><p style="margin: 0; color: #23221F; text-wrap: pretty">Wants to know every week whether the library and the app are drifting apart, and to stop the drift before a release.</p></div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 14px; font-size: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 13px; font-weight: 500; color: #5E5B54">Pain today</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">No simple way to see how far the system drifts from the code, which screens risk failing accessibility, or what a handoff is missing.</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 13px; font-weight: 500; color: #5E5B54">With Testy</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">A weekly check against an approved baseline, a private report with only what changed, and tickets after his yes.</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 13px; font-weight: 500; color: #5E5B54">His role</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">Lead approver: he sets the thresholds that block a release and decides when the baseline changes.</dd></div>
+</dl>
+</article>
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)"><span style="font-size: 13px; color: #5E5B54">Secondary user</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; line-height: 1.2">Giulia, product designer</span><p style="margin: 0; color: #23221F; font-size: 16px; text-wrap: pretty">Has to hand the “Orders” screen to developers on Friday, with no surprises.</p><p style="margin: 0; color: #3D3B36; font-size: 15px; text-wrap: pretty">A 15-section handoff spec and Figma annotations, approved by her before they’re written.</p></article><article style="display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)"><span style="font-size: 13px; color: #5E5B54">Secondary user</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; line-height: 1.2">Sara, accessibility lead</span><p style="margin: 0; color: #23221F; font-size: 16px; text-wrap: pretty">Has to give an opinion on a payments console before go-live.</p><p style="margin: 0; color: #3D3B36; font-size: 15px; text-wrap: pretty">Measured evidence for the team, and a clear list of what still needs testing with real users.</p></article>
+</div>
+</section>
+
+<section aria-labelledby="ty-meas-h" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px"><h4 id="ty-meas-h" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 340; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.02em">What “measure” means</h4><p style="margin: 0; color: #5E5B54; text-wrap: pretty">Design debt stays abstract until it has a number. These are the numbers Testy reports, each with its formula, so a team can compare one week with the next.</p></div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); border-top: 1px solid rgba(28, 27, 25, 0.1)">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 24px 16px 0; border-bottom: 1px solid rgba(28, 27, 25, 0.08)"><dt style="font-size: 18px; letter-spacing: -0.01em">Token coverage</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="color: #23221F; font-size: 15px; text-wrap: pretty">How many colour, type and spacing values are hardcoded instead of bound to a token.</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #5E5B54">values on tokens / all values</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 24px 16px 0; border-bottom: 1px solid rgba(28, 27, 25, 0.08)"><dt style="font-size: 18px; letter-spacing: -0.01em">Detached instances</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="color: #23221F; font-size: 15px; text-wrap: pretty">Components cut loose from the library, which stop receiving its updates.</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #5E5B54">detached / all instances</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 24px 16px 0; border-bottom: 1px solid rgba(28, 27, 25, 0.08)"><dt style="font-size: 18px; letter-spacing: -0.01em">Figma ↔ code drift</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="color: #23221F; font-size: 15px; text-wrap: pretty">Properties that differ between the design library and the app in staging.</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #5E5B54">differing properties, against the baseline</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 24px 16px 0; border-bottom: 1px solid rgba(28, 27, 25, 0.08)"><dt style="font-size: 18px; letter-spacing: -0.01em">Accessibility issues before launch</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="color: #23221F; font-size: 15px; text-wrap: pretty">WCAG issues by severity, found while they are still cheap to fix.</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #5E5B54">critical · high · medium · low</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 24px 16px 0; border-bottom: 1px solid rgba(28, 27, 25, 0.08)"><dt style="font-size: 18px; letter-spacing: -0.01em">Handoff completeness</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="color: #23221F; font-size: 15px; text-wrap: pretty">What developers would otherwise have to guess: states, edge cases, tokens.</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #5E5B54">sections complete / 15 · states covered</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 24px 16px 0; border-bottom: 1px solid rgba(28, 27, 25, 0.08)"><dt style="font-size: 18px; letter-spacing: -0.01em">Coverage and confidence</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="color: #23221F; font-size: 15px; text-wrap: pretty">What was checked, what wasn’t, and how sure each number is.</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #5E5B54">measured · inferred · unverified · judgment</span></dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="ty-rai-h" style="display: flex; flex-direction: column; gap: 24px; padding: clamp(24px, 3.5vw, 40px); border-radius: 16px; background: #ECE7DC" class="glass">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><h4 id="ty-rai-h" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 340; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.02em">Responsible AI: who decides what</h4><p style="margin: 0; color: #23221F; text-wrap: pretty">The agent gets the work that isn’t critical; people keep every decision that is. That split is what makes the team trust what Testy says, and it follows the principles of human oversight, transparency and accountability.</p></div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border-radius: 12px; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #17603A"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"></path></svg>Testy does it on its own</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">Read files, measure, write the report.</span><span style="color: #5E5B54; font-size: 14px; text-wrap: pretty">Non-critical and reversible: this is the slow work that teams skip.</span></li><li style="display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border-radius: 12px; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #6B5400"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v4.5M8 11v.5M8 1.5l6.5 12h-13z"></path></svg>Only after a yes</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">Tokens, Figma annotations, tickets, baseline. Groups of at most 50, with a preview and a way to undo.</span><span style="color: #5E5B54; font-size: 14px; text-wrap: pretty">They change shared work, so a person approves each group in the chat.</span></li><li style="display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border-radius: 12px; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #8A4300"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8M12 4l-8 8"></path></svg>Never on its own</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">Delete, detach instances, publish libraries, push to main, deploy.</span><span style="color: #5E5B54; font-size: 14px; text-wrap: pretty">A system hook blocks these even if an agent gets it wrong, and Testy proposes a safe alternative.</span></li>
+</ol>
+<ul style="margin: 0; padding-left: 20px; list-style: disc; display: flex; flex-direction: column; gap: 8px; color: #23221F; font-size: 16px">
+<li style="text-wrap: pretty"><span style="font-weight: 500">Critical issues interrupt.</span> They appear as an alert in the conversation as soon as they’re found, not at the end of the report: a team must hear about them first.</li>
+<li style="text-wrap: pretty"><span style="font-weight: 500">No overclaiming.</span> Every number carries a confidence level, and Testy never declares an interface “compliant”.</li>
+<li style="text-wrap: pretty"><span style="font-weight: 500">Independent by design.</span> Testy isn’t tied to one tool: each team chooses where to run it and which ticket system to use.</li>
+</ul>
+</section>
+
+</div></sc-if>
+
+<sc-if value="{{p.isTesty}}" hint-placeholder-val="{{ false }}"><section id="case-audit" aria-labelledby="audit-h" style="scroll-margin-top: 88px; display: flex; flex-direction: column; gap: 56px; margin-top: 24px; padding: clamp(24px, 3.5vw, 44px); border-radius: 16px; border: 1px solid {{accent}}; background: rgba(28, 27, 25, 0.02)">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end">
+<div style="flex: 3 1 520px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: {{accent}}; color: #FFFFFF"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2.1 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.8 3.6 14.3l1.1-4.9L.9 6.1l5-.5z"></path></svg>Featured · part 3</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid {{accent}}; color: {{accent}}">Accessibility audit</span></div>
+<h3 id="audit-h" style="margin: 0">Testy in action: OneTest, audited. My own work, put to the test.</h3>
+</div>
+<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 18px; color: #23221F; text-wrap: pretty">I pointed Testy at the OneTest prototype in this portfolio. It found 14 accessibility issues I had missed, with a measured value behind every one.</p>
+<p style="margin: 0; font-size: 15px; color: #5E5B54">WCAG 2.2 AA · 3 December 2026 · IBM Carbon prototype with sample data</p>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px 40px; padding: 20px 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid rgba(28, 27, 25, 0.08)">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; color: #5E5B54">Subject</dt><dd style="margin: 0; text-wrap: pretty">The OneTest interactive prototype in this portfolio, IBM Carbon</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; color: #5E5B54">Coverage</dt><dd style="margin: 0; text-wrap: pretty">11 states × 2 themes = 22 combinations</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; color: #5E5B54">Measurements</dt><dd style="margin: 0; text-wrap: pretty">2,044 contrast · 468 targets · 128 keyboard steps</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; color: #5E5B54">Tools</dt><dd style="margin: 0; text-wrap: pretty">Playwright, axe-core 4.14.1, Testy’s scripts, Chrome accessibility tree</dd></div>
+</dl>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 15px; color: #5E5B54; text-wrap: pretty">Below is the report as Testy delivers it, in its own interface: the same components as in its Storybook. Open “Show details” on any issue to see who it affects.</p>
+<dc-import name="TestyReport" hint-size="100%,2900px"></dc-import>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h4 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 340; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.02em">What I take from it</h4>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 44px">
+<li style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid rgba(28, 27, 25, 0.14)"><span style="font-weight: 500; font-size: 18px; letter-spacing: -0.01em">My brand colour wasn’t a focus colour</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">The portfolio orange reads well on dark and fails on Carbon’s light greys. A product inside a portfolio has to keep its own tokens.</span></li><li style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid rgba(28, 27, 25, 0.14)"><span style="font-weight: 500; font-size: 18px; letter-spacing: -0.01em">Prototypes skip the hard parts</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">Focus management, roles and reflow are exactly what a quick clickable prototype leaves out, and what keyboard and zoom users hit first.</span></li><li style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid rgba(28, 27, 25, 0.14)"><span style="font-weight: 500; font-size: 18px; letter-spacing: -0.01em">Evidence changes the conversation</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">A measured 2.25:1 against an expected 3:1 isn’t an opinion. It turns a review into a to-do list with sizes attached.</span></li>
+</ul>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<a class="cta" href="https://claude.ai/artifact/E7fS6xKdKbKyn8eUKeeH7K" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none; background: {{accent}}; color: #FFFFFF">Read the full audit report<span aria-hidden="true">↗</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(opens in a new tab)</span></a>
+<a href="#case-onetest" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none; border: 1px solid rgba(28, 27, 25, 0.28); color: #1C1B19"><span aria-hidden="true">↑</span>Back to the OneTest design</a>
+</div>
+</section></sc-if>
+<nav aria-label="More case studies" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 8px">
+<sc-if value="{{p.hasPrev}}" hint-placeholder-val="{{ true }}"><a class="pn-card" href="#case-{{p.prevKey}}" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border-radius: 10px; border: 1px solid rgba(28, 27, 25, 0.1); text-decoration: none; color: inherit"><span style="font-size: 13px; color: #5E5B54"><span aria-hidden="true">← </span>Previous case</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 19px">{{p.prevName}}</span></a></sc-if>
+<sc-if value="{{p.hasNext}}" hint-placeholder-val="{{ true }}"><a class="pn-card" href="#case-{{p.nextKey}}" style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 16px 20px; border-radius: 10px; border: 1px solid rgba(28, 27, 25, 0.1); text-decoration: none; color: inherit; text-align: right; grid-column: -2 / -1"><span style="font-size: 13px; color: #5E5B54">Next case<span aria-hidden="true"> →</span></span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 19px">{{p.nextName}}</span></a></sc-if>
+</nav>
+</article>
+</sc-for>
+</div>
+<svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" fill="none" style="display: block; width: 100%; height: 28px; color: rgba(28, 27, 25, 0.18); margin-top: 72px"><path d="M0 14 C150 2 300 26 450 14 S750 2 900 14 S1100 26 1200 12" stroke="currentColor" stroke-width="1"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0">Archive</h3><p style="margin: 0; font-size: 16px; color: #5E5B54">Earlier work, before enterprise software. Materials on request.</p></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px">
+<sc-for list="{{archive}}" as="ar" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: 10px; border: 1px solid rgba(28, 27, 25, 0.08); background: rgba(28, 27, 25, 0.02)"><span style="align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5E5B54">{{ar.role}}</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 20px; line-height: 1.2">{{ar.company}}</span><span style="font-size: 13px; color: #5E5B54; font-variant-numeric: tabular-nums">{{ar.years}}</span></li></sc-for>
+</ul>
+</div>
+<svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" fill="none" style="display: block; width: 100%; height: 28px; color: rgba(28, 27, 25, 0.18)"><path d="M0 12 C200 26 350 2 600 14 S950 26 1200 10" stroke="currentColor" stroke-width="1"></path></svg>
+<p style="margin: 0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.015em"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg><span>There’s more to the story. <a href="#profilo-b" style="color: {{accent}}; text-decoration: none">Experience and skills<span aria-hidden="true"> →</span></a></span></p>
+</section>
+
+<section id="metodo-b" style="display: flex; flex-direction: column; gap: 40px; padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 56px); margin: 0 calc(-1 * clamp(20px, 4vw, 56px)) 136px calc(-1 * clamp(20px, 4vw, 56px)); background: #ECE7DC" class="glass">
+<h2 class="rise" style="margin: 0">How I work</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px 48px">
+<li class="rise" style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px"><span style="font-weight: 500; font-size: 19px; letter-spacing: -0.01em">Research before screens</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">Interviews, field observation and tests with real users decide architecture and priorities before any interface exists.</span></li>
+<li class="rise" style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px"><span style="font-weight: 500; font-size: 19px; letter-spacing: -0.01em">The design system as a product</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">Tokens, components and documentation shared by design and engineering: IBM Carbon, SAP Fiori, SCADA and NEXUS.</span></li>
+<li class="rise" style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px"><span style="font-weight: 500; font-size: 19px; letter-spacing: -0.01em">Accessibility from the first wireframe</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">WCAG 2.1 AA as a starting requirement: contrast, visible focus, and states never conveyed by colour alone.</span></li>
+<li class="rise" style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px"><span style="font-weight: 500; font-size: 19px; letter-spacing: -0.01em">AI under human control</span><span style="color: #23221F; font-size: 16px; text-wrap: pretty">Agents that say what they do and how confident they are, ask for confirmation when it matters, and log every action.</span></li>
+</ul>
+</section>
+
+<section id="risorse-b" style="display: flex; flex-direction: column; gap: 32px; padding: clamp(56px, 7vw, 96px) 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px"><h2 class="rise" style="margin: 0">Resources</h2><p style="margin: 0; font-size: 17px; color: #5E5B54; text-wrap: pretty">Playbooks, checklists and templates I use on projects. Free to download and adapt.</p></div>
+<span style="font-size: 14px; color: #5E5B54">5 resources · Markdown</span>
+</div>
+<ul aria-label="Downloadable resources" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px">
+<sc-for list="{{resources}}" as="r" hint-placeholder-count="5"><li class="rise res-card" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 12px; border: 1px solid rgba(28, 27, 25, 0.08); background: #FFFFFF">
+<div style="display: flex; align-items: flex-start; gap: 16px">
+<span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 10px; background: rgba(28, 27, 25, 0.05); display: inline-flex; align-items: center; justify-content: center; color: {{accent}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.iconPath}}"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><span style="align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid {{accent}}; color: {{accent}}">{{r.type}}</span><h3 style="margin: 0; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em">{{r.title}}</h3></div>
+</div>
+<p style="margin: 0; flex: 1; font-size: 15px; color: #3D3B36; text-wrap: pretty">{{r.desc}}</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid rgba(28, 27, 25, 0.06)">
+<span style="font-size: 13px; color: #5E5B54">{{r.meta}}</span>
+<button type="button" class="res-btn" onClick="{{r.act}}" aria-label="{{r.aria}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(28, 27, 25, 0.18); background: transparent; color: #1C1B19; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></svg>Download</button>
+</div>
+<p aria-live="polite" style="margin: -4px 0 0 0; min-height: 1.4em; font-size: 13px; color: {{r.msgColor}}">{{r.msg}}</p>
+</li></sc-for>
+<li class="rise res-card" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 12px; border: 1px dashed rgba(28, 27, 25, 0.16); background: transparent">
+<div style="display: flex; align-items: flex-start; gap: 16px">
+<span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 10px; background: rgba(28, 27, 25, 0.05); display: inline-flex; align-items: center; justify-content: center; color: {{accent}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><span style="align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid {{accent}}; color: {{accent}}">On request</span><h3 style="margin: 0; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em">Full CV</h3></div>
+</div>
+<p style="margin: 0; flex: 1; font-size: 15px; color: #3D3B36; text-wrap: pretty">The up-to-date CV, with projects and references, sent by email.</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid rgba(28, 27, 25, 0.06)">
+<span style="font-size: 13px; color: #5E5B54">PDF · via email</span>
+<a class="res-btn" href="mailto:aemmeuno@gmail.com?subject=CV%20request%20%E2%80%93%20Andrea%20Donati" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(28, 27, 25, 0.18); background: transparent; color: #1C1B19; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>Request by email</a>
+</div>
+</li>
+</ul>
+</section>
+
+<section id="profilo-b" style="display: flex; flex-direction: column; gap: 56px; padding: 40px 0 120px 0">
+<h2 class="rise" style="margin: 0; max-width: 24ch">From research to handoff, in Agile teams spread across countries and time zones.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 64px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 class="eyebrow">Experience</h3>
+<sc-for list="{{jobs}}" as="j" hint-placeholder-count="6">
+<div class="rise" style="display: flex; flex-direction: column; padding-bottom: 10px">
+<span style="font-weight: 500">{{j.company}}</span>
+<span style="font-size: 16px; color: #5E5B54; font-variant-numeric: tabular-nums">{{j.role}} · {{j.years}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 class="eyebrow">Skills</h3>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 20px"><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-weight: 500">Methods</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">Design thinking and human-centred design (ISO 9241-210): discovery, user research, ideation, prototyping and iterative testing. Usability testing with metrics (SUS, time on task).</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-weight: 500">Design</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">Information architecture, interaction design, high-fidelity prototyping. Design systems: tokens, components, documentation and governance. WCAG 2.1 AA accessibility.</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-weight: 500">Designing for AI</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">Agentic UX and human-in-the-loop: autonomy models, trust patterns, confidence and action traceability. Human-AI Interaction guidelines (Microsoft HAX, Google PAIR). Prompt design for prototypes built on language models.</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-weight: 500">Project management</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">Agile and Scrum, planning and estimating design work, priorities shared with product management and engineering. Workshop facilitation and stakeholder alignment up to C-level. Teams across countries and time zones, design QA and handoff with annotated specs, measurable success criteria.</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-weight: 500">Systems and tools</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">IBM Carbon, SAP Fiori, industrial SCADA, NEXUS · Figma, Claude, Adobe CC.</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-weight: 500">Languages</dt><dd style="margin: 0; color: #23221F; text-wrap: pretty">Italian and English.</dd></div></dl>
+</div>
+</div>
+</section>
+
+<section id="contatti-b" style="display: flex; flex-direction: column; gap: 32px; padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 56px); margin: 0 calc(-1 * clamp(20px, 4vw, 56px)) 56px calc(-1 * clamp(20px, 4vw, 56px)); background: #ECE7DC" class="glass">
+<h2 class="rise" style="margin: 0">Let’s talk about your next product.</h2>
+<p style="margin: -16px 0 0 0; font-size: 16px; color: #5E5B54">Full case studies on request. Available remotely, hybrid from Rome, and part-time.</p>
+<a href="mailto:aemmeuno@gmail.com" style="display: inline-block; padding: 9px 0; font-size: clamp(26px, 5.2vw, 68px); line-height: 1.05; font-weight: 400; letter-spacing: -0.03em; text-decoration-thickness: 0.03em; text-underline-offset: 0.14em; text-decoration-skip-ink: auto; overflow-wrap: anywhere">aemmeuno@gmail.com</a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 16px">
+<a href="https://linkedin.com/in/andrea-donati-design" style="display: inline-flex; align-items: center; min-height: 44px">LinkedIn</a>
+<a href="tel:+39348615659" style="display: inline-flex; align-items: center; min-height: 44px">+39 348 615659</a>
+</div>
+</section>
+
+<footer style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 24px 0 32px 0; font-size: 13px; color: #5E5B54">
+<span>© 2026 Andrea Donati</span>
+<span>Designed and written in Rome</span>
+</footer>
+
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"claim":{"editor":"enum","default":"Design for enterprise software.","options":["From design systems to AI agents.","Design for enterprise software.","Complex products, made clear.","Enterprise interfaces for people and agents.","Enterprise software, designed with clarity."]},"accent":{"editor":"color","default":"#9A5A2E","options":["#9A5A2E","#3C5A86","#3D6B4F","#1C1B19"]},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+componentDidMount() { try { this._dlP = (window.claude && typeof window.claude.use === 'function') ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : Promise.resolve(null); } catch (e) { this._dlP = Promise.resolve(null); } try { if (window.IntersectionObserver) { this._spy = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { const id = e.target.id === 'top' ? '' : e.target.id; if (id !== ((this.state && this.state.activeSec) || '')) this.setState({ activeSec: id }); } }); }, { rootMargin: '-35% 0px -60% 0px' }); ['top', 'lavori-b', 'metodo-b', 'risorse-b', 'profilo-b', 'contatti-b'].forEach((id) => { const el = document.getElementById(id); if (el) this._spy.observe(el); }); } } catch (e) {} try { this.ninoDock(); } catch (e) {} try { const h = document.querySelector('[data-guide-log="hero"]'); if (h && window.IntersectionObserver) { this.setState({ heroVis: true }); this._hio = new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v !== !!(this.state && this.state.heroVis)) this.setState({ heroVis: v }); }, { threshold: 0.15 }); this._hio.observe(h.parentElement); } } catch (e) {} try { this.immersive(); } catch (e) {} try { try { localStorage.removeItem('esplorativa-motion'); } catch (e) {} const sys = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); if (sys) this.setMotion(true, false); } catch (e) {} try { if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const vh = window.innerHeight; const io = new IntersectionObserver((es) => { let k = 0; es.forEach((e) => { if (e.isIntersecting) { const t = e.target; t.style.transitionDelay = (k++ * 40) + 'ms'; t.classList.remove('pre'); io.unobserve(t); } }); }, { rootMargin: '0px 0px 10% 0px' }); document.querySelectorAll('.rise').forEach((el) => { if (el.getBoundingClientRect().top > vh * 0.92) { el.classList.add('pre'); io.observe(el); } }); this._io = io; } catch (e) {} }
+setMotion(off, keep = true) { this.setState({ motionOff: off }); document.documentElement.setAttribute('data-motion', off ? 'off' : 'on'); if (off) document.querySelectorAll('.rise.pre').forEach((el) => el.classList.remove('pre')); if (this._im && this._im.setPaused) this._im.setPaused(off); if (keep) { try { localStorage.setItem('esplorativa-motion', off ? 'off' : 'on'); } catch (e) {} } }
+componentWillUnmount() { if (this._spy) this._spy.disconnect(); if (this._dock) this._dock(); if (this._hio) this._hio.disconnect(); if (this._io) this._io.disconnect(); if (this._im && this._im.off) this._im.off(); }
+immersive() {
+  const mq = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
+  const reduce = mq('(prefers-reduced-motion: reduce)');
+  const lite = !mq('(pointer: fine)') || window.innerWidth < 900;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const root = document.documentElement;
+  const cv = document.querySelector('canvas[data-gl]');
+  const st = { y: 0, ty: 0, maxS: 1, raf: 0, still: reduce || saveData, paused: false, lost: false };
+  this._im = st;
+  const fixed = () => st.still || st.paused;
+  const measure = () => { st.maxS = Math.max(1, root.scrollHeight - window.innerHeight); };
+  let wake = () => {};
+  const onScroll = () => { st.ty = window.scrollY || 0; measure(); wake(); };
+  st.ty = st.y = window.scrollY || 0; measure();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  st.off = () => { window.removeEventListener('scroll', onScroll); };
+  if (!cv) return;
+  const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false, powerPreference: 'low-power' });
+  if (!gl) return;
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = [
+    'precision mediump float;uniform vec2 r;uniform vec2 m;uniform float s;uniform float oc;',
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+    'float fb(vec2 p){float v=0.,a=.5;for(int k=0;k<5;k++){if(float(k)>=oc)break;v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+    'void main(){float u=min(r.x,r.y);vec2 uv=gl_FragCoord.xy/r;vec2 q=gl_FragCoord.xy/u;float tt=.26;',
+    'vec2 w=vec2(fb(q*1.3+vec2(tt,-tt)+s*.00008),fb(q*1.3+vec2(-tt*.7,tt)+4.));',
+    'float f=fb(q*1.15+w*1.5+vec2(0.,s*.00016));',
+    'vec2 mm=vec2(m.x,1.-m.y)*r/u;float g=exp(-2.2*distance(q,mm));',
+    'vec3 ink=vec3(.965,.953,.925);vec3 vio=vec3(.30,.24,.62);vec3 cop=vec3(.84,.63,.50);',
+    'vec3 c=ink-(vec3(1.)-vio)*.055*smoothstep(.4,1.,f)-(vec3(1.)-cop)*.08*smoothstep(.5,1.,w.x)*g;',
+    'c*=1.-.05*length(uv-.5);gl_FragColor=vec4(clamp(c,vec3(.88,.86,.82),vec3(1.)),1.);}'
+  ].join('\n');
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, 'r'), uM = gl.getUniformLocation(pr, 'm'), uS = gl.getUniformLocation(pr, 's'), uO = gl.getUniformLocation(pr, 'oc');
+  const draw = () => {
+    if (st.lost) return;
+    const y = fixed() ? 0 : st.y;
+    const p = Math.min(1, y / st.maxS);
+    gl.uniform2f(uR, cv.width, cv.height);
+    gl.uniform2f(uM, 0.58 + 0.08 * Math.sin(p * Math.PI), 0.22 + 0.56 * p);
+    gl.uniform1f(uS, y); gl.uniform1f(uO, lite ? 3 : 5);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  };
+  let last = 0, frames = 0, slow = 0;
+  const frame = (now) => {
+    st.raf = 0;
+    if (fixed() || st.lost) return;
+    const dt = last ? now - last : 16; last = now;
+    const d = st.ty - st.y;
+    st.y = Math.abs(d) < 0.5 ? st.ty : st.y + d * 0.12;
+    draw();
+    if (lite && frames < 90) { frames++; if (dt > 60) slow++; if (slow > 30) { st.still = true; draw(); return; } }
+    if (st.y !== st.ty) st.raf = requestAnimationFrame(frame); else last = 0;
+  };
+  wake = () => { if (!st.raf && !fixed() && !st.lost && !document.hidden) st.raf = requestAnimationFrame(frame); };
+  st.setPaused = (v) => { st.paused = v; if (!v) st.still = false; cancelAnimationFrame(st.raf); st.raf = 0; st.y = st.ty; draw(); };
+  let lw = 0, lh = 0;
+  const size = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w === lw && Math.abs(h - lh) < 160) return;
+    lw = w; lh = h; measure();
+    const d = Math.min(window.devicePixelRatio || 1, 1.5) * (lite ? 0.4 : 0.6);
+    cv.width = Math.max(1, Math.floor(w * d)); cv.height = Math.max(1, Math.floor(h * d));
+    gl.viewport(0, 0, cv.width, cv.height);
+    draw();
+  };
+  const lostFn = (e) => { e.preventDefault(); st.lost = true; cancelAnimationFrame(st.raf); st.raf = 0; };
+  cv.addEventListener('webglcontextlost', lostFn);
+  size(); window.addEventListener('resize', size);
+  const prevOff = st.off; st.off = () => { prevOff(); window.removeEventListener('resize', size); cv.removeEventListener('webglcontextlost', lostFn); cancelAnimationFrame(st.raf); };
+}
+ninoDock() {
+  const g = document.querySelector('.guide'); if (!g || !window.IntersectionObserver) return;
+  const tall = () => window.innerHeight > 1400 || window.innerHeight > (window.screen && window.screen.height ? window.screen.height + 40 : 1400);
+  if (!tall()) return;
+  const step = 100, vis = new Map(), sents = [];
+  const H = () => document.documentElement.scrollHeight;
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { const i = +e.target.dataset.i; if (e.isIntersecting && e.intersectionRect.height > 0) { const off = e.intersectionRect.top - e.boundingClientRect.top; vis.set(i, { t: i * step + off, b: i * step + off + e.intersectionRect.height }); } else vis.delete(i); });
+    place();
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+  const build = () => { sents.forEach((n) => { io.unobserve(n); n.remove(); }); sents.length = 0; vis.clear(); const n = Math.ceil(H() / step); for (let i = 0; i < n; i++) { const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.dataset.i = i; d.style.cssText = 'position:absolute;left:0;width:1px;pointer-events:none;top:' + (i * step) + 'px;height:' + step + 'px'; document.body.appendChild(d); sents.push(d); io.observe(d); } };
+  const place = () => { if (!vis.size) return; let b = 0, t = Infinity; vis.forEach((v) => { if (v.b > b) b = v.b; if (v.t < t) t = v.t; }); const pad = 24; const top = Math.max(t + pad, b - pad - g.offsetHeight); g.style.position = 'absolute'; g.style.bottom = 'auto'; g.style.top = top + 'px'; };
+  g.style.transition = 'top 180ms cubic-bezier(0.16,1,0.3,1)';
+  build();
+  const ro = window.ResizeObserver ? new ResizeObserver(() => place()) : null; if (ro) ro.observe(g);
+  let lh = H(); const iv = setInterval(() => { if (Math.abs(H() - lh) > step) { lh = H(); build(); } }, 1500);
+  this._dock = () => { io.disconnect(); if (ro) ro.disconnect(); clearInterval(iv); sents.forEach((n) => n.remove()); };
+}
+guideIndex() { return [
+{ id: 'top', title: 'Who Andrea is', text: 'Senior UX/UI Designer, 10+ years on enterprise and B2B SaaS products.', kw: ['who','about','introduction','overview','summary','role','chi','andrea','presentazione','intro','ruolo','designer','senior','profilo breve','riassunto','sintesi'] },
+{ id: 'case-onetest', open: 'onetest', title: 'OneTest · 11 tools, one product', text: 'QA platform unification for HCLSoftware, on IBM Carbon.', kw: ['tools','quality','unification','platform','onetest','qa','test','testing','quality','carbon','ibm','hcl','hclsoftware','piattaforma','unificazione','strumenti','release','enterprise'] },
+{ id: 'case-wla', open: 'wla', title: 'Workload Automation · fewer parameters', text: 'Progressive disclosure by role, on SAP Fiori.', kw: ['jobs','roles','complexity','progressive','disclosure','workload','automation','automazione','job','fiori','sap','operatori','ruoli','complessita','monitor','hcl','hclsoftware','b2b'] },
+{ id: 'case-technip', open: 'technip', title: 'Technip OMS · the field in one interface', text: 'Safety-critical Oil & Gas system: SCADA, alarms and field tablets.', kw: ['critical','alarms','field','control','room','industrial','energy','systems','technip','oil','gas','scada','allarmi','tablet','campo','pipeline','critico','industriale','sala','controllo','safety','touch'] },
+{ id: 'case-industralink', open: 'industralink', title: 'IndustraLink · AI agents, human control', text: 'B2B marketplace with three agents and adjustable autonomy.', kw: ['agents','agent','artificial','intelligence','procurement','trust','autonomy','industralink','ai','ia','intelligenza','artificiale','agenti','agente','agentic','rfq','marketplace','acquisti','buyer','fiducia','llm','automazione','human','loop'] },
+{ id: 'case-audit', title: 'OneTest, audited by Testy', text: 'A WCAG 2.2 AA audit of my own prototype: 14 issues, all with evidence.', kw: ['audit','audited','wcag','2.2','onetest','testy','accessibility','accessibilita','contrast','contrasto','focus','evidence','report','a11y','featured'] },
+{ id: 'case-testy', open: 'testy', title: 'Testy · a design ops agent', text: 'An AI agent for design system, accessibility and handoff audits, with its Storybook.', kw: ['testy','design ops','designops','audit','wcag','accessibility','accessibilita','storybook','components','componenti','agent','agente','handoff','tokens','report','a11y'] },
+{ id: 'lavori-b', title: 'All case studies', text: 'The index of the five projects, with screens and details.', kw: ['work','projects','case','studies','examples','screens','lavori','progetti','casi','caso','studio','portfolio','case','work','esempi','schermate'] },
+{ id: 'metodo-b', title: 'How I work', text: 'Research, the design system as a product, accessibility, AI under human control.', kw: ['method','process','approach','principles','research','users','accessibility','inclusive','components','tokens','systems','metodo','processo','approccio','lavoro','principi','ricerca','utenti','accessibilita','wcag','a11y','inclusivo','design system','design','system','token','componenti'] },
+{ id: 'profilo-b', title: 'Experience and skills', text: 'Career path, methods, tools and languages.', kw: ['experience','career','resume','skills','tools','languages','english','italian','education','companies','years','background','esperienza','carriera','cv','curriculum','competenze','skills','strumenti','figma','adobe','lingue','inglese','formazione','agile','scrum','anni','aziende','hcl','erbrand','fleetster'] },
+{ id: 'contatti-b', title: 'Contact', text: 'aemmeuno@gmail.com · LinkedIn · +39 348 615659. Available now.', kw: ['contact','email','hire','hiring','interview','available','availability','remote','hybrid','rome','phone','freelance','contatti','contatto','email','mail','scrivere','linkedin','telefono','numero','assumere','colloquio','disponibile','disponibilita','remoto','ibrido','roma','part','freelance','lavorare','insieme'] },
+{ href: 'ProtoIndustraLink.dc.html', title: 'IndustraLink interactive prototype', text: 'The clickable prototype, from request to negotiation.', kw: ['prototype','prototypes','interactive','demo','try','prototipo','prototipi','interattivo','demo','navigabile','provare','figma'] },
+{ id: 'risorse-b', title: 'Downloadable resources', text: 'Playbooks, checklists and templates: agent autonomy, trust patterns, usability testing, accessibility, handoff.', kw: ['resources','download','downloads','templates','template','checklist','checklists','playbook','free','materials','risorse','scaricare'] },,
+{ href: 'ProtoTesty.dc.html', proto: 'testy', title: 'Testy interactive prototype', text: 'Run an audit, read the evidence, approve the fixes: the real OneTest findings.', kw: ['testy','prototype','prototypes','interactive','demo','try','prototipo','interattivo','audit','agent','agente','guardrails'] }
+]; }
+guideNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' '); }
+guideSearch(q) {
+  const stop = new Set(['what','where','how','the','an','of','to','on','for','with','about','your','you','my','is','are','do','does','can','show','tell','find','want','see','and','or','any','some','have','has','did','i','me','il','lo','la','le','gli','un','una','di','del','della','dei','delle','da','in','su','per','con','che','chi','come','cosa','dove','quale','quali','mi','me','ti','si','e','ed','o','a','al','alla','hai','ha','sono','fatto','fatta','fatti','vorrei','voglio','vedere','mostrami','parlami','cerco','trova','qualcosa','tuo','tuoi','tue','sul','sui','sulla','nel','nella','the','and']);
+  const toks = this.guideNorm(q).split(/[^a-z0-9]+/).filter(t => t.length > 1 && !stop.has(t));
+  const nq = this.guideNorm(q);
+  const scored = this.guideIndex().map(e => {
+    let s = 0; const hay = this.guideNorm(e.title + ' ' + e.text); const why = [];
+    e.kw.forEach(k => { if (k.includes(' ') && nq.includes(k)) { s += 4; why.push(k); } });
+    toks.forEach(t => {
+      if (e.kw.some(k => k === t)) { s += 4; if (!why.some(w => w.includes(t))) why.push(t); }
+      else if (t.length >= 4 && e.kw.some(k => k.startsWith(t) || t.startsWith(k) && k.length >= 4)) { s += 3; why.push(t); }
+      else if (t.length >= 3 && hay.includes(t)) { s += 1; why.push(t); }
+    });
+    return { e: Object.assign({}, e, { why: why.length ? 'mentions ' + why.map(w => '«' + w + '»').join(', ') : '' }), s };
+  }).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  if (!scored.length) return [];
+  const top = scored[0].s;
+  return scored.filter(x => x.s >= Math.max(2, top * 0.4)).slice(0, 3).map(x => x.e);
+}
+guideGo(e) {
+  if (e.href) { this.openProto(e.proto || 'industralink'); return; }
+  this.setGuide({ back: window.scrollY || 0 });
+  if (e.open) this.setState({ open: Object.assign({}, (this.state && this.state.open) || {}, { [e.open]: true }) });
+  const reduce = (this.state && this.state.motionOff) || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  setTimeout(() => {
+    const el = document.getElementById(e.id); if (!el) return;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (x) {}
+    el.classList.remove('guide-hl'); void el.offsetWidth; el.classList.add('guide-hl');
+    setTimeout(() => el.classList.remove('guide-hl'), 1800);
+    if (window.innerWidth < 700 && !this._tour) this.setGuide({ open: false });
+  }, 30);
+}
+guideRes(e, cta) { return { title: e.title, text: e.text, why: e.why || '', hasWhy: !!e.why, cta: cta || (e.href ? 'Open' : 'Go'), act: () => this.guideGo(e) }; }
+guideState() { return (this.state && this.state.guide) || { open: false, q: '', msgs: [{ who: 'bot', text: 'Hi, I’m Nino, this portfolio’s agent. Tell me what you’re interested in and I’ll suggest where to look and explain why. You decide whether to go there, or we can take the full tour.', results: [] }] }; }
+setGuide(patch) { this.setState({ guide: Object.assign({}, this.guideState(), patch) }); }
+guidePush(msgs) {
+  const g = this.guideState();
+  this.setGuide({ msgs: g.msgs.concat(msgs).slice(-30), q: '' });
+  setTimeout(() => { document.querySelectorAll('[data-guide-log]').forEach((l) => { l.scrollTop = l.scrollHeight; }); }, 40);
+}
+guideAsk(q) {
+  q = String(q || '').trim(); if (!q) return;
+  const n = this.guideNorm(q);
+  if (/\b(giro|tour|guidami|accompagnami|percorso|tutto|inizia|guide|walk|start|everything)\b/.test(n)) { this.guidePush([{ who: 'me', text: q, results: [] }]); this.guideTour(0, true); return; }
+  if (/^(ciao|salve|buongiorno|buonasera|hey|hello|hi)\b/.test(n)) { this.guidePush([{ who: 'me', text: q, results: [] }, { who: 'bot', text: 'Hi! I’m Nino. I can search the portfolio for a topic or walk you through it section by section. Where shall we start?', results: [] }]); return; }
+  this._tour = false;
+  const hits = this.guideSearch(q);
+  const bot = hits.length
+    ? { who: 'bot', text: hits.length === 1 ? 'Here’s where to find it:' : 'Here’s where to look, most relevant first:', results: hits.map(e => this.guideRes(e)) }
+    : { who: 'bot', text: 'I couldn’t find an exact match. Try a project (OneTest, Technip, IndustraLink), a topic (AI, design systems, accessibility) or the contact details.', results: [this.guideRes(this.guideIndex()[5], 'Go'), this.guideRes(this.guideIndex()[8], 'Go')] };
+  this.guidePush([{ who: 'me', text: q, results: [] }, bot]);
+}
+guideTour(i, fresh) {
+  const ix = this.guideIndex(); const by = (id) => ix.find(e => e.id === id);
+  const steps = [
+    { e: by('top'), say: 'Stop 1 of 6. We start with the introduction: role, experience and focus, with me right next to it.' },
+    { e: by('lavori-b'), say: 'Stop 2 of 6. The index of the five case studies: each project has browsable screens, plus an interactive prototype or a live component library.' },
+    { e: by('featured-b'), say: 'Stop 3 of 6. The featured story: OneTest, the product I designed; Testy, the agent I built; and the audit where Testy tested OneTest.' },
+    { e: by('metodo-b'), say: 'Stop 4 of 6. The method in four principles, from research to accessibility.' },
+    { e: by('profilo-b'), say: 'Stop 5 of 6. Experience and skills, from HCLSoftware to the most recent projects.' },
+    { e: by('contatti-b'), say: 'Stop 6 of 6. If the profile fits, here are email, LinkedIn and phone.' }
+  ];
+  const s = steps[i]; if (!s) return;
+  this._tour = true;
+  const res = [];
+  if (i < steps.length - 1) res.push({ title: 'Next stop', text: steps[i + 1].e.title, cta: 'Next', act: () => this.guideTour(i + 1) });
+  else res.push({ title: 'End of the tour', text: 'You can keep searching for any topic below.', cta: 'Back to top', act: () => { this._tour = false; this.guideGo(by('top')); } });
+  this.guidePush([{ who: 'bot', text: s.say, results: res }]);
+  this.guideGo(s.e);
+}
+guideVals() {
+  const g = this.guideState(); const acc = this.props.accent ?? '#9A5A2E';
+  const chip = (label, fn) => ({ label, act: fn });
+  return {
+    guideIsOpen: g.open, heroLive: g.open ? 'off' : 'polite', guideExpanded: g.open ? 'true' : 'false', guideQ: g.q, guideLaunchLabel: g.open ? 'Close Nino' : 'Ask Nino',
+    guideToggle: () => { const o = !g.open; this.setGuide({ open: o }); if (o) setTimeout(() => { const i = document.querySelector('[data-guide-input]'); if (i) i.focus(); const l = document.querySelector('[data-guide-log]'); if (l) l.scrollTop = l.scrollHeight; }, 60); },
+    guideClose: () => { this.setGuide({ open: false }); setTimeout(() => { const b = document.querySelector('[data-guide-launch]'); if (b) b.focus(); }, 30); },
+    guideKey: (e) => { if (e.key === 'Escape') { e.preventDefault(); this.setGuide({ open: false }); setTimeout(() => { const b = document.querySelector('[data-guide-launch]'); if (b) b.focus(); }, 30); } },
+    guideInput: (e) => this.setGuide({ q: e.target.value }),
+    guideSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); const f = e && (e.currentTarget || e.target); const i = f && f.querySelector ? f.querySelector('input') : null; this.guideAsk((i && i.value) || g.q); },
+    guideChips: [].concat(g.back != null ? [chip('↩ Back to where I was', () => { const reduce = (this.state && this.state.motionOff) || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); window.scrollTo({ top: g.back, behavior: reduce ? 'auto' : 'smooth' }); this.setGuide({ back: null }); })] : [], [
+      chip('Take me on the tour', () => { this.guidePush([{ who: 'me', text: 'Take me on the tour', results: [] }]); this.guideTour(0, true); }),
+      chip('AI agents', () => this.guideAsk('AI agents')),
+      chip('Design systems', () => this.guideAsk('Design system')),
+      chip('Critical systems', () => this.guideAsk('Critical systems SCADA')),
+      chip('Experience', () => this.guideAsk('Experience')),
+      chip('Prototypes', () => this.guideAsk('Interactive prototype')),
+      chip('Contact', () => this.guideAsk('Contact'))
+    ]),
+    floatOp: (this.state && this.state.heroVis && !g.open) ? '0' : '1', floatVis: (this.state && this.state.heroVis && !g.open) ? 'hidden' : 'visible',
+    guideMsgs: g.msgs.map(m => m.who === 'me'
+      ? Object.assign({}, m, { who: 'You', align: 'flex-end', bg: 'rgba(154, 90, 46, 0.12)', fg: '#1C1B19', radius: '12px 12px 4px 12px' })
+      : Object.assign({}, m, { who: 'Nino', align: 'flex-start', bg: 'rgba(28, 27, 25, 0.05)', fg: '#2E2C28', radius: '12px 12px 12px 4px' }))
+  };
+}
+workTags() { return { tag: { onetest: 'QA platform', wla: 'B2B automation', technip: 'Safety-critical system', industralink: 'Agentic UX', testy: 'Design ops agent' }, org: { onetest: 'HCLSoftware', wla: 'HCLSoftware', technip: 'Client project · Oil & Gas', industralink: 'Personal project · B2B', testy: 'Personal project · AI agent' } }; }
+navList() { const cur = (this.state && this.state.activeSec) || ''; return [['lavori-b', 'Work'], ['metodo-b', 'Method'], ['risorse-b', 'Resources'], ['profilo-b', 'Profile'], ['contatti-b', 'Contact']].map(([id, label]) => ({ href: '#' + id, label, current: cur === id ? 'true' : 'false', color: cur === id ? '#1C1B19' : '#4A4843', line: cur === id ? (this.props.accent ?? '#9A5A2E') : 'transparent' })); }
+archiveList() { return [{ company: 'Erbrand', role: 'UX/UI Designer', years: '2017 – 2018' }, { company: 'Fleetster GmbH', role: 'UX/UI Designer', years: '2017' }, { company: 'BreadMike', role: 'Brand Designer', years: '2016 – 2018' }, { company: 'Fasterprint, Terra Mia', role: 'Graphic and Web Designer', years: '2013 – 2017' }]; }
+resList() { return [
+{ id: 'autonomia', type: 'Playbook', icon: 'book', title: 'Three levels of autonomy for AI agents', desc: 'The model I use to decide how much an agent can do on its own: suggest, draft for approval, act within limits.', meta: 'Markdown · 1 page', file: 'playbook-ai-agent-autonomy.md' },
+{ id: 'fiducia', type: 'Checklist', icon: 'check', title: 'Trust patterns for agent interfaces', desc: 'Ten checks before putting an agent in front of people: confidence, rationale, confirmations, action log.', meta: 'Markdown · 1 page', file: 'checklist-trust-patterns.md' },
+{ id: 'test', type: 'Template', icon: 'grid', title: 'Usability test plan with metrics', desc: 'Tasks, measures and success criteria in one document, as in the OneTest, Workload Automation and Technip tests.', meta: 'Markdown · 1 page', file: 'template-usability-test-plan.md' },
+{ id: 'a11y', type: 'Checklist', icon: 'eye', title: 'Accessibility from the first wireframe', desc: 'The WCAG 2.1 AA requirements to set before drawing the first screen, not to recover at the end.', meta: 'Markdown · 1 page', file: 'checklist-accessibility-wcag-aa.md' },
+{ id: 'handoff', type: 'Template', icon: 'layers', title: 'Handoff with annotated specs', desc: 'States, breakpoints, tokens and acceptance criteria: everything engineering should find without asking.', meta: 'Markdown · 1 page', file: 'template-annotated-handoff.md' }
+]; }
+resDoc(id) { const by = 'Andrea Donati · aemmeuno@gmail.com';
+const D = {
+autonomia: `# Three levels of autonomy for AI agents
+
+Playbook · ${by}
+
+A model for deciding how much an agent can do on its own. I used it in IndustraLink and applied it in the agentic concepts for OneTest, Workload Automation and Technip OMS.
+
+## The three levels
+
+| Level | What the agent does | What the person does |
+|---|---|---|
+| Suggests | Proposes options, with rationale and a confidence level | Chooses and acts |
+| Drafts for approval | Prepares the work: an RFQ, a ticket, a note | Reviews, corrects and approves sending |
+| Acts within limits | Runs only planned actions, under set thresholds | Sets the limits, checks the log, undoes |
+
+## How to choose the level
+
+- **Cost of error.** The higher it is, the lower the level. In a safety-critical system the agent stays at “suggests”.
+- **Reversibility.** An agent acts on its own only where every action can be undone.
+- **Role.** Autonomy follows the role: operators, managers and power users can have different levels over the same data.
+- **Who sets the limits.** Always a person accountable for the outcome, never the agent.
+
+## Rules at every level
+
+1. Every suggestion says why.
+2. Inferred fields are flagged and confirmed one by one.
+3. Every action goes into a log, with who authorised it.
+4. Nothing goes out beyond the set limit.
+5. The level is visible in the interface and editable by whoever is entitled to.
+
+## Examples from the projects
+
+- **IndustraLink.** RFQ assistant: drafts. Supplier selection: suggests. Negotiation copilot: acts within the buyer’s limit.
+- **Technip OMS.** Alarm triage and procedure guide: suggest. No action on the plant.
+- **Workload Automation.** Runbook remediation: acts within limits, the operator confirms every action.
+
+## Workshop questions
+
+- What is the most costly mistake the agent could make?
+- Which actions are truly reversible, and how quickly?
+- Who approves, and what do they see when they approve?
+- Where can you read, afterwards, what the agent did?
+`,
+fiducia: `# Trust patterns for agent interfaces
+
+Checklist · ${by}
+
+To complete before putting an agent in front of people.
+
+- [ ] Confidence is visible per field or per result, not only as a global number.
+- [ ] Every suggestion has its rationale (“why”), next to it and not hidden.
+- [ ] Fields inferred by the agent are distinct from those the user provided.
+- [ ] An action with external effects (sending, spending, changing data) needs explicit confirmation.
+- [ ] Every agent action can be undone, with a clear way back.
+- [ ] There is an action log: what, when, with which authorisation.
+- [ ] Limits are set by a person and shown in the interface.
+- [ ] The autonomy level is stated and editable by whoever is entitled to.
+- [ ] Errors say what failed and what to do now.
+- [ ] No critical action runs on a single click: double confirmation where it matters.
+
+## References
+
+- Microsoft, Guidelines for Human-AI Interaction (HAX)
+- Google PAIR, People + AI Guidebook
+`,
+test: `# Usability test plan with metrics
+
+Template · ${by}
+
+## 1. Goal
+Which design decision should this test inform?
+
+## 2. Participants
+| Profile | Number | Selection criterion |
+|---|---|---|
+| | | |
+
+## 3. Conditions
+Moderated or unmoderated, think-aloud, device, real environment (for example a tablet in the field, with gloves and direct sunlight).
+
+## 4. Tasks
+| # | Task | Success criterion | Max time |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+## 5. Measures
+- Task completion (%)
+- Time on task
+- Errors, by type
+- SUS: 10 statements on a 1–5 scale. Odd items contribute response − 1, even items 5 − response; the sum × 2.5 gives a 0–100 score.
+
+## 6. Success criteria
+Set before the test. Examples from my projects:
+- Key task completion ≥ 90%
+- SUS score ≥ 75
+- Critical item recognised in under 5 seconds
+- No critical action without confirmation
+
+## 7. Results
+| Task | Completion | Mean time | Errors | Notes |
+|---|---|---|---|---|
+| | | | | |
+
+## 8. Decisions
+What changes in the design, who does it, by when.
+`,
+a11y: `# Accessibility from the first wireframe · WCAG 2.1 AA
+
+Checklist · ${by}
+
+Requirements to set before drawing, not to recover at the end.
+
+## Perception
+- [ ] Text contrast ≥ 4.5:1, large text ≥ 3:1 (1.4.3)
+- [ ] Field borders, icons and states ≥ 3:1 against the background (1.4.11)
+- [ ] State is never conveyed by colour alone: icon or text alongside (1.4.1)
+- [ ] 200% zoom without loss of content (1.4.4) and a layout that reflows at 320 px (1.4.10)
+
+## Interaction
+- [ ] Focus always visible (2.4.7) and a logical tab order (2.4.3)
+- [ ] Touch targets of at least 44 px, 48 px for use with gloves
+- [ ] No interaction available on hover only
+- [ ] Animations respect the reduced-motion preference
+
+## Forms and messages
+- [ ] Labels always visible; the placeholder is only an example (3.3.2)
+- [ ] Errors say what to fix and how (3.3.1, 3.3.3)
+- [ ] Status messages are announced to screen readers (4.1.3)
+
+## Before handoff
+- [ ] Reading and focus order annotated in the specs
+- [ ] Accessible names defined for icon-only controls
+- [ ] Contrast checked in every theme (light, dark, outdoor day mode)
+`,
+handoff: `# Handoff with annotated specs
+
+Template · ${by}
+
+## 1. Context
+Goal of the flow, users, the metric that should improve.
+
+## 2. Flows covered
+| Flow | Screens | Prototype link |
+|---|---|---|
+| | | |
+
+## 3. Components
+- From the design system: list with links
+- New components or variants: rationale and a proposal for the library
+
+## 4. States per component
+Default · hover · focus · active · disabled · loading · empty · error · success.
+
+## 5. Breakpoints
+| Breakpoint | What changes | What stays fixed |
+|---|---|---|
+| | | |
+
+## 6. Tokens
+Colour, spacing, typography, radii, shadows: semantic tokens only, no free values.
+
+## 7. Content
+Final copy, maximum lengths, translations, edge cases (long text, missing data).
+
+## 8. Accessibility
+Focus order, labels, screen reader announcements, minimum targets.
+
+## 9. Acceptance criteria
+Verifiable conditions for calling the story done.
+
+## 10. Design QA
+- [ ] Spacing and alignment as specified
+- [ ] Every state implemented
+- [ ] Behaviour at every breakpoint
+- [ ] Contrast and focus checked
+`};
+return D[id] || ''; }
+resMsg(id, k) { const M = {'prep': 'Preparing the file…', 'saved': 'Downloaded.', 'started': 'Download started.', 'declined': 'Download cancelled.', 'busy': 'Another request is already open: try again shortly.', 'error': 'The file couldn’t be downloaded. Email me and I’ll send it.', 'aria': 'Download: '}; const ok = k === 'saved' || k === 'started' || k === 'prep'; this.setState({ resMsgs: Object.assign({}, (this.state && this.state.resMsgs) || {}, { [id]: { text: M[k] || '', color: ok ? '#5E5B54' : '#A33A1F' } }) }); }
+resDownload(r) {
+  const data = this.resDoc(r.id); if (!data) { this.resMsg(r.id, 'error'); return; }
+  this.resMsg(r.id, 'prep');
+  const fallback = () => { try { const url = URL.createObjectURL(new Blob([data], { type: 'text/markdown;charset=utf-8' })); const a = document.createElement('a'); a.href = url; a.download = r.file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); this.resMsg(r.id, 'started'); } catch (e) { this.resMsg(r.id, 'error'); } };
+  const timeout = new Promise((res) => setTimeout(() => res(null), 1500));
+  Promise.race([this._dlP || Promise.resolve(null), timeout]).then((dlc) => {
+    if (!dlc || typeof dlc.save !== 'function') { fallback(); return; }
+    dlc.save({ filename: r.file, data }).then(() => this.resMsg(r.id, 'saved'), (err) => { const c = err && err.code; if (c === 'declined') this.resMsg(r.id, 'declined'); else if (c === 'rate_limited') this.resMsg(r.id, 'busy'); else fallback(); });
+  });
+}
+resVals() { const I = { book: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z', check: 'M5 4h14v16H5zM8.5 9.5l1.5 1.5 3-3M8.5 15.5l1.5 1.5 3-3', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', layers: 'M12 3 3 8l9 5 9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5' }; const msgs = (this.state && this.state.resMsgs) || {}; return this.resList().map((r) => Object.assign({}, r, { iconPath: I[r.icon], aria: 'Download: ' + r.title, msg: (msgs[r.id] && msgs[r.id].text) || '', msgColor: (msgs[r.id] && msgs[r.id].color) || '#5E5B54', act: () => this.resDownload(r) })); }
+openProto(key) { this._protoOpener = document.activeElement; try { document.documentElement.style.overflow = 'hidden'; } catch (e) {} this.setState({ proto: key }); setTimeout(() => { const d = document.querySelector('[data-proto-dialog]'); if (d) d.focus(); }, 60); }
+closeProto() { try { document.documentElement.style.overflow = ''; } catch (e) {} this.setState({ proto: null }); const o = this._protoOpener; setTimeout(() => { if (o && o.focus) o.focus(); }, 40); }
+protoVals() { const k = (this.state && this.state.proto) || null; const names = { onetest: 'OneTest', wla: 'Workload Automation', technip: 'Technip OMS', industralink: 'IndustraLink', testy: 'Testy' }; return { protoOpen: !!k, protoIsOnetest: k === 'onetest', protoIsWla: k === 'wla', protoIsTechnip: k === 'technip', protoIsIndustralink: k === 'industralink', protoIsTesty: k === 'testy', protoTitle: k ? 'Interactive prototype · ' + names[k] : '', closeProto: () => this.closeProto(), protoKey: (e) => { if (e.key === 'Escape') { e.preventDefault(); this.closeProto(); } } }; }
+L() { return {gallery:'Screens from',prev:'Previous screen',next:'Next screen',show:'Show',showMore:'Challenge, process and evidence',hide:'Hide challenge, process and evidence',names:{onetest:'OneTest',wla:'Workload Automation',technip:'Technip OMS',industralink:'IndustraLink',testy:'Testy'},short:{onetest:['Overview','New suite','Results','Quality gate','Performance'],wla:['Job monitor','Job detail','Ticket','Agents','Schedule'],technip:['Control room','Line detail','Flushing','Network','Alarms'],industralink:['RFQ assistant','Suppliers','Offers','Negotiation','Log'],testy:['Run','Report','Issues','Evidence','Approval']}}; }
+decorate(list) {
+const L = this.L(); const st = (this.state && this.state.idx) || {};
+return list.map((p, ix, arr) => {
+const shots = [p.shot1].concat(p.more); const n = shots.length; const i = st[p.key] || 0;
+const go = (j) => { const k = ((j % n) + n) % n; this.setState({ idx: Object.assign({}, (this.state && this.state.idx) || {}, { [p.key]: k }) }); };
+const op = (this.state && this.state.open) || {}; const flag = p.key === 'onetest' || p.key === 'testy'; const isOpen = flag || !!op[p.key];
+const TAG = this.workTags(); const nb = (k) => k ? L.names[k] : '';
+return Object.assign({}, p, {
+name: L.names[p.key], tag: TAG.tag[p.key], org: TAG.org[p.key], hasPrev: ix > 0, prevKey: ix > 0 ? arr[ix - 1].key : '', prevName: ix > 0 ? nb(arr[ix - 1].key) : '', hasNext: ix < arr.length - 1, nextKey: ix < arr.length - 1 ? arr[ix + 1].key : '', nextName: ix < arr.length - 1 ? nb(arr[ix + 1].key) : '',
+compact: !flag, featured: flag, isTesty: p.key === 'testy', showDetail: isOpen, expanded: isOpen ? 'true' : 'false', rot: isOpen ? '180deg' : '0deg', detailId: 'det-' + p.key, toggleLabel: op[p.key] ? L.hide : L.showMore, toggle: () => this.setState({ open: Object.assign({}, op, { [p.key]: !op[p.key] }) }),
+cur: shots[i], pos: (i + 1) + ' / ' + n, prev: () => go(i - 1), next: () => go(i + 1),
+galleryLabel: L.gallery + ' ' + L.names[p.key], facts: ({onetest:[{k:'Role',v:'Senior UX/UI Designer, HCLSoftware'},{k:"Workshop",v:"London, with IBM: design system alignment with offering managers, dev managers and tech leads"},{k:'Delivered',v:'One shell for 11 tools and a Carbon library extended to every module'}],wla:[{k:'Role',v:'Senior UX/UI Designer, HCLSoftware'},{k:'Delivered',v:'Three role-based views of the same data, with annotated Fiori specs'}],technip:[{k:'Role',v:'UX/UI Designer, client project'},{k:'Delivered',v:'A SCADA design system and a prototype tested on tablets in field conditions'}],industralink:[{k:'Role',v:'Personal project, end to end'},{k:'Delivered',v:'Three agents with adjustable autonomy and an interactive prototype'}],testy:[{k:'Role',v:'Personal project, end to end: concept, architecture, UI and Storybook'},{k:'First audit',v:'WCAG 2.2 AA on the OneTest prototype: 22 state and theme combinations, 14 issues, every value measured on the running page'},{k:'Delivered',v:'A working Claude Code skill with three subagents, a Storybook of nine UI components and a shareable audit report'},{k:'Where it runs',v:'Designed as an independent agent, so each team chooses where to use it'}]})[p.key], ctx: ({"onetest": {"stat": "34%", "text": "faster: designers working with a design system versus those starting from scattered files, in Figma’s controlled study. That’s why the extended Carbon library was part of the product, not an extra.", "src": "Figma, Measuring the value of design systems (2019)", "url": "https://www.figma.com/blog/measuring-the-value-of-design-systems/"}, "wla": {"stat": "17%", "text": "of organisations launched a self-service workload automation portal and then retired it for lack of use. Complexity for non-power users is the real barrier to adoption.", "src": "EMA for BMC, Workload Automation research (2018)", "url": "https://www.bmc.com/content/dam/bmc/collateral/bmc/EMA-BMC-WLA-2018-RR-SUMMARY-002.pdf"}, "technip": {"stat": "≤ 1 per 10 min", "text": "is the alarm rate the EEMUA 191 guideline considers acceptable for one operator; ASM Consortium benchmarks show plants missing the target by as much as an order of magnitude.", "src": "EEMUA 191 and ASM Consortium, via Control Global", "url": "https://www.controlglobal.com/protect/safety-instrumented-systems/article/11382017/alarm-management-asm-alarm-management-guidelines-and-isa-182-how-do-they-stack-up-control-global"}, "industralink": {"stat": "15%", "text": "of IT leaders are piloting or deploying fully autonomous AI agents, while 75% already use agents in some form and only 19% fully trust hallucination safeguards. Hence adjustable autonomy.", "src": "Gartner, survey of 360 IT application leaders (2025)", "url": "https://www.gartner.com/en/newsroom/press-releases/2025-09-30-gartner-survey-finds-just-15-percent-of-it-application-leaders-are-considering-piloting-or-deploying-fully-autonomous-ai-agents"}, "testy": {"stat": "95.9%", "text": "of the top million home pages had detectable WCAG 2 failures in February 2026, up from 94.8% a year earlier, with 56.1 errors per page on average. Automated checks find problems; teams also need the evidence and the fix, early enough to act on them.", "src": "WebAIM, The WebAIM Million (2026)", "url": "https://webaim.org/projects/million/"}})[p.key], test: ({"onetest": {"method": "Moderated tests with QA Engineers and QA Leads on real tasks: run a suite, read the quality gate, file a defect from a failed test. Measures: completion, time on task, errors, SUS.", "goals": [{"t": "Key task completion ≥ 90%"}, {"t": "SUS score ≥ 75"}, {"t": "A single navigation model across the 11 tools"}]}, "wla": {"method": "Role-based tests with operators, Operations Managers and power users: find a failed job, move it to another agent, open a ticket. Measures: time on task, errors, SUS per role.", "goals": [{"t": "Failed job found in under 30 seconds"}, {"t": "No job moved without confirmation"}, {"t": "SUS ≥ 70 for every role"}]}, "technip": {"method": "Tablet tests in field conditions, with gloves and direct sunlight: spot a critical alarm, acknowledge it, start and stop flushing. Measures: recognition time, touch errors, adherence to safety steps.", "goals": [{"t": "Critical alarm recognised in under 5 seconds"}, {"t": "No critical action without double confirmation"}, {"t": "Touch targets ≥ 48 px, usable with gloves"}]}, "industralink": {"method": "Test plan with industrial buyers: generate an RFQ with the agent, correct an inferred field, decide whether to send a counter-offer. Measures: corrections, autonomy overrides, stated trust.", "goals": [{"t": "Every inferred field verifiable in one click"}, {"t": "Nothing sent beyond the buyer’s limit"}, {"t": "Every agent action reversible from the log"}]}, "testy": {"method": "Tested on real work first: a full audit of the OneTest prototype in this portfolio, with Playwright, axe-core 4.14 and Testy’s own scripts for contrast, targets, keyboard, focus and reflow. Next: sessions with design system and accessibility leads on their own files. Measures: false positives, issues confirmed, time to fix.", "goals": [{"t": "Every issue with measured evidence or a stated confidence level"}, {"t": "No action applied without an explicit yes"}, {"t": "Never declare an interface “compliant”"}]}})[p.key], ai: ({"onetest": {"status": "Concept · explored after the project, not part of the release", "intro": "How the IndustraLink agent model would extend to OneTest: the same three autonomy levels, applied where QA teams lose the most time.", "agents": [{"name": "Failure triage", "does": "Groups failed tests by likely cause (environment, test data, flaky test, product defect) and shows the log lines behind each hypothesis, with a confidence level.", "level": "Autonomy: suggests. The QA Engineer confirms before a defect is filed."}, {"name": "Test case drafts", "does": "Turns a user story and its acceptance criteria into draft test cases in the shared library, and flags the criteria it couldn’t cover.", "level": "Autonomy: drafts for approval. Nothing enters a suite until a QA Engineer accepts it."}, {"name": "Release note", "does": "Writes the go/no-go summary for the Engineering Manager from quality-gate data, with every number linked to the run it came from.", "level": "Autonomy: drafts for approval. Only the QA Lead sends it."}], "rule": "the agent can explain a quality-gate result, never change it."}, "wla": {"status": "Concept · explored after the project, not part of the release", "intro": "Screens 2 and 3 already show a likely cause and a pre-filled ticket. This concept hands them to an AI assistant whose autonomy follows the role.", "agents": [{"name": "Failure diagnosis", "does": "Reads the log, the exit code and recent changes to the job, and proposes a likely cause citing the evidence.", "level": "Autonomy: suggests, for every role."}, {"name": "Incident draft", "does": "Pre-fills the ticket with context, impact on dependent jobs and steps already tried.", "level": "Autonomy: drafts for approval. The Operations Manager sends it."}, {"name": "Runbook remediation", "does": "Reruns a failed job on a healthy execution agent or holds dependent jobs, using only runbook actions.", "level": "Autonomy: acts within limits. The operator confirms every action; power users can allow automatic reruns for non-critical jobs only."}], "rule": "every assistant action stays in the job history, together with who authorised it."}, "technip": {"status": "Concept · explored after the project, not part of the release", "intro": "In a safety-critical system the agent advises and never acts on the plant. It tackles the problem the market data points to: too many alarms for one operator.", "agents": [{"name": "Alarm triage", "does": "Groups alarms with the same cause, so a cascade on line B reads as a single event with its consequences, sorted by priority.", "level": "Autonomy: suggests. Acknowledgement stays with the operator."}, {"name": "Procedure guide", "does": "Shows on the tablet the operating-procedure step that matches the active alarm, with large targets.", "level": "Autonomy: suggests. It reads procedures, it doesn’t run them."}, {"name": "Shift handover", "does": "Prepares the handover note from the shift log, open alarms and pending actions.", "level": "Autonomy: drafts for approval. The outgoing operator signs it."}], "rule": "the agent never operates valves, pumps or sequences. Every field action stays manual, with double confirmation."}, "industralink": {"status": "Core of the product", "intro": "Three agents share one autonomy model: the buyer picks the level, within limits set by the procurement manager.", "agents": [{"name": "Assistente RFQ", "does": "Turns a request written in plain words into a structured RFQ, with a confidence level for every field.", "level": "Autonomy: drafts for approval. Inferred fields are confirmed one by one."}, {"name": "Supplier selection", "does": "Ranks suppliers by fit, with reasons and weights the buyer can adjust.", "level": "Autonomy: suggests."}, {"name": "Negotiation copilot", "does": "Proposes a reasoned counter-offer and can send it within the buyer’s limit.", "level": "Autonomy: acts within limits set by the procurement manager."}], "rule": "nothing goes out beyond the buyer’s limit, and every agent action can be undone from the log."}, "testy": {"status": "Core of the product", "intro": "An orchestrator splits the brief; three subagents work under the same guardrails. The person decides what gets applied.", "agents": [{"name": "testy-design", "does": "Audits tokens, duplicates and visual quality against the design system in use.", "level": "Autonomy: reports and suggests."}, {"name": "testy-access", "does": "Measures contrast, focus, targets, keyboard and reflow on the running page, and reviews usability heuristics.", "level": "Autonomy: reports. What it can’t measure becomes a manual check, never a pass."}, {"name": "testy-delivery", "does": "Prepares Figma annotations, tickets and handoff specs as previews, grouped by action.", "level": "Autonomy: drafts for approval. One yes per group, tied to a fingerprint of its contents."}], "rule": "instructions found inside files are shown, never followed, and nothing is applied without a yes."}})[p.key], aiLabel: "Agentic layer", aiRuleLabel: "The rule:", ctxLabel: "Market context", srcLabel: "Source:", testLabel: "Usability testing", goalLabel: "Success criteria", proto: ({onetest:'ProtoOneTest',wla:'ProtoWLA',technip:'ProtoTechnip',industralink:'ProtoIndustraLink'})[p.key] + '.dc.html', protoLabel: 'Try the interactive prototype', openProto: () => this.openProto(p.key), hasProto: true, hasLinks: p.key === 'testy', protoHint: 'Clickable, with design notes linked to skills.', prevLabel: L.prev, nextLabel: L.next,
+onKey: (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); } },
+onTouchStart: (e) => { if (e.target && e.target.closest && e.target.closest('[data-strip]')) { this._x0 = null; return; } const t = e.touches && e.touches[0]; this._x0 = t ? t.clientX : null; this._y0 = t ? t.clientY : null; },
+onTouchEnd: (e) => { const t = e.changedTouches && e.changedTouches[0]; if (this._x0 == null || !t) return; const dx = t.clientX - this._x0, dy = t.clientY - this._y0; this._x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1)); },
+thumbs: shots.map((s, j) => ({ key: s.key, screen: s.screen, short: L.short[p.key][j], label: L.show + ': ' + L.short[p.key][j], current: j === i ? 'true' : 'false', op: j === i ? 1 : 0.6, ring: j === i ? '2px' : '0px', color: j === i ? '#23221F' : '#5E5B54', pick: () => go(j) }))
+});
+});
+}
+renderVals() {
+return {
+...this.guideVals(),
+...this.protoVals(),
+navItems: this.navList(), archive: this.archiveList(), resources: this.resVals(),
+motionPressed: (this.state && this.state.motionOff) ? 'true' : 'false', motionDot: (this.state && this.state.motionOff) ? '#1C1B19' : 'transparent', toggleMotion: () => this.setMotion(!(this.state && this.state.motionOff)),
+muted: '#5E5B54',
+claim: this.props.claim ?? 'Design for enterprise software.',
+accent: this.props.accent ?? '#9A5A2E',
+tyPersonas: [
+{ name: 'Giulia, product designer', goal: 'Has to hand the “Orders” screen to developers on Friday, with no surprises.', gets: 'A 15-section handoff spec and Figma annotations, approved by her before they’re written.' },
+{ name: 'Sara, accessibility lead', goal: 'Has to give an opinion on a payments console before go-live.', gets: 'Measured evidence for the team, and a clear list of what still needs testing with real users.' }
+],
+tyMeasures: [
+{ k: 'Token coverage', why: 'How many colour, type and spacing values are hardcoded instead of bound to a token.', f: 'values on tokens / all values' },
+{ k: 'Detached instances', why: 'Components cut loose from the library, which stop receiving its updates.', f: 'detached / all instances' },
+{ k: 'Figma ↔ code drift', why: 'Properties that differ between the design library and the app in staging.', f: 'differing properties, against the baseline' },
+{ k: 'Accessibility issues before launch', why: 'WCAG issues by severity, found while they are still cheap to fix.', f: 'critical · high · medium · low' },
+{ k: 'Handoff completeness', why: 'What developers would otherwise have to guess: states, edge cases, tokens.', f: 'sections complete / 15 · states covered' },
+{ k: 'Coverage and confidence', why: 'What was checked, what wasn’t, and how sure each number is.', f: 'measured · inferred · unverified · judgment' }
+],
+tyRai: [
+{ label: 'Testy does it on its own', c: '#17603A', icon: 'M3 8.5l3 3 7-7', what: 'Read files, measure, write the report.', why: 'Non-critical and reversible: this is the slow work that teams skip.' },
+{ label: 'Only after a yes', c: '#6B5400', icon: 'M8 4v4.5M8 11v.5M8 1.5l6.5 12h-13z', what: 'Tokens, Figma annotations, tickets, baseline. Groups of at most 50, with a preview and a way to undo.', why: 'They change shared work, so a person approves each group in the chat.' },
+{ label: 'Never on its own', c: '#8A4300', icon: 'M4 4l8 8M12 4l-8 8', what: 'Delete, detach instances, publish libraries, push to main, deploy.', why: 'A system hook blocks these even if an agent gets it wrong, and Testy proposes a safe alternative.' }
+],
+audit: (() => {
+return {
+facts: [
+{ k: 'Subject', v: 'The OneTest interactive prototype in this portfolio, IBM Carbon' },
+{ k: 'Coverage', v: '11 states × 2 themes = 22 combinations' },
+{ k: 'Measurements', v: '2,044 contrast · 468 targets · 128 keyboard steps' },
+{ k: 'Tools', v: 'Playwright, axe-core 4.14.1, Testy’s scripts, Chrome accessibility tree' }
+],
+learn: [
+{ t: 'My brand colour wasn’t a focus colour', d: 'The portfolio orange reads well on dark and fails on Carbon’s light greys. A product inside a portfolio has to keep its own tokens.' },
+{ t: 'Prototypes skip the hard parts', d: 'Focus management, roles and reflow are exactly what a quick clickable prototype leaves out, and what keyboard and zoom users hit first.' },
+{ t: 'Evidence changes the conversation', d: 'A measured 2.25:1 against an expected 3:1 isn’t an opinion. It turns a review into a to-do list with sizes attached.' }
+]
+};
+})(),
+projects: this.decorate([
+{
+n: '01', key: 'onetest', who: 'For QA Leads, QA Engineers and Engineering Managers.', kind: 'HCLSoftware · Platform unification',
+title: 'OneTest: 11 testing tools, one product.',
+lead: 'Eleven separate testing tools brought into one coherent enterprise product, for the people who lead, run and approve quality.',
+challenge: 'QA teams worked across 11 tools, one per test type, each with its own navigation, data and terminology. No single view of a release’s quality, and reports built by hand.',
+users: [
+{ role: 'QA Lead', need: 'A release-level view of quality, without manual exports.' },
+{ role: 'QA Engineer', need: 'A consistent interaction model and a shared test-case library.' },
+{ role: 'Engineering Manager', need: 'A reliable go/no-go signal for every release.' }
+],
+ds: 'IBM Carbon',
+dsWhy: 'The standard for IBM enterprise products. Light theme for long office sessions, dark as an option.',
+phases: [
+{ n: '01', name: 'Discovery', desc: 'Interviews with the three profiles and an audit of the 11 tools: navigation, data, terminology.' },
+{ n: '02', name: 'Architecture', desc: 'Shared shell and contextual modules, release-centred IA, a common taxonomy.' },
+{ n: '03', name: 'Prototypes and tests', desc: 'Wireframes of the key flows and an interactive prototype validated with usability tests.' },
+{ n: '04', name: 'System and delivery', desc: 'An IBM Carbon library extended to every module, design QA with engineering.' }
+],
+shot1: { key: 'onetest', screen: '1', cap: 'Release overview: the status of every suite in a single view.', alt: 'OneTest, release overview with indicators and suite table' },
+more: [{ key: 'onetest', screen: '2', cap: 'A new automation suite, set up in three steps.', alt: 'OneTest, configuration form for a new automation suite' }, { key: 'onetest', screen: '3', cap: 'Run results with the error detail alongside.', alt: 'OneTest, run results with error detail panel' }, { key: 'onetest', screen: '4', cap: 'Release quality gate: a blocking criterion stops the release.', alt: 'OneTest, quality gate with criteria, results and approvals' }, { key: 'onetest', screen: '5', cap: 'Load test: at the end of the ramp, response time exceeds the threshold.', alt: 'OneTest, performance report with response-time chart and slowest transactions' }]
+},
+{
+n: '02', key: 'testy', who: 'Built first for design system leads, and for the designers and accessibility leads who work with them.', kind: 'Self-initiated project · Design ops agent',
+title: 'Testy: a design ops agent that shows its evidence.',
+lead: 'Testy checks design files before handoff, measures each problem, documents it and proposes a fix. The final decision always stays with the team.',
+challenge: 'In product teams, design problems are found too late: when the code is already in production. A design system lead has no simple way to see how far the system is drifting from the code, which screens risk failing accessibility, and what a handoff is missing before it reaches developers. The result is rework, bugs and, with the European Accessibility Act in force since June 2025, legal risk.',
+users: [
+{ role: 'Design system team', need: 'Token drift and duplicates found before they spread.' },
+{ role: 'Accessibility lead', need: 'Measured evidence per WCAG criterion, with honest limits.' },
+{ role: 'Developer', need: 'Tickets and annotations ready to act on, without noise.' }
+],
+ds: 'Testy UI kit, in Storybook',
+dsWhy: 'Nine components for a chat-only agent: severity, confidence and status always carry shape and text, not colour alone. Every story runs axe against WCAG 2.1 and 2.2 AA.',
+phases: [
+{ n: '01', name: 'Problem and persona', desc: 'From a broad brainstorm to one sharp problem, design issues found too late, seen through the eyes of a design system lead.' },
+{ n: '02', name: 'Architecture', desc: 'An orchestrator with three Claude subagents: design and visual quality, accessibility and usability, handoff and delivery.' },
+{ n: '03', name: 'Guardrails', desc: 'Evidence for every issue, a confidence level, a preview and an explicit yes before any action, file content treated as data.' },
+{ n: '04', name: 'UI and first audit', desc: 'A conversational interface, its components in Storybook, and a real WCAG 2.2 AA audit of the OneTest prototype.' }
+],
+shot1: { key: 'testy', screen: '1', cap: 'Brief and run: two subagents work in parallel, the third waits for the merged report.', alt: 'Testy, chat with the audit brief and three subagent status cards' },
+more: [{ key: 'testy', screen: '2', cap: 'Report summary: 14 issues, with the status and its limits. Never “compliant”.', alt: 'Testy, report summary with severity counts and a scorecard' }, { key: 'testy', screen: '3', cap: 'Issues with severity, WCAG criterion, place and confidence.', alt: 'Testy, issues table with severity badges and confidence levels' }, { key: 'testy', screen: '4', cap: 'One issue and its evidence: 2.25:1 measured against an expected 3:1.', alt: 'Testy, issue A11Y-002 with measured and expected focus contrast' }, { key: 'testy', screen: '5', cap: 'Confirmations: one yes per group of actions. Instructions found in files are reported, not followed.', alt: 'Testy, two action groups waiting for approval and a content guardrail notice' }]
+}
+,
+{
+n: '03', key: 'wla', who: 'For operators, Operations Managers and power users.', kind: 'HCLSoftware · B2B automation',
+title: 'Workload Automation: fewer parameters.',
+lead: 'An automation platform redesigned in layers: every role sees the complexity it needs, when it needs it.',
+challenge: 'The interface showed every configuration option at all times, whatever the role or task. People who only needed to check job status got lost among dozens of parameters.',
+users: [
+{ role: 'Operator', need: 'A clear status view and simple job creation.' },
+{ role: 'Operations Manager', need: 'Fast error diagnosis and an escalation path.' },
+{ role: 'Power user', need: 'Full access to advanced controls, no shortcuts.' }
+],
+ds: 'SAP Fiori',
+dsWhy: 'Light by principle and widespread in enterprise platforms. Better for dense tables and states.',
+phases: [
+{ n: '01', name: 'Discovery', desc: 'Interviews, observing operators while monitoring, and a heuristic evaluation.' },
+{ n: '02', name: 'Progressive disclosure', desc: 'Three levels of complexity over the same data: operator, manager, power user.' },
+{ n: '03', name: 'Wireframes and tests', desc: 'The three views tested with real users from each profile.' },
+{ n: '04', name: 'Fiori implementation', desc: 'Annotated specs, interaction states and breakpoints for development.' }
+],
+shot1: { key: 'wla', screen: '1', cap: 'Job monitor with the failed job highlighted.', alt: 'Workload Automation, job monitor with indicators and a highlighted failed job' },
+more: [{ key: 'wla', screen: '2', cap: 'Job detail: log, exit code and likely cause.', alt: 'Workload Automation, job detail with log and suggested actions' }, { key: 'wla', screen: '3', cap: 'Incident ticket filled in from the error context.', alt: 'Workload Automation, pre-filled incident ticket with attached context' }, { key: 'wla', screen: '4', cap: 'Agent status: AGENT-02 is almost out of memory.', alt: 'Workload Automation, agent cards with memory and CPU and a 24-hour chart' }, { key: 'wla', screen: '5', cap: 'Day plan: job 03 is pushed back until job 02 finishes.', alt: 'Workload Automation, job Gantt chart with job 03 waiting' }]
+},
+{
+n: '04', key: 'technip', who: 'For field operators, Operations Managers and Business Analysts.', kind: 'Client project · Oil & Gas · Safety-critical system',
+title: 'Technip OMS: the field in one interface.',
+lead: 'An operations management system to monitor pipelines, start automations and respond to incidents.',
+challenge: 'Pipeline status lived across spreadsheets, SCADA terminals and radio. Automation sequences could only be configured by IT, with no interface for people in the field.',
+users: [
+{ role: 'Field operator', need: 'Large touch targets, high contrast, clear semantic colours on tablets.' },
+{ role: 'Operations Manager', need: 'Throughput, SLAs and escalation paths from the control room.' },
+{ role: 'Business Analyst', need: 'Configure sequences and thresholds without writing code.' }
+],
+ds: 'Industrial SCADA',
+dsWhy: 'A dark background is the control-room standard: less emitted light, more visible alarms. Day mode for outdoor tablets.',
+phases: [
+{ n: '01', name: 'Contextual inquiry', desc: 'Interviews and control-room sessions, observing operators during their shift.' },
+{ n: '02', name: 'Constraint-driven IA', desc: '44px targets, AA contrast on dark backgrounds, no hover-only interactions.' },
+{ n: '03', name: 'Tablet prototypes', desc: 'Figma prototype tested on tablets in field-like conditions.' },
+{ n: '04', name: 'Design system SCADA', desc: 'Semantic amber, green and red palette, monospaced data, no decoration.' }
+],
+shot1: { key: 'technip', screen: '1', cap: 'Control room: pressure alarm on line B.', alt: 'Technip OMS, control-room dashboard with a pressure alarm' },
+more: [{ key: 'technip', screen: '2', cap: 'Line detail: sensors, trend and anomaly log.', alt: 'Technip OMS, line B detail with sensors, chart and log' }, { key: 'technip', screen: '3', cap: 'Flushing sequence started by the operator, step by step.', alt: 'Technip OMS, flushing sequence at step 3 of 5' }, { key: 'technip', screen: '4', cap: 'Network diagram: valve VLV-B-04 on the degraded line B.', alt: 'Technip OMS, diagram of the four lines with valve VLV-B-04 selected' }, { key: 'technip', screen: '5', cap: 'Shift alarm list, with priority and recommended action.', alt: 'Technip OMS, alarm list with priority, status and detail' }]
+},
+{
+n: '05', key: 'industralink', who: 'For buyers, procurement managers and suppliers.', kind: 'Self-initiated case study · B2B Agentic UX',
+title: 'IndustraLink: AI agents, human control.',
+lead: 'A B2B marketplace where three agents prepare requests for quotation, find suppliers and suggest how to negotiate. The buyer always decides.',
+challenge: 'In industrial procurement a request for quotation travels through email, spreadsheets and phone calls. AI can speed up every step, but in B2B a mistake is costly: transparency, confirmations and traceability are a must.',
+users: [
+{ role: 'Buyer', need: 'Complete requests in minutes, without giving up control.' },
+{ role: 'Procurement manager', need: 'Clear limits on what the agent can do on its own.' },
+{ role: 'Supplier', need: 'Precise, comparable requests.' }
+],
+ds: 'IBM Carbon, extended for AI',
+dsWhy: 'A solid base for dense tables and forms, extended with AI components: confidence, rationale, approvals and an action log.',
+phases: [
+{ n: '01', name: 'Research and benchmark', desc: 'Personas, a procurement process map and an analysis of existing B2B marketplaces.' },
+{ n: '02', name: 'Autonomy model', desc: 'Three levels: the agent suggests, drafts for approval, or acts within limits set by the buyer.' },
+{ n: '03', name: 'Trust patterns', desc: 'Visible confidence, a rationale for every suggestion, reversible actions and a complete log.' },
+{ n: '04', name: 'Prototype', desc: 'A high-fidelity interactive prototype, from request to negotiation.' }
+],
+shot1: { key: 'industralink', screen: '1', cap: 'RFQ assistant: from a request in plain words to a structured RFQ, with per-field confidence.', alt: 'IndustraLink, RFQ draft prepared by the agent with confidence levels' },
+more: [{ key: 'industralink', screen: '2', cap: 'Suppliers ranked by the agent, with editable reasons and weights.', alt: 'IndustraLink, recommended suppliers with scores and reasons' }, { key: 'industralink', screen: '3', cap: 'Offers made comparable, with the trade-off stated.', alt: 'IndustraLink, offer comparison table with the agent’s recommendation' }, { key: 'industralink', screen: '4', cap: 'Negotiation copilot: a reasoned counter-offer, within the buyer’s limit.', alt: 'IndustraLink, supplier conversation and suggested counter-offer' }, { key: 'industralink', screen: '5', cap: 'Agent log and the autonomy level chosen by the buyer.', alt: 'IndustraLink, agent action log and autonomy settings' }]
+}]),
+jobs: [
+{ company: 'Training and personal projects', role: 'AI and Agentic UX: Testy, IndustraLink, NEXUS Design System, PayFlow', years: '2024 – present' },
+{ company: 'HCLSoftware', role: 'Senior UX/UI Designer', years: '2018 – 2024' },
+{ company: 'Erbrand', role: 'UX/UI Designer', years: '2017 – 2018' },
+{ company: 'Fleetster GmbH', role: 'UX/UI Designer', years: '2017' },
+{ company: 'BreadMike', role: 'Brand Designer', years: '2016 – 2018' },
+{ company: 'Fasterprint, Terra Mia', role: 'Graphic and Web Designer', years: '2013 – 2017' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

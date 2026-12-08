@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Draft · OneTest, audited by Testy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..600,0..100;1,9..144,200..600,0..100&amp;family=Familjen+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0D}
+a{color:#ECEBE6;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto;font-variation-settings:'SOFT' 60;font-weight:340;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.1vw,60px);line-height:1.04;letter-spacing:-0.035em}
+h2{font-size:clamp(26px,2.6vw,38px);line-height:1.1;letter-spacing:-0.025em}
+h3{font-size:clamp(20px,1.8vw,24px);line-height:1.2;letter-spacing:-0.015em}
+</style>
+</helmet>
+<div style="--accent: {{accent}}; min-height: 100%; background: #0A0A0D; color: #EDE8DF; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 120px clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 88px">
+
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: 10px; border: 1px dashed rgba(237, 232, 223, 0.22); font-size: 14px; color: #9C9A93"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid {{accent}}; color: {{accent}}">Draft</span>Preview only. Not linked from the portfolio yet.</div>
+
+<article style="display: flex; flex-direction: column; gap: 88px">
+<header style="display: flex; flex-direction: column; gap: 32px">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #9C9A93; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span>Work</span><span aria-hidden="true">/</span><span>OneTest</span><span aria-hidden="true">/</span><span aria-current="location" style="color: #EDE8DF">Audited by Testy</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end">
+<div style="flex: 3 1 560px; display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid {{accent}}; color: {{accent}}">Accessibility audit</span>
+<h1>OneTest, audited by Testy: my own work, put to the test.</h1>
+</div>
+<div style="flex: 2 1 340px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 19px; color: #ECEBE6; text-wrap: pretty">I pointed my design ops agent at the OneTest prototype in this portfolio. It found 14 accessibility issues I had missed, with a measured value behind every one.</p>
+<p style="margin: 0; font-size: 16px; color: #9C9A93">WCAG 2.2 AA · 3 December 2026 · IBM Carbon prototype with sample data</p>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px 40px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; color: #9C9A93">Subject</dt><dd style="margin: 0; text-wrap: pretty">The OneTest interactive prototype in this portfolio, IBM Carbon</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; color: #9C9A93">Coverage</dt><dd style="margin: 0; text-wrap: pretty">11 states × 2 themes = 22 combinations</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; color: #9C9A93">Measurements</dt><dd style="margin: 0; text-wrap: pretty">2,044 contrast · 468 targets · 128 keyboard steps</dd></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><dt style="font-size: 13px; font-weight: 500; color: #9C9A93">Tools</dt><dd style="margin: 0; text-wrap: pretty">Playwright, axe-core 4.14.1, Testy’s scripts, Chrome accessibility tree</dd></div>
+</dl>
+</header>
+
+<section aria-labelledby="sum-h" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px"><div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px"><h2 id="sum-h">The verdict, with its limits</h2><p style="margin: 0; color: #9C9A93; text-wrap: pretty">No critical issues, but five high-severity ones, mostly for keyboard, screen reader and zoom users. Testy never calls an interface “compliant”: automated checks don’t replace tests with real screen readers.</p></div><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E8C46B; color: #E8C46B; font-size: 15px; font-weight: 500"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="#E8C46B"><path d="M8 1.5l6.5 6.5-6.5 6.5L1.5 8z"></path></svg>Needs improvement</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #9C9A93"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="#9C9A93"><path d="M5.5 1.5h5l4 4v5l-4 4h-5l-4-4v-5z"></path></svg>Critical</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 52px; line-height: 1; letter-spacing: -0.03em; color: #9C9A93">0</span></li><li style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; background: #141417; border: 1px solid rgba(229, 154, 91, 0.5)"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #F0B07A"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="#F0B07A"><path d="M8 2l6.5 11.5h-13z"></path></svg>High</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 52px; line-height: 1; letter-spacing: -0.03em; color: #EDE8DF">5</span></li><li style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; background: #141417; border: 1px solid rgba(232, 196, 107, 0.4)"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #E8C46B"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="#E8C46B"><path d="M8 1.5l6.5 6.5-6.5 6.5L1.5 8z"></path></svg>Medium</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 52px; line-height: 1; letter-spacing: -0.03em; color: #EDE8DF">5</span></li><li style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; background: #141417; border: 1px solid rgba(169, 188, 214, 0.4)"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #A9BCD6"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="#A9BCD6"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 1 0 8 2z"></path></svg>Low</span><span style="font-family: 'Fraunces', Georgia, serif; font-size: 52px; line-height: 1; letter-spacing: -0.03em; color: #EDE8DF">4</span></li>
+</ul>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); border-top: 1px solid rgba(237, 232, 223, 0.1)">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 24px 18px 0; border-bottom: 1px solid rgba(237, 232, 223, 0.08)"><dt style="font-size: 14px; color: #9C9A93">State coverage</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; letter-spacing: -0.01em">11 of 11 (100%)</span><span style="font-size: 13px; color: #9C9A93">states analysed / states reachable in the prototype</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 24px 18px 0; border-bottom: 1px solid rgba(237, 232, 223, 0.08)"><dt style="font-size: 14px; color: #9C9A93">Text contrast</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; letter-spacing: -0.01em">22 of 2,044 below threshold</span><span style="font-size: 13px; color: #9C9A93">5 unique cases, disabled and decorative text excluded</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 24px 18px 0; border-bottom: 1px solid rgba(237, 232, 223, 0.08)"><dt style="font-size: 14px; color: #9C9A93">Focus indicator, light theme</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; letter-spacing: -0.01em">24 of 30 controls below 3:1</span><span style="font-size: 13px; color: #9C9A93">highest ratio between focused and unfocused pixels</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 24px 18px 0; border-bottom: 1px solid rgba(237, 232, 223, 0.08)"><dt style="font-size: 14px; color: #9C9A93">Modals with focus management</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; letter-spacing: -0.01em">0 of 2</span><span style="font-size: 13px; color: #9C9A93">focus in on open, kept inside, Esc, return to the trigger</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 24px 18px 0; border-bottom: 1px solid rgba(237, 232, 223, 0.08)"><dt style="font-size: 14px; color: #9C9A93">Reflow at 320 px</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; letter-spacing: -0.01em">0 of 4 views</span><span style="font-size: 13px; color: #9C9A93">minimum content width ≤ 320 px</span></dd></div><div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 24px 18px 0; border-bottom: 1px solid rgba(237, 232, 223, 0.08)"><dt style="font-size: 14px; color: #9C9A93">Targets under 24 × 24 px</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; letter-spacing: -0.01em">2 of 468</span><span style="font-size: 13px; color: #9C9A93">both within the spacing exception of 2.5.8</span></dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="high-h" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px"><h2 id="high-h">Five high-severity issues</h2><p style="margin: 0; color: #9C9A93; text-wrap: pretty">Each one comes with where it is, what was measured, what was expected, who it affects and the fix. Effort: S under an hour, M half a day, L more than a day.</p></div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px"><span style="font-family: 'IBM Plex Mono', monospace; color: #C9C5BC">A11Y-001</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; border: 1px solid #E59A5B; color: #F0B07A; font-weight: 600"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="#F0B07A"><path d="M8 2l6.5 11.5h-13z"></path></svg>High</span><span style="color: #9C9A93">2.4.3 Focus Order (A)</span></div>
+<h3>Modals don’t manage focus</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; font-size: 15px">
+<dt style="color: #9C9A93">Measured</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">After Enter, focus stays behind the modal; Tab leaves it after 6 and 3 steps; Esc doesn’t close it; on close, focus lands on the page body.</dd>
+<dt style="color: #9C9A93">Expected</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">Focus inside on open, kept there, Esc closes, focus returns to the button that opened it.</dd>
+<dt style="color: #9C9A93">Affects</dt><dd style="margin: 0; color: #ECEBE6">Keyboard, screen reader, low vision</dd>
+<dt style="color: #9C9A93">Fix · M</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">Manage focus on open and close, trap Tab, handle Esc, make the rest of the page inert.</dd>
+</dl>
+</li><li style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px"><span style="font-family: 'IBM Plex Mono', monospace; color: #C9C5BC">A11Y-002</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; border: 1px solid #E59A5B; color: #F0B07A; font-weight: 600"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="#F0B07A"><path d="M8 2l6.5 11.5h-13z"></path></svg>High</span><span style="color: #9C9A93">1.4.11 Non-text Contrast (AA)</span></div>
+<h3>The focus ring disappears on light grey</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; font-size: 15px">
+<dt style="color: #9C9A93">Measured</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">Portfolio orange #D6A27F on 24 controls: highest ratio 2.25:1.</dd>
+<dt style="color: #9C9A93">Expected</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">At least 3:1 against adjacent colours.</dd>
+<dt style="color: #9C9A93">Affects</dt><dd style="margin: 0; color: #ECEBE6">Keyboard, low vision</dd>
+<dt style="color: #9C9A93">Fix · S</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">Use Carbon’s $focus #0F62FE inside the product; keep the orange for the portfolio frame.</dd>
+</dl>
+</li><li style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px"><span style="font-family: 'IBM Plex Mono', monospace; color: #C9C5BC">A11Y-003</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; border: 1px solid #E59A5B; color: #F0B07A; font-weight: 600"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="#F0B07A"><path d="M8 2l6.5 11.5h-13z"></path></svg>High</span><span style="color: #9C9A93">2.4.7 Focus Visible (AA)</span></div>
+<h3>One field shows no focus at all</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; font-size: 15px">
+<dt style="color: #9C9A93">Measured</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">“Suite name”: 0 pixels change on focus. An inline outline: none overrides the focus style.</dd>
+<dt style="color: #9C9A93">Expected</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">A visible focus indicator.</dd>
+<dt style="color: #9C9A93">Affects</dt><dd style="margin: 0; color: #ECEBE6">Keyboard, low vision</dd>
+<dt style="color: #9C9A93">Fix · S</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">Remove the inline outline; keep box-shadow for the error state only.</dd>
+</dl>
+</li><li style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px"><span style="font-family: 'IBM Plex Mono', monospace; color: #C9C5BC">A11Y-004</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; border: 1px solid #E59A5B; color: #F0B07A; font-weight: 600"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="#F0B07A"><path d="M8 2l6.5 11.5h-13z"></path></svg>High</span><span style="color: #9C9A93">4.1.2 Name, Role, Value (A)</span></div>
+<h3>Result rows aren’t announced as buttons</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; font-size: 15px">
+<dt style="color: #9C9A93">Measured</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">A button with role="row": Chrome exposes an unnamed “row” with no selected state.</dd>
+<dt style="color: #9C9A93">Expected</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">An actionable role and a selected state that is announced.</dd>
+<dt style="color: #9C9A93">Affects</dt><dd style="margin: 0; color: #ECEBE6">Screen reader, voice control</dd>
+<dt style="color: #9C9A93">Fix · M</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">A button inside the cell with aria-pressed, or a grid with aria-selected on the rows.</dd>
+</dl>
+</li><li style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px"><span style="font-family: 'IBM Plex Mono', monospace; color: #C9C5BC">A11Y-005</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; border: 1px solid #E59A5B; color: #F0B07A; font-weight: 600"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="#F0B07A"><path d="M8 2l6.5 11.5h-13z"></path></svg>High</span><span style="color: #9C9A93">1.4.10 Reflow (AA)</span></div>
+<h3>At 320 px the product doesn’t reflow</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; font-size: 15px">
+<dt style="color: #9C9A93">Measured</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">The frame keeps a 1,000 px minimum width; “Export report” sits at 813–980 px.</dd>
+<dt style="color: #9C9A93">Expected</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">No two-direction scrolling at 320 px, except in tables.</dd>
+<dt style="color: #9C9A93">Affects</dt><dd style="margin: 0; color: #ECEBE6">400% zoom, small screens</dd>
+<dt style="color: #9C9A93">Fix · L</dt><dd style="margin: 0; color: #ECEBE6; text-wrap: pretty">Collapsible side menu below 672 px, stacked columns, horizontal scroll only inside tables.</dd>
+</dl>
+</li>
+</ol>
+</section>
+
+<section aria-labelledby="ev-h" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><h2 id="ev-h">Three colour fixes, before and after</h2><p style="margin: 0; color: #9C9A93; text-wrap: pretty">The fastest wins. “Before” is the value measured on the running prototype; “after” is the contrast of the replacement colour Testy proposed, computed on the same background. The fixes aren’t applied yet.</p></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #C9C5BC">A11Y-002 · 1.4.11</span><h3>Focus ring, light theme</h3></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 8px; background: #F4F4F4"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #525252">Before</span><span style="display: flex; align-items: center; justify-content: center; min-height: 56px">
+<span style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; background: #E0E0E0; color: #161616; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; outline: 2px solid #D6A27F; outline-offset: 2px">New suite</span>
+
+
+</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #A2191F">2.25:1</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #525252">#D6A27F</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 8px; background: #F4F4F4"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #525252">After</span><span style="display: flex; align-items: center; justify-content: center; min-height: 56px">
+<span style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; background: #E0E0E0; color: #161616; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; outline: 2px solid #0F62FE; outline-offset: 2px">New suite</span>
+
+
+</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #0E6027">5:1</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #525252">#0F62FE</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #C9C5BC; text-wrap: pretty">Ratio against the adjacent grey. The orange only works on the dark theme, where it measured 8.04:1.</p>
+</li><li style="display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #C9C5BC">A11Y-008 · 1.4.3</span><h3>“Select all” link, wizard step 2</h3></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 8px; background: #F4F4F4"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #525252">Before</span><span style="display: flex; align-items: center; justify-content: center; min-height: 56px">
+
+<span style="padding: 8px 12px; background: #E0E0E0; color: #0F62FE; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px">Select all</span>
+
+</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #A2191F">3.79:1</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #525252">#0F62FE</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 8px; background: #F4F4F4"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #525252">After</span><span style="display: flex; align-items: center; justify-content: center; min-height: 56px">
+
+<span style="padding: 8px 12px; background: #E0E0E0; color: #0043CE; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px">Select all</span>
+
+</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #0E6027">5.9:1</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #525252">#0043CE</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #C9C5BC; text-wrap: pretty">Blue 60 on the grey table header falls short of 4.5:1. Blue 70 passes; a #F4F4F4 header would also work (4.55:1).</p>
+</li><li style="display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; border-radius: 12px; background: #141417; border: 1px solid rgba(237, 232, 223, 0.08)">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #C9C5BC">A11Y-010 · 1.4.3</span><h3>Avatar initials, every view</h3></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 8px; background: #F4F4F4"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #525252">Before</span><span style="display: flex; align-items: center; justify-content: center; min-height: 56px">
+
+
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #4589FF; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px; font-weight: 600">AD</span>
+</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #A2191F">3.35:1</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #525252">#4589FF</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 8px; background: #F4F4F4"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #525252">After</span><span style="display: flex; align-items: center; justify-content: center; min-height: 56px">
+
+
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #0F62FE; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px; font-weight: 600">AD</span>
+</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: #0E6027">5:1</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #525252">#0F62FE</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #C9C5BC; text-wrap: pretty">White on Blue 50 fails for small text. Blue 60, already used in the product, passes.</p>
+</li>
+</ul>
+</section>
+
+<section aria-labelledby="w22-h" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px; padding: clamp(28px, 4vw, 48px); border-radius: 16px; background: #1C1C1A">
+<div style="display: flex; flex-direction: column; gap: 14px"><h2 id="w22-h">What WCAG 2.2 changed here</h2><p style="margin: 0; color: #ECEBE6; text-wrap: pretty">Of the 6 new Level A and AA criteria in WCAG 2.2, 3 apply to the prototype and none has a violation detected; the other 3 don’t apply. Every violation found sits on a criterion that was already in WCAG 2.1.</p><p style="margin: 0; color: #9C9A93; text-wrap: pretty">So the newest rules weren’t the problem. The basics were: focus, roles and reflow.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><h2>Limits I state up front</h2><ul style="margin: 0; padding-left: 20px; list-style: disc; display: flex; flex-direction: column; gap: 10px; color: #ECEBE6"><li style="text-wrap: pretty">No tests with real screen readers or with people with disabilities: those are listed as manual checks, not as passes.</li><li style="text-wrap: pretty">Google Fonts couldn’t be reached from the test environment, so text used the fallback font. Colours and structure don’t change; positions may differ by a few pixels.</li><li style="text-wrap: pretty">The subject is my reconstruction with sample data, not the HCL OneTest product in production.</li></ul></div>
+</section>
+
+<section aria-labelledby="learn-h" style="display: flex; flex-direction: column; gap: 32px">
+<h2 id="learn-h">What I take from it</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 48px">
+<li style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(237, 232, 223, 0.14)"><span style="font-weight: 500; font-size: 19px; letter-spacing: -0.01em">My brand colour wasn’t a focus colour</span><span style="color: #ECEBE6; font-size: 16px; text-wrap: pretty">The portfolio orange reads well on dark and fails on Carbon’s light greys. A product inside a portfolio has to keep its own tokens.</span></li><li style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(237, 232, 223, 0.14)"><span style="font-weight: 500; font-size: 19px; letter-spacing: -0.01em">Prototypes skip the hard parts</span><span style="color: #ECEBE6; font-size: 16px; text-wrap: pretty">Focus management, roles and reflow are exactly what a quick clickable prototype leaves out, and exactly what keyboard and zoom users hit first.</span></li><li style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(237, 232, 223, 0.14)"><span style="font-weight: 500; font-size: 19px; letter-spacing: -0.01em">Evidence changes the conversation</span><span style="color: #ECEBE6; font-size: 16px; text-wrap: pretty">A measured 2.25:1 against an expected 3:1 isn’t an opinion. It turns a review into a to-do list with sizes attached.</span></li>
+</ul>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<a href="https://claude.ai/artifact/E7fS6xKdKbKyn8eUKeeH7K" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none; background: {{accent}}; color: #111110">Read the full audit report<span aria-hidden="true">↗</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(opens in a new tab)</span></a>
+<a href="https://claude.ai/artifact/DDYZTKZeQ2oeUPK2LWLDgC" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; text-decoration: none; border: 1px solid rgba(237, 232, 223, 0.28); color: #EDE8DF">See Testy’s components<span aria-hidden="true">↗</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(opens in a new tab)</span></a>
+</div>
+</article>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D6A27F","options":["#D6A27F","#A9BCD6","#A9C9B4","#ECEBE6"]},"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+renderVals() {
+const TRI = 'M8 2l6.5 11.5h-13z', DIA = 'M8 1.5l6.5 6.5-6.5 6.5L1.5 8z', CIR = 'M8 2a6 6 0 1 0 0 12A6 6 0 1 0 8 2z', OCT = 'M5.5 1.5h5l4 4v5l-4 4h-5l-4-4v-5z';
+return {
+accent: this.props.accent ?? '#D6A27F',
+facts: [
+{ k: 'Subject', v: 'The OneTest interactive prototype in this portfolio, IBM Carbon' },
+{ k: 'Coverage', v: '11 states × 2 themes = 22 combinations' },
+{ k: 'Measurements', v: '2,044 contrast · 468 targets · 128 keyboard steps' },
+{ k: 'Tools', v: 'Playwright, axe-core 4.14.1, Testy’s scripts, Chrome accessibility tree' }
+],
+sev: [
+{ label: 'Critical', n: '0', shape: OCT, fg: '#9C9A93', num: '#9C9A93', bd: 'rgba(237, 232, 223, 0.08)' },
+{ label: 'High', n: '5', shape: TRI, fg: '#F0B07A', num: '#EDE8DF', bd: 'rgba(229, 154, 91, 0.5)' },
+{ label: 'Medium', n: '5', shape: DIA, fg: '#E8C46B', num: '#EDE8DF', bd: 'rgba(232, 196, 107, 0.4)' },
+{ label: 'Low', n: '4', shape: CIR, fg: '#A9BCD6', num: '#EDE8DF', bd: 'rgba(169, 188, 214, 0.4)' }
+],
+score: [
+{ k: 'State coverage', v: '11 of 11 (100%)', f: 'states analysed / states reachable in the prototype' },
+{ k: 'Text contrast', v: '22 of 2,044 below threshold', f: '5 unique cases, disabled and decorative text excluded' },
+{ k: 'Focus indicator, light theme', v: '24 of 30 controls below 3:1', f: 'highest ratio between focused and unfocused pixels' },
+{ k: 'Modals with focus management', v: '0 of 2', f: 'focus in on open, kept inside, Esc, return to the trigger' },
+{ k: 'Reflow at 320 px', v: '0 of 4 views', f: 'minimum content width ≤ 320 px' },
+{ k: 'Targets under 24 × 24 px', v: '2 of 468', f: 'both within the spacing exception of 2.5.8' }
+],
+high: [
+{ id: 'A11Y-001', crit: '2.4.3 Focus Order (A)', title: 'Modals don’t manage focus', measured: 'After Enter, focus stays behind the modal; Tab leaves it after 6 and 3 steps; Esc doesn’t close it; on close, focus lands on the page body.', expected: 'Focus inside on open, kept there, Esc closes, focus returns to the button that opened it.', users: 'Keyboard, screen reader, low vision', effort: 'M', fix: 'Manage focus on open and close, trap Tab, handle Esc, make the rest of the page inert.' },
+{ id: 'A11Y-002', crit: '1.4.11 Non-text Contrast (AA)', title: 'The focus ring disappears on light grey', measured: 'Portfolio orange #D6A27F on 24 controls: highest ratio 2.25:1.', expected: 'At least 3:1 against adjacent colours.', users: 'Keyboard, low vision', effort: 'S', fix: 'Use Carbon’s $focus #0F62FE inside the product; keep the orange for the portfolio frame.' },
+{ id: 'A11Y-003', crit: '2.4.7 Focus Visible (AA)', title: 'One field shows no focus at all', measured: '“Suite name”: 0 pixels change on focus. An inline outline: none overrides the focus style.', expected: 'A visible focus indicator.', users: 'Keyboard, low vision', effort: 'S', fix: 'Remove the inline outline; keep box-shadow for the error state only.' },
+{ id: 'A11Y-004', crit: '4.1.2 Name, Role, Value (A)', title: 'Result rows aren’t announced as buttons', measured: 'A button with role="row": Chrome exposes an unnamed “row” with no selected state.', expected: 'An actionable role and a selected state that is announced.', users: 'Screen reader, voice control', effort: 'M', fix: 'A button inside the cell with aria-pressed, or a grid with aria-selected on the rows.' },
+{ id: 'A11Y-005', crit: '1.4.10 Reflow (AA)', title: 'At 320 px the product doesn’t reflow', measured: 'The frame keeps a 1,000 px minimum width; “Export report” sits at 813–980 px.', expected: 'No two-direction scrolling at 320 px, except in tables.', users: '400% zoom, small screens', effort: 'L', fix: 'Collapsible side menu below 672 px, stacked columns, horizontal scroll only inside tables.' }
+],
+pairs: [
+{ id: 'A11Y-002', crit: '1.4.11', title: 'Focus ring, light theme', isRing: true, isText: false, isAvatar: false, before: '#D6A27F', after: '#0F62FE', rb: '2.25:1', ra: '5:1', bg: '#F4F4F4', chip: '', sample: '', labelFg: '#525252', badFg: '#A2191F', goodFg: '#0E6027', note: 'Ratio against the adjacent grey. The orange only works on the dark theme, where it measured 8.04:1.' },
+{ id: 'A11Y-008', crit: '1.4.3', title: '“Select all” link, wizard step 2', isRing: false, isText: true, isAvatar: false, before: '#0F62FE', after: '#0043CE', rb: '3.79:1', ra: '5.9:1', bg: '#F4F4F4', chip: '#E0E0E0', sample: 'Select all', labelFg: '#525252', badFg: '#A2191F', goodFg: '#0E6027', note: 'Blue 60 on the grey table header falls short of 4.5:1. Blue 70 passes; a #F4F4F4 header would also work (4.55:1).' },
+{ id: 'A11Y-010', crit: '1.4.3', title: 'Avatar initials, every view', isRing: false, isText: false, isAvatar: true, before: '#4589FF', after: '#0F62FE', rb: '3.35:1', ra: '5:1', bg: '#F4F4F4', chip: '', sample: '', labelFg: '#525252', badFg: '#A2191F', goodFg: '#0E6027', note: 'White on Blue 50 fails for small text. Blue 60, already used in the product, passes.' }
+],
+learn: [
+{ t: 'My brand colour wasn’t a focus colour', d: 'The portfolio orange reads well on dark and fails on Carbon’s light greys. A product inside a portfolio has to keep its own tokens.' },
+{ t: 'Prototypes skip the hard parts', d: 'Focus management, roles and reflow are exactly what a quick clickable prototype leaves out, and exactly what keyboard and zoom users hit first.' },
+{ t: 'Evidence changes the conversation', d: 'A measured 2.25:1 against an expected 3:1 isn’t an opinion. It turns a review into a to-do list with sizes attached.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

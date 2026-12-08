@@ -2,13 +2,31 @@
   "v": 3,
   "attachments": {},
   "boards": {
+    "DraftOneTestAudit.dc.html": {
+      "expand": "fill",
+      "h": 4600,
+      "is_interactive": true,
+      "title": "Draft · OneTest, audited by Testy",
+      "w": 1440,
+      "x": -520,
+      "y": 0
+    },
     "MainEN.dc.html": {
       "expand": "fill",
-      "h": 7100,
+      "h": 8000,
       "is_interactive": true,
-      "title": "Portfolio ENG",
+      "title": "Portfolio",
       "w": 1440,
       "x": -2040,
+      "y": 0
+    },
+    "MainLight.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "title": "Portfolio · Light theme",
+      "w": 1440,
+      "x": -3560,
       "y": 0
     },
     "ProtoIndustraLink.dc.html": {
@@ -60,6 +78,22 @@
       "w": 1280,
       "x": 4109,
       "y": 840
+    },
+    "TestyReport.dc.html": {
+      "h": 2900,
+      "title": "Component · Testy report (Testy UI)",
+      "w": 1200,
+      "x": 4109,
+      "y": 1680
+    },
+    "ProtoTesty.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Prototipo · Testy",
+      "w": 1440,
+      "x": 1620,
+      "y": 8700
     }
   },
   "createdOnFiles": {
@@ -73,12 +107,16 @@
   "notes": {},
   "order": [
     "MainEN.dc.html",
+    "MainLight.dc.html",
     "Schermata.dc.html",
     "SchermataEN.dc.html",
+    "TestyReport.dc.html",
     "ProtoOneTest.dc.html",
     "ProtoWLA.dc.html",
     "ProtoTechnip.dc.html",
-    "ProtoIndustraLink.dc.html"
+    "ProtoIndustraLink.dc.html",
+    "ProtoTesty.dc.html",
+    "DraftOneTestAudit.dc.html"
   ],
   "pages": [],
   "title": "Variante C · Esplorativa immersiva"

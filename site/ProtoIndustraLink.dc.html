@@ -21,7 +21,7 @@ button{font:inherit;color:inherit}
 @keyframes pcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition:none !important}}
 
-.il-pri:hover{background:#2F72E8 !important}
+.il-pri:hover{background:#1F5BC9 !important}
 .il-ai:hover{background:#5E4FD0 !important}
 .il-sec:hover{background:rgba(163,174,194,0.12) !important}
 .il-row:hover{background:rgba(163,174,194,0.07) !important}
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit}
 .pc-back:focus-visible{outline:2px solid #D6A27F;outline-offset:2px}
 </style>
 </helmet>
-<div style="background: #111110; color: #ECEBE6; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100%">
+<div lang="{{lang}}" style="background: #111110; color: #ECEBE6; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100%">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px clamp(16px, 2.4vw, 32px); border-bottom: 1px solid #2E2D2A">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-width: 0">
 <a href="{{backHref}}" onClick="{{backClick}}" class="pc-back" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid #3A3935; border-radius: 999px; color: #ECEBE6; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{backLabel}}</a>
@@ -63,7 +63,7 @@ button{font:inherit;color:inherit}
 </sc-for>
 </nav>
 <button type="button" class="pc-btn il-sec" onClick="{{goLog}}" style="margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(139,124,246,0.14); color: #A99DFA; font-size: 12px"><svg width="12" height="12" viewBox="0 0 16 16" fill="#A99DFA" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z"></path></svg>{{autoChip}}</button>
-<span style="align-self: center; width: 30px; height: 30px; border-radius: 50%; background: #4589FF; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">AD</span>
+<span style="align-self: center; width: 30px; height: 30px; border-radius: 50%; background: #2563D9; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">AD</span>
 </header>
 
 <main style="flex: 1; min-height: 0; overflow-y: auto; position: relative">
@@ -164,7 +164,7 @@ button{font:inherit;color:inherit}
 <div style="display: grid; grid-template-columns: 1fr 1.05fr; gap: 18px; align-items: start">
 <div aria-live="polite" style="background: #121A2B; border: 1px solid #26314A; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-height: 420px">
 <sc-for list="{{ng.thread}}" as="m" hint-placeholder-count="3"><div style="align-self: {{m.side}}; max-width: 85%; display: flex; flex-direction: column; gap: 4px; animation: pcin 200ms ease-out"><span style="font-size: 11px; color: {{m.whoFg}}">{{m.who}}</span><span style="padding: 10px 12px; background: {{m.bg}}; border: 1px solid {{m.bd}}; line-height: 1.5">{{m.text}}</span><sc-if value="{{m.undo}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn il-sec" onClick="{{undoSend}}" style="align-self: flex-end; height: 32px; padding: 0 10px; color: #A99DFA">{{ng.undoLabel}}</button></sc-if></div></sc-for>
-<sc-if value="{{ng.canOrder}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn il-pri" onClick="{{order}}" style="align-self: flex-end; height: 44px; padding: 0 16px; background: #4589FF; color: #FFFFFF">{{t.createOrder}}</button></sc-if>
+<sc-if value="{{ng.canOrder}}" hint-placeholder-val="{{ false }}"><button type="button" class="pc-btn il-pri" onClick="{{order}}" style="align-self: flex-end; height: 44px; padding: 0 16px; background: #2563D9; color: #FFFFFF">{{t.createOrder}}</button></sc-if>
 <sc-if value="{{ng.ordered}}" hint-placeholder-val="{{ false }}"><span role="status" style="align-self: flex-end; color: #5BCB7E">✓ {{t.ordered}}</span></sc-if>
 </div>
 <div style="position: relative; background: #121A2B; border: 1px solid rgba(139,124,246,0.45); padding: 16px; display: flex; flex-direction: column; gap: 12px">
@@ -371,7 +371,7 @@ renderVals() {
   ];
   const wsum = s.w.reduce((a, b) => a + b, 0) || 1;
   const scored = SUP.map((x) => Object.assign({}, x, { score: Math.round(x.a.reduce((acc, v, i) => acc + v * s.w[i], 0) / wsum * 100) })).sort((a, b) => b.score - a.score);
-  const sup = scored.map((x) => { const on = s.sel.indexOf(x.id) >= 0; return { name: x.name, country: x.country, score: x.score, w: x.score + '%', barFg: x.score >= 75 ? '#A99DFA' : '#4A5670', selP: on ? 'true' : 'false', cbd: on ? '#4589FF' : '#A3AEC2', cbg: on ? '#4589FF' : 'transparent', mark: on ? '✓' : '',
+  const sup = scored.map((x) => { const on = s.sel.indexOf(x.id) >= 0; return { name: x.name, country: x.country, score: x.score, w: x.score + '%', barFg: x.score >= 75 ? '#A99DFA' : '#4A5670', selP: on ? 'true' : 'false', cbd: on ? '#2563D9' : '#A3AEC2', cbg: on ? '#2563D9' : 'transparent', mark: on ? '✓' : '',
     reasons: x.reasons.map(([l, ok]) => ({ l, bg: ok ? '#1A2438' : 'rgba(255,122,92,0.12)', fg: ok ? '#A3AEC2' : '#FF8A70' })),
     toggle: () => { const cur = this.st().sel; this.setState({ sel: on ? cur.filter((i) => i !== x.id) : cur.concat([x.id]) }); } }; });
   const wl = [T('Conformità tecnica', 'Technical fit'), T('Tempi di consegna', 'Lead time'), T('Prezzo storico', 'Historic price'), T('Affidabilità', 'Reliability')];
@@ -402,7 +402,7 @@ renderVals() {
     [T('Validità', 'Valid for'), (x, q) => cell(q.val + T(' gg', ' days'))]
   ].map(([l, fn]) => ({ l, cells: cellsFor(fn) }));
   const okDeadline = (id) => Q[id].wk <= 6 && Q[id].cert >= 0;
-  const qActions = qs.map((x) => { const ok = okDeadline(x.id); return { l: T('Tratta con ', 'Negotiate with ') + shortName(x), cls: ok ? 'il-pri' : '', dis: ok ? 'false' : 'true', bg: ok ? (x.id === 'ferro' ? '#4589FF' : 'transparent') : 'transparent', fg: ok ? (x.id === 'ferro' ? '#FFFFFF' : '#E8ECF4') : '#4A5670', sh: ok && x.id !== 'ferro' ? 'inset 0 0 0 1px #A3AEC2' : ok ? 'none' : 'inset 0 0 0 1px #26314A', cursor: ok ? 'pointer' : 'not-allowed',
+  const qActions = qs.map((x) => { const ok = okDeadline(x.id); return { l: T('Tratta con ', 'Negotiate with ') + shortName(x), cls: ok ? 'il-pri' : '', dis: ok ? 'false' : 'true', bg: ok ? (x.id === 'ferro' ? '#2563D9' : 'transparent') : 'transparent', fg: ok ? (x.id === 'ferro' ? '#FFFFFF' : '#E8ECF4') : '#4A5670', sh: ok && x.id !== 'ferro' ? 'inset 0 0 0 1px #A3AEC2' : ok ? 'none' : 'inset 0 0 0 1px #26314A', cursor: ok ? 'pointer' : 'not-allowed',
     title: ok ? '' : T('Non rispetta la scadenza o il certificato richiesto', 'Misses the deadline or the required certificate'),
     go: () => { if (!ok) return; this.setState({ view: 'neg', reached: 4, target: x.id, msg: null, sent: false, reply: false, ordered: false }); if (this.st().autonomy === 'auto') this.autoSend(x.id); } }; });
   const insight = qs.some((x) => x.id === 'iber') && qs.some((x) => x.id === 'ferro')
@@ -436,7 +436,7 @@ renderVals() {
     this.later(() => { if (this.st().sent) this.setState({ reply: true }); }, by === 'auto' ? 10500 : 1800);
   };
   this._sendNow = sendNow; this._over = over;
-  const A = (l, go, kind, dis) => ({ l, go: dis ? () => {} : go, dis: dis ? 'true' : 'false', cls: dis ? '' : kind === 'pri' ? 'il-pri' : 'il-sec', bg: dis ? '#1A2438' : kind === 'pri' ? '#4589FF' : 'transparent', fg: dis ? '#4A5670' : kind === 'pri' ? '#FFFFFF' : '#E8ECF4', sh: kind === 'pri' || dis ? 'none' : 'inset 0 0 0 1px #A3AEC2', cursor: dis ? 'not-allowed' : 'pointer' });
+  const A = (l, go, kind, dis) => ({ l, go: dis ? () => {} : go, dis: dis ? 'true' : 'false', cls: dis ? '' : kind === 'pri' ? 'il-pri' : 'il-sec', bg: dis ? '#1A2438' : kind === 'pri' ? '#2563D9' : 'transparent', fg: dis ? '#4A5670' : kind === 'pri' ? '#FFFFFF' : '#E8ECF4', sh: kind === 'pri' || dis ? 'none' : 'inset 0 0 0 1px #A3AEC2', cursor: dis ? 'not-allowed' : 'pointer' });
   let ngActions = [];
   if (!s.sent) {
     if (s.autonomy === 'suggest' && s.msg === null) ngActions = [A(T('Usa come bozza', 'Use as draft'), () => this.setState({ msg: defMsg }), 'sec')];
@@ -494,6 +494,7 @@ renderVals() {
   const sh = this.shared(s, t, NOTES[s.view], tryDefs, skills);
   const autoLabel = { suggest: T('Agente: solo suggerimenti', 'Agent: suggestions only'), draft: T('Agente: bozza da approvare', 'Agent: draft for approval'), auto: T('Agente: agisce entro limiti', 'Agent: acts within limits') }[s.autonomy];
   return Object.assign(sh, this.backLink(this.st().lang), {
+    lang: this.st().lang,
     t, steps, autoChip: autoLabel,
     vRfq: s.view === 'rfq', vSup: s.view === 'sup', vQuo: s.view === 'quo', vNeg: s.view === 'neg', vLog: s.view === 'log',
     req, onReq: (e) => this.setState({ req: e.target.value }), generate, genLabel: s.rfq === 'ready' ? T('Rigenera la bozza', 'Regenerate the draft') : T('Prepara la bozza RFQ', 'Prepare the RFQ draft'),
@@ -501,11 +502,11 @@ renderVals() {
     certPending: s.cert === 'pending',
     certYes: () => { this.setState({ cert: 'yes' }); this.addLog(T('Certificato 3.1 confermato', '3.1 certificate confirmed'), 'A. Donati', 'ok'); },
     certNo: () => { this.setState({ cert: 'no' }); this.addLog(T('Certificato corretto in 2.2', 'Certificate corrected to 2.2'), 'A. Donati', 'ok'); },
-    findCls: canFind ? 'il-pri' : '', findDis: canFind ? 'false' : 'true', findBg: canFind ? '#4589FF' : '#1A2438', findFg: canFind ? '#FFFFFF' : '#4A5670', findCursor: canFind ? 'pointer' : 'not-allowed',
+    findCls: canFind ? 'il-pri' : '', findDis: canFind ? 'false' : 'true', findBg: canFind ? '#2563D9' : '#1A2438', findFg: canFind ? '#FFFFFF' : '#4A5670', findCursor: canFind ? 'pointer' : 'not-allowed',
     findHelp: canFind ? T('Tutti i campi sono confermati.', 'All fields are confirmed.') : T('Conferma il certificato per continuare.', 'Confirm the certificate to continue.'),
     find: () => { if (!canFind) return; this.setState({ view: 'sup', reached: Math.max(s.reached, 2) }); },
     sup, weights,
-    sendCls: nSel ? 'il-pri' : '', sendDis: nSel ? 'false' : 'true', sendBg: nSel ? '#4589FF' : '#1A2438', sendFg: nSel ? '#FFFFFF' : '#4A5670',
+    sendCls: nSel ? 'il-pri' : '', sendDis: nSel ? 'false' : 'true', sendBg: nSel ? '#2563D9' : '#1A2438', sendFg: nSel ? '#FFFFFF' : '#4A5670',
     sendLabel: nSel ? T('Invia RFQ a ', 'Send RFQ to ') + nSel + T(nSel === 1 ? ' fornitore' : ' fornitori', nSel === 1 ? ' supplier' : ' suppliers') : T('Seleziona almeno un fornitore', 'Select at least one supplier'), sendRfq,
     q, ng, onLimit: (e) => this.setState({ limit: e.target.value }), onMsg: (e) => this.setState({ msg: e.target.value }),
     undoSend: () => { this.setState({ sent: false, undoUntil: 0, reply: false }); const lg = this.st().log; const last = lg[lg.length - 1]; if (last) this.setState({ log: lg.map((x) => x.id === last.id ? Object.assign({}, x, { undone: true }) : x) }); this.mark('undo'); this.toast(T('Invio annullato. Il fornitore non riceverà il messaggio.', 'Send undone. The supplier will not receive the message.')); },
