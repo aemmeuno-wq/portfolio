@@ -233,6 +233,7 @@ h1.hero-in{animation:wght 500ms cubic-bezier(0.16,1,0.3,1) both}
 <div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; color: #23221F; font-size: 18px; text-wrap: pretty">{{p.lead}}</p>
 <p style="margin: 0; font-size: 16px; color: #5E5B54">{{p.kind}}</p>
+<sc-if value="{{p.nda}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #5E5B54; font-style: italic">{{p.nda}}</p></sc-if>
 </div>
 </div>
 <div class="rise" role="region" aria-roledescription="carousel" aria-label="{{p.galleryLabel}}" tabIndex="0" onKeyDown="{{p.onKey}}" onTouchStart="{{p.onTouchStart}}" onTouchEnd="{{p.onTouchEnd}}" style="display: flex; flex-direction: column; gap: 16px; touch-action: pan-y; outline-offset: 6px">
@@ -941,7 +942,7 @@ learn: [
 })(),
 projects: this.decorate([
 {
-n: '01', key: 'onetest', who: 'For QA Leads, QA Engineers and Engineering Managers.', kind: 'HCLSoftware · Platform unification',
+n: '01', key: 'onetest', nda: 'Client work under NDA: screens are reconstructions, no real data.', who: 'For QA Leads, QA Engineers and Engineering Managers.', kind: 'HCLSoftware · Platform unification',
 title: 'OneTest: 11 testing tools, one product.',
 lead: 'Eleven separate testing tools brought into one coherent enterprise product, for the people who lead, run and approve quality.',
 challenge: 'QA teams worked across 11 tools, one per test type, each with its own navigation, data and terminology. No single view of a release’s quality, and reports built by hand.',
@@ -1005,7 +1006,7 @@ shot1: { key: 'wla', screen: '1', cap: 'Job monitor with the failed job highligh
 more: [{ key: 'wla', screen: '2', cap: 'Job detail: log, exit code and likely cause.', alt: 'Workload Automation, job detail with log and suggested actions' }, { key: 'wla', screen: '3', cap: 'Incident ticket filled in from the error context.', alt: 'Workload Automation, pre-filled incident ticket with attached context' }, { key: 'wla', screen: '4', cap: 'Agent status: AGENT-02 is almost out of memory.', alt: 'Workload Automation, agent cards with memory and CPU and a 24-hour chart' }, { key: 'wla', screen: '5', cap: 'Day plan: job 03 is pushed back until job 02 finishes.', alt: 'Workload Automation, job Gantt chart with job 03 waiting' }]
 },
 {
-n: '04', key: 'technip', who: 'For field operators, Operations Managers and Business Analysts.', kind: 'Client project · Oil & Gas · Safety-critical system',
+n: '04', key: 'technip', nda: 'Client work under NDA: screens are reconstructions, no real data.', who: 'For field operators, Operations Managers and Business Analysts.', kind: 'Client project · Oil & Gas · Safety-critical system',
 title: 'Technip OMS: the field in one interface.',
 lead: 'An operations management system to monitor pipelines, start automations and respond to incidents.',
 challenge: 'Pipeline status lived across spreadsheets, SCADA terminals and radio. Automation sequences could only be configured by IT, with no interface for people in the field.',
